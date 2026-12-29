@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Route } from '../core/types'
+  import { verbsFor } from '../core/verbs'
   import { t } from '../i18n'
   let { value, onpick }: { value: Route | null; onpick: (r: Route) => void } = $props()
 </script>
@@ -7,7 +8,7 @@
   {#each ['explorer', 'pro'] as const as r}
     <button class={['cut', { on: value === r }]} aria-pressed={value === r} onclick={() => onpick(r)}>
       <span class="big">{t(`route.${r}`)}</span>
-      <span>{t(`route.${r}.text`)}</span>
+      <span>{t(`route.${r}.text`, { n: verbsFor(r).length })}</span>
     </button>
   {/each}
 </div>

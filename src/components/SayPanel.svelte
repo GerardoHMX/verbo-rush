@@ -48,7 +48,7 @@
     {#if bonus}<p class="bonus">{t('voice.bonus')}</p>{/if}
     <p>{t(q.showWord ? 'voice.sayWord' : 'voice.sayForm')}</p>
     <span class="tag {family}"><Icon name={family} size={22} />{t(`form.${q.form}`)}</span>
-    <h1 lang="en">{visible ? label(q.verb, q.form) : q.verb.base}</h1>
+    <h1 lang="en" style="--n: {label(q.verb, q.form).length}">{visible ? label(q.verb, q.form) : q.verb.base}</h1>
     <p class="muted">{#if visible}<span class="ipa">/{q.verb.ipa[q.form]}/</span>{/if} {label(q.verb, 'meaning')}</p>
     {#if visible && tts.status !== 'none'}
       <button class="iconbtn" aria-label={t('verb.listen', { word: label(q.verb, q.form) })} disabled={listening} onclick={() => speak(spoken(q.verb, q.form))}><Icon name="sound" /></button>
@@ -66,7 +66,7 @@
 <style>
   .say { flex: 1; display: flex; flex-direction: column; gap: 16px; }
   .ask { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; }
-  h1 { font-size: clamp(64px, min(27vw, 17dvh), 170px); }
+  h1 { font-size: min(clamp(64px, min(27vw, 17dvh), 170px), 185vw / var(--n, 1)); }
   p { font-size: 18px; }
   .bonus { font-weight: 600; background: var(--lime); color: var(--night); padding: 4px 10px; }
   .ipa { font-family: system-ui, sans-serif; margin-right: 8px; }
@@ -76,5 +76,5 @@
   .mic { min-height: 104px; font-size: 36px; }
   .listening { background: var(--past); animation: beat 1s infinite alternate; }
   @keyframes beat { to { opacity: .7; } }
-  @media (min-width: 900px), (min-width: 700px) and (orientation: landscape) { .say { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; } }
+  @media (min-width: 900px), (min-width: 700px) and (orientation: landscape) { .say { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; } h1 { font-size: min(150px, 95vw / var(--n, 1)); } }
 </style>

@@ -1,4 +1,6 @@
 export type Route = 'explorer' | 'pro'
+/** Nivel del Marco Común Europeo de Referencia. */
+export type Level = 'A1' | 'A2' | 'B1' | 'B2'
 export type Medal = 'new' | 'bronze' | 'silver' | 'gold'
 /** Forma que se practica y se registra por separado en el progreso. */
 export type Form = 'past' | 'participle' | 'third' | 'meaning'
@@ -9,6 +11,8 @@ export interface Example {
   tense: 'present-simple' | 'past-simple' | 'present-perfect'
   en: string
   es: string
+  /** Sujeto plural, o colectivo que admite singular y plural (the team). Solo si no empieza por pronombre. */
+  subject?: 'plural' | 'group'
 }
 
 export interface Verb {
@@ -22,10 +26,12 @@ export interface Verb {
   translation: string[]
   type: 'regular' | 'irregular'
   pattern: string
-  level: number
+  level: Level
   routes: Route[]
   drawing?: string
   stative?: boolean
+  /** Palabras que no deben ofrecerse como opción falsa. */
+  avoid?: string[]
   ipa: Record<SpokenForm, string>
   /** Texto que se da a la voz cuando la grafía engaña (read → «red»). */
   speakAs?: Partial<Record<SpokenForm, string>>
@@ -49,13 +55,15 @@ export interface Profile {
   nickname: string
   avatar: string
   route: Route
+  /** Nivel en la ruta Pro: entran sus verbos y los de niveles anteriores. */
+  level: Level
   theme: 'system' | 'light' | 'dark'
   sound: boolean
   mic: boolean
   /** Reloj en Contrarreloj de Explorador. */
   clock: boolean
   /** Último modo elegido en Inicio. */
-  mode: 'trio' | 'timed' | 'voice'
+  mode: 'trio' | 'timed' | 'voice' | 'quiz' | 'write'
   onboarded: boolean
 }
 

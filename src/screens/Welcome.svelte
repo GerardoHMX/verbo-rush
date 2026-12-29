@@ -1,10 +1,14 @@
 <script lang="ts">
   import { app, go, persist } from '../state.svelte'
+  import LevelPicker from '../components/LevelPicker.svelte'
   import RoutePicker from '../components/RoutePicker.svelte'
-  import type { Route } from '../core/types'
+  import type { Level, Route } from '../core/types'
   import { t } from '../i18n'
-  function pick(route: Route) {
+  let pro = $state(false)
+  function pick(route: Route, level?: Level) {
+    if (route === 'pro' && !level) { pro = true; return }
     app.progress.profile.route = route
+    if (level) app.progress.profile.level = level
     app.progress.profile.onboarded = true
     persist()
     go('')
@@ -13,9 +17,16 @@
 <main>
   <p class="big name">{t('app.name')}</p>
   <div class="body">
-    <h1>{t('welcome.title')}</h1>
-    <p class="muted">{t('welcome.text')}</p>
-    <RoutePicker value={null} onpick={pick} />
+    {#if pro}
+      <h1>{t('level.title')}</h1>
+      <p class="muted">{t('level.text')}</p>
+      <LevelPicker value={null} onpick={(l) => pick('pro', l)} />
+      <button class="btn soft cut" onclick={() => { pro = false }}>{t('nav.back')}</button>
+    {:else}
+      <h1>{t('welcome.title')}</h1>
+      <p class="muted">{t('welcome.text')}</p>
+      <RoutePicker value={null} onpick={(r) => pick(r)} />
+    {/if}
   </div>
 </main>
 <style>

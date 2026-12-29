@@ -5,7 +5,7 @@ import { seeded } from '../src/core/random'
 import { pickItems } from '../src/core/session'
 import { currentStreak, newStreak, playToday } from '../src/core/streak'
 import { pointsFor } from '../src/core/scoring'
-import { verbsFor } from '../src/core/verbs'
+import { getVerb, playable, verbsFor } from '../src/core/verbs'
 import type { FormProgress, VerbProgress } from '../src/core/types'
 
 const D = '2026-12-29'
@@ -90,7 +90,11 @@ describe('selección de preguntas', () => {
     pool.slice(10, 20).forEach((v) => (progress[v.id] = { past: fp(addDays(D, 3)), participle: fp(addDays(D, 3)) }))
     const items = pickItems(pool, progress, 'pro', D, seeded('b'))
     const n = (from: number, to: number) => items.filter((i) => pool.slice(from, to).some((v) => v.id === i.verb)).length
-    expect([n(0, 10), n(10, 20), n(20, 40)]).toEqual([6, 3, 1])
+    expect([n(0, 10), n(10, 20), n(20, pool.length)]).toEqual([6, 3, 1])
+  })
+  it('los verbos nuevos son del nivel elegido', () => {
+    const items = pickItems(playable('pro', 'B1'), {}, 'pro', D, seeded('n'))
+    items.forEach((i) => expect(getVerb(i.verb)!.level).toBe('B1'))
   })
   it('no repite verbo seguido si hay alternativa', () => {
     for (let s = 0; s < 50; s++) {

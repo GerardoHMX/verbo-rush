@@ -7,7 +7,7 @@ import type { ModeContext, Round } from '../src/modes/types'
 import { UNTIMED_QUESTIONS } from '../src/modes/timed'
 
 const ctx = (route: Route, o: Partial<ModeContext> = {}): ModeContext => ({
-  route, pool: verbsFor(route), progress: {}, day: '2026-12-29', rng: seeded('x'), mic: false, clock: true, ...o,
+  route, level: 'B2', pool: verbsFor(route), progress: {}, day: '2026-12-29', rng: seeded('x'), mic: false, clock: true, ...o,
 })
 const drain = (r: Round, ok = true) => {
   const out = []
@@ -43,6 +43,20 @@ describe('modos', () => {
     expect(MODES.timed.start(ctx('explorer')).seconds).toBe(120)
     expect(drain(MODES.timed.start(ctx('pro')))).toHaveLength(100)
     expect(drain(MODES.timed.start(ctx('explorer', { clock: false })))).toHaveLength(UNTIMED_QUESTIONS)
+  })
+  it('Quiz: diez oraciones con verbos distintos, sin repetir fallos', () => {
+    for (const r of ['explorer', 'pro'] as Route[]) {
+      const qs = drain(MODES.quiz.start(ctx(r)), false)
+      expect(qs).toHaveLength(10)
+      expect(new Set(qs.map((q) => q.verb.id)).size).toBe(10)
+      if (r === 'explorer') expect(qs.some((q) => q.form === 'participle')).toBe(false)
+    }
+  })
+  it('Escribe: diez verbos distintos y los fallos vuelven a salir', () => {
+    const qs = drain(MODES.write.start(ctx('pro')))
+    expect(new Set(qs.map((q) => q.verb.id)).size).toBe(10)
+    expect(qs.every((q) => q.kind === 'write' && q.form === 'meaning')).toBe(true)
+    expect(drain(MODES.write.start(ctx('pro')), false).length).toBe(20)
   })
   it('Voz: sin micrófono todo es escuchar y elegir', () => {
     expect(drain(MODES.voice.start(ctx('pro'))).every((q) => q.kind === 'listen')).toBe(true)

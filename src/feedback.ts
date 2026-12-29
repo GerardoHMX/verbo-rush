@@ -1,18 +1,32 @@
 /** Sonidos cortos sintetizados y vibración, sin archivos de audio. */
 let ctx: AudioContext | null = null
 
-function tone(freq: number, at: number, length: number, type: OscillatorType) {
+function tone(freq: number, at: number, length: number, type: OscillatorType, volume = 0.12) {
   if (!ctx) return
   const start = ctx.currentTime + at
   const o = ctx.createOscillator()
   const g = ctx.createGain()
   o.type = type
   o.frequency.value = freq
-  g.gain.setValueAtTime(0.12, start)
+  g.gain.setValueAtTime(volume, start)
   g.gain.exponentialRampToValueAtTime(0.001, start + length)
   o.connect(g).connect(ctx.destination)
   o.start(start)
   o.stop(start + length)
+}
+
+/** Toque breve y suave: agudo al entrar o elegir, grave al cerrar. */
+export function tap(sound: boolean, kind: 'open' | 'close' = 'open') {
+  if (!sound) return
+  try {
+    ctx ??= new AudioContext()
+    void ctx.resume()
+    if (kind === 'open') tone(660, 0, 0.06, 'sine', 0.05)
+    else {
+      tone(520, 0, 0.06, 'sine', 0.05)
+      tone(390, 0.05, 0.08, 'sine', 0.05)
+    }
+  } catch { /* sin audio */ }
 }
 
 export function feedback(kind: 'right' | 'wrong' | 'end', sound: boolean, combo = 1) {

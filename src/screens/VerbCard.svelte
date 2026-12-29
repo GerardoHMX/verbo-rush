@@ -23,9 +23,9 @@
   {#if !v}<h1>{t('verb.missing')}</h1>{:else}
     <header>
       <div>
-        <h1 lang="en">{v.base}</h1>
+        <h1 lang="en" style="--n: {v.base.length}">{v.base}</h1>
         <p class="tr">{label(v, 'meaning')}</p>
-        <p class="meta"><Medal medal={verbMedal(app.progress.verbs[v.id], route)} /><span>{t(`type.${v.type}.one`)}</span></p>
+        <p class="meta"><Medal medal={verbMedal(app.progress.verbs[v.id], route)} /><span>{t(`type.${v.type}.one`)}</span><span>{t('verb.level', { level: v.level })}</span></p>
       </div>
       {#if v.drawing}<img src="emoji/{v.drawing}.svg" alt="" width="128" height="128">{/if}
     </header>
@@ -57,7 +57,7 @@
 <style>
   .back { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; text-decoration: none; width: fit-content; }
   header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-  h1 { font-size: clamp(84px, 26vw, 150px); }
+  h1 { font-size: min(clamp(84px, 26vw, 150px), 185vw / var(--n, 1)); }
   .tr { font-size: 22px; }
   .meta { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
   img { width: clamp(88px, 28vw, 150px); height: auto; }

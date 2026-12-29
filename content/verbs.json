@@ -9,7 +9,7 @@
     "translation": ["ser", "estar"],
     "type": "irregular",
     "pattern": "unique",
-    "level": 1,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "stative": true,
     "ipa": {
@@ -49,7 +49,7 @@
     "translation": ["tener"],
     "type": "irregular",
     "pattern": "abb",
-    "level": 1,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "stative": true,
     "ipa": {
@@ -85,7 +85,7 @@
     "translation": ["hacer"],
     "type": "irregular",
     "pattern": "unique",
-    "level": 1,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "clipboard",
     "ipa": {
@@ -125,7 +125,7 @@
     "translation": ["ir"],
     "type": "irregular",
     "pattern": "unique",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "rocket",
     "ipa": {
@@ -161,7 +161,7 @@
     "translation": ["venir"],
     "type": "irregular",
     "pattern": "aba",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "door",
     "ipa": {
@@ -197,7 +197,7 @@
     "translation": ["comer"],
     "type": "irregular",
     "pattern": "en",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "fork-and-knife-with-plate",
     "ipa": {
@@ -236,7 +236,7 @@
     "translation": ["beber"],
     "type": "irregular",
     "pattern": "iau",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "cup-with-straw",
     "ipa": {
@@ -272,7 +272,7 @@
     "translation": ["dormir"],
     "type": "irregular",
     "pattern": "abb",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "sleeping-face",
     "ipa": {
@@ -308,7 +308,7 @@
     "translation": ["correr"],
     "type": "irregular",
     "pattern": "aba",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "person-running-facing-right",
     "ipa": {
@@ -344,7 +344,7 @@
     "translation": ["nadar"],
     "type": "irregular",
     "pattern": "iau",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "person-swimming",
     "ipa": {
@@ -380,7 +380,7 @@
     "translation": ["cantar"],
     "type": "irregular",
     "pattern": "iau",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "microphone",
     "ipa": {
@@ -419,7 +419,7 @@
     "translation": ["leer"],
     "type": "irregular",
     "pattern": "aaa",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "open-book",
     "ipa": {
@@ -464,7 +464,7 @@
     "translation": ["escribir"],
     "type": "irregular",
     "pattern": "en",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "writing-hand",
     "ipa": {
@@ -504,7 +504,7 @@
     "translation": ["ver"],
     "type": "irregular",
     "pattern": "en",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "eyes",
     "stative": true,
@@ -546,7 +546,7 @@
     "translation": ["hacer", "fabricar"],
     "type": "irregular",
     "pattern": "abb",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "hammer-and-wrench",
     "ipa": {
@@ -586,7 +586,7 @@
     "translation": ["tomar", "coger"],
     "type": "irregular",
     "pattern": "en",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "raised-hand",
     "ipa": {
@@ -622,7 +622,7 @@
     "translation": ["dar"],
     "type": "irregular",
     "pattern": "en",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "wrapped-gift",
     "ipa": {
@@ -662,7 +662,7 @@
     "translation": ["aprender"],
     "type": "irregular",
     "pattern": "abb-t",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "graduation-cap",
     "ipa": {
@@ -698,7 +698,7 @@
     "translation": ["jugar"],
     "type": "regular",
     "pattern": "regular",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "soccer-ball",
     "ipa": {
@@ -734,7 +734,7 @@
     "translation": ["mirar", "ver"],
     "type": "regular",
     "pattern": "regular",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "television",
     "ipa": {
@@ -770,7 +770,7 @@
     "translation": ["gustar"],
     "type": "regular",
     "pattern": "regular",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "red-heart",
     "stative": true,
@@ -807,7 +807,7 @@
     "translation": ["querer"],
     "type": "regular",
     "pattern": "regular",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "star-struck",
     "stative": true,
@@ -844,7 +844,7 @@
     "translation": ["ayudar"],
     "type": "regular",
     "pattern": "regular",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "handshake",
     "ipa": {
@@ -880,7 +880,7 @@
     "translation": ["estudiar"],
     "type": "regular",
     "pattern": "regular",
-    "level": 2,
+    "level": "A1",
     "routes": ["explorer", "pro"],
     "drawing": "books",
     "ipa": {
@@ -916,7 +916,7 @@
     "translation": ["cortar"],
     "type": "irregular",
     "pattern": "aaa",
-    "level": 2,
+    "level": "A2",
     "routes": ["pro"],
     "ipa": {
       "base": "kʌt",
@@ -951,7 +951,7 @@
     "translation": ["poner"],
     "type": "irregular",
     "pattern": "aaa",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "pʊt",
@@ -986,7 +986,7 @@
     "translation": ["comprar"],
     "type": "irregular",
     "pattern": "ought",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "baɪ",
@@ -1024,7 +1024,7 @@
     "translation": ["traer"],
     "type": "irregular",
     "pattern": "ought",
-    "level": 2,
+    "level": "A2",
     "routes": ["pro"],
     "ipa": {
       "base": "brɪŋ",
@@ -1059,7 +1059,7 @@
     "translation": ["pensar"],
     "type": "irregular",
     "pattern": "ought",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "θɪŋk",
@@ -1094,7 +1094,7 @@
     "translation": ["enseñar"],
     "type": "irregular",
     "pattern": "ought",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "tiːtʃ",
@@ -1133,7 +1133,7 @@
     "translation": ["atrapar", "pillar"],
     "type": "irregular",
     "pattern": "ought",
-    "level": 2,
+    "level": "A2",
     "routes": ["pro"],
     "ipa": {
       "base": "kætʃ",
@@ -1172,7 +1172,7 @@
     "translation": ["decir"],
     "type": "irregular",
     "pattern": "abb",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "seɪ",
@@ -1207,7 +1207,7 @@
     "translation": ["contar", "decir"],
     "type": "irregular",
     "pattern": "abb",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "tel",
@@ -1242,7 +1242,7 @@
     "translation": ["encontrar"],
     "type": "irregular",
     "pattern": "abb",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "faɪnd",
@@ -1280,7 +1280,7 @@
     "translation": ["sentir"],
     "type": "irregular",
     "pattern": "abb",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "fiːl",
@@ -1321,7 +1321,7 @@
     "translation": ["conseguir", "obtener"],
     "type": "irregular",
     "pattern": "abb",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "ɡet",
@@ -1356,7 +1356,7 @@
     "translation": ["empezar"],
     "type": "irregular",
     "pattern": "iau",
-    "level": 2,
+    "level": "A2",
     "routes": ["pro"],
     "ipa": {
       "base": "bɪˈɡɪn",
@@ -1391,7 +1391,7 @@
     "translation": ["hablar"],
     "type": "irregular",
     "pattern": "en",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "spiːk",
@@ -1426,7 +1426,7 @@
     "translation": ["trabajar"],
     "type": "regular",
     "pattern": "regular",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "wɜːk",
@@ -1461,7 +1461,7 @@
     "translation": ["parar"],
     "type": "regular",
     "pattern": "regular",
-    "level": 2,
+    "level": "A1",
     "routes": ["pro"],
     "ipa": {
       "base": "stɒp",
@@ -1483,6 +1483,3714 @@
         "tense": "present-perfect",
         "en": "My watch has stopped.",
         "es": "Se me ha parado el reloj."
+      }
+    ]
+  },
+  {
+    "id": "know",
+    "base": "know",
+    "past": ["knew"],
+    "participle": ["known"],
+    "thirdPerson": "knows",
+    "gerund": "knowing",
+    "translation": ["saber", "conocer"],
+    "type": "irregular",
+    "pattern": "ew",
+    "level": "A1",
+    "routes": ["pro"],
+    "stative": true,
+    "ipa": {
+      "base": "nəʊ",
+      "past": "njuː",
+      "participle": "nəʊn"
+    },
+    "homophones": {
+      "base": ["no"],
+      "past": ["new"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She knows the answer.",
+        "es": "Ella sabe la respuesta."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I knew his brother at school.",
+        "es": "Conocía a su hermano en el colegio."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "We have known each other for years.",
+        "es": "Nos conocemos desde hace años."
+      }
+    ]
+  },
+  {
+    "id": "meet",
+    "base": "meet",
+    "past": ["met"],
+    "participle": ["met"],
+    "thirdPerson": "meets",
+    "gerund": "meeting",
+    "translation": ["conocer", "quedar con"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "A1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "miːt",
+      "past": "met",
+      "participle": "met"
+    },
+    "homophones": {
+      "base": ["meat"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He meets his friends in town.",
+        "es": "Él queda con sus amigos en el centro."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I met my best friend in 2015.",
+        "es": "Conocí a mi mejor amigo en 2015."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "Have you met my cousin?",
+        "es": "¿Conoces a mi primo?"
+      }
+    ]
+  },
+  {
+    "id": "sit",
+    "base": "sit",
+    "past": ["sat"],
+    "participle": ["sat"],
+    "thirdPerson": "sits",
+    "gerund": "sitting",
+    "translation": ["sentarse"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "A1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "sɪt",
+      "past": "sæt",
+      "participle": "sæt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She sits next to me.",
+        "es": "Ella se sienta a mi lado."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We sat on the grass.",
+        "es": "Nos sentamos en la hierba."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has sat there all morning.",
+        "es": "Lleva toda la mañana sentado ahí."
+      }
+    ]
+  },
+  {
+    "id": "drive",
+    "base": "drive",
+    "past": ["drove"],
+    "participle": ["driven"],
+    "thirdPerson": "drives",
+    "gerund": "driving",
+    "translation": ["conducir"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "A1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "draɪv",
+      "past": "drəʊv",
+      "participle": "ˈdrɪvn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "My mum drives to work.",
+        "es": "Mi madre va al trabajo en coche."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We drove to Scotland last summer.",
+        "es": "El verano pasado fuimos en coche a Escocia."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have never driven a van.",
+        "es": "Nunca he conducido una furgoneta."
+      }
+    ]
+  },
+  {
+    "id": "wear",
+    "base": "wear",
+    "past": ["wore"],
+    "participle": ["worn"],
+    "thirdPerson": "wears",
+    "gerund": "wearing",
+    "translation": ["llevar puesto"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "A1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "weə",
+      "past": "wɔː",
+      "participle": "wɔːn"
+    },
+    "homophones": {
+      "base": ["where", "ware"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He wears a uniform.",
+        "es": "Él lleva uniforme."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She wore a blue dress to the party.",
+        "es": "Ella llevó un vestido azul a la fiesta."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have worn these boots all winter.",
+        "es": "He llevado estas botas todo el invierno."
+      }
+    ]
+  },
+  {
+    "id": "live",
+    "base": "live",
+    "past": ["lived"],
+    "participle": ["lived"],
+    "thirdPerson": "lives",
+    "gerund": "living",
+    "translation": ["vivir"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "A1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "lɪv",
+      "past": "lɪvd",
+      "participle": "lɪvd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She lives near the station.",
+        "es": "Ella vive cerca de la estación."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They lived in Leeds for two years.",
+        "es": "Vivieron en Leeds dos años."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have lived here since May.",
+        "es": "Vivo aquí desde mayo."
+      }
+    ]
+  },
+  {
+    "id": "open",
+    "base": "open",
+    "past": ["opened"],
+    "participle": ["opened"],
+    "thirdPerson": "opens",
+    "gerund": "opening",
+    "translation": ["abrir"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "A1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˈəʊpən",
+      "past": "ˈəʊpənd",
+      "participle": "ˈəʊpənd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The shop opens at ten.",
+        "es": "La tienda abre a las diez."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He opened the window.",
+        "es": "Él abrió la ventana."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has opened all her presents.",
+        "es": "Ella ha abierto todos sus regalos."
+      }
+    ]
+  },
+  {
+    "id": "ask",
+    "base": "ask",
+    "past": ["asked"],
+    "participle": ["asked"],
+    "thirdPerson": "asks",
+    "gerund": "asking",
+    "translation": ["preguntar", "pedir"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "A1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ɑːsk",
+      "past": "ɑːskt",
+      "participle": "ɑːskt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He asks a lot of questions.",
+        "es": "Él hace muchas preguntas."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I asked the waiter for some water.",
+        "es": "Le pedí agua al camarero."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has asked for help.",
+        "es": "Ella ha pedido ayuda."
+      }
+    ]
+  },
+  {
+    "id": "lose",
+    "base": "lose",
+    "past": ["lost"],
+    "participle": ["lost"],
+    "thirdPerson": "loses",
+    "gerund": "losing",
+    "translation": ["perder"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "luːz",
+      "past": "lɒst",
+      "participle": "lɒst"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He always loses his keys.",
+        "es": "Él siempre pierde las llaves."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We lost the match.",
+        "es": "Perdimos el partido."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have lost my phone.",
+        "es": "He perdido el móvil."
+      }
+    ]
+  },
+  {
+    "id": "win",
+    "base": "win",
+    "past": ["won"],
+    "participle": ["won"],
+    "thirdPerson": "wins",
+    "gerund": "winning",
+    "translation": ["ganar", "vencer"],
+    "type": "irregular",
+    "pattern": "u",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "wɪn",
+      "past": "wʌn",
+      "participle": "wʌn"
+    },
+    "homophones": {
+      "past": ["one", "1"],
+      "participle": ["one", "1"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She often wins at chess.",
+        "es": "Ella suele ganar al ajedrez."
+      },
+      {
+        "tense": "past-simple",
+        "en": "Our team won the cup.",
+        "subject": "group",
+        "es": "Nuestro equipo ganó la copa."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have won three medals.",
+        "es": "Han ganado tres medallas."
+      }
+    ]
+  },
+  {
+    "id": "pay",
+    "base": "pay",
+    "past": ["paid"],
+    "participle": ["paid"],
+    "thirdPerson": "pays",
+    "gerund": "paying",
+    "translation": ["pagar"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "peɪ",
+      "past": "peɪd",
+      "participle": "peɪd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He pays the rent every month.",
+        "es": "Él paga el alquiler todos los meses."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I paid for the tickets.",
+        "es": "Pagué las entradas."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has paid the bill.",
+        "es": "Ella ha pagado la cuenta."
+      }
+    ]
+  },
+  {
+    "id": "send",
+    "base": "send",
+    "past": ["sent"],
+    "participle": ["sent"],
+    "thirdPerson": "sends",
+    "gerund": "sending",
+    "translation": ["enviar"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "send",
+      "past": "sent",
+      "participle": "sent"
+    },
+    "homophones": {
+      "past": ["cent", "scent"],
+      "participle": ["cent", "scent"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She sends me photos every week.",
+        "es": "Ella me envía fotos todas las semanas."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I sent the email this morning.",
+        "es": "Envié el correo esta mañana."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has sent the wrong file.",
+        "es": "Él ha enviado el archivo equivocado."
+      }
+    ]
+  },
+  {
+    "id": "spend",
+    "base": "spend",
+    "past": ["spent"],
+    "participle": ["spent"],
+    "thirdPerson": "spends",
+    "gerund": "spending",
+    "translation": ["gastar", "pasar tiempo"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "spend",
+      "past": "spent",
+      "participle": "spent"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He spends too much money.",
+        "es": "Él gasta demasiado dinero."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We spent a week in Wales.",
+        "es": "Pasamos una semana en Gales."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have spent all my pocket money.",
+        "es": "Me he gastado toda la paga."
+      }
+    ]
+  },
+  {
+    "id": "sell",
+    "base": "sell",
+    "past": ["sold"],
+    "participle": ["sold"],
+    "thirdPerson": "sells",
+    "gerund": "selling",
+    "translation": ["vender"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "sel",
+      "past": "səʊld",
+      "participle": "səʊld"
+    },
+    "homophones": {
+      "base": ["cell"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "This shop sells old books.",
+        "es": "Esta tienda vende libros antiguos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They sold their house in March.",
+        "es": "Vendieron su casa en marzo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has sold her car.",
+        "es": "Ella ha vendido su coche."
+      }
+    ]
+  },
+  {
+    "id": "keep",
+    "base": "keep",
+    "past": ["kept"],
+    "participle": ["kept"],
+    "thirdPerson": "keeps",
+    "gerund": "keeping",
+    "translation": ["guardar", "mantener"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "kiːp",
+      "past": "kept",
+      "participle": "kept"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He keeps his money in a box.",
+        "es": "Él guarda su dinero en una caja."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I kept all your letters.",
+        "es": "Guardé todas tus cartas."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has kept my secret.",
+        "es": "Ella ha guardado mi secreto."
+      }
+    ]
+  },
+  {
+    "id": "fly",
+    "base": "fly",
+    "past": ["flew"],
+    "participle": ["flown"],
+    "thirdPerson": "flies",
+    "gerund": "flying",
+    "translation": ["volar"],
+    "type": "irregular",
+    "pattern": "ew",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "flaɪ",
+      "past": "fluː",
+      "participle": "fləʊn"
+    },
+    "homophones": {
+      "past": ["flu", "flue"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "This bird flies south in winter.",
+        "es": "Este pájaro vuela al sur en invierno."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We flew to Dublin on Friday.",
+        "es": "Volamos a Dublín el viernes."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have never flown before.",
+        "es": "Nunca he volado."
+      }
+    ]
+  },
+  {
+    "id": "ride",
+    "base": "ride",
+    "past": ["rode"],
+    "participle": ["ridden"],
+    "thirdPerson": "rides",
+    "gerund": "riding",
+    "translation": ["montar"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "raɪd",
+      "past": "rəʊd",
+      "participle": "ˈrɪdn"
+    },
+    "homophones": {
+      "past": ["road", "rowed"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She rides her bike to school.",
+        "es": "Ella va en bici al colegio."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He rode a horse on the beach.",
+        "es": "Él montó a caballo en la playa."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have ridden a camel once.",
+        "es": "He montado en camello una vez."
+      }
+    ]
+  },
+  {
+    "id": "break",
+    "base": "break",
+    "past": ["broke"],
+    "participle": ["broken"],
+    "thirdPerson": "breaks",
+    "gerund": "breaking",
+    "translation": ["romper"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "breɪk",
+      "past": "brəʊk",
+      "participle": "ˈbrəʊkən"
+    },
+    "homophones": {
+      "base": ["brake"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He breaks something every week.",
+        "es": "Él rompe algo todas las semanas."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I broke a glass last night.",
+        "es": "Anoche rompí un vaso."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has broken her arm.",
+        "es": "Ella se ha roto el brazo."
+      }
+    ]
+  },
+  {
+    "id": "build",
+    "base": "build",
+    "past": ["built"],
+    "participle": ["built"],
+    "thirdPerson": "builds",
+    "gerund": "building",
+    "translation": ["construir"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "bɪld",
+      "past": "bɪlt",
+      "participle": "bɪlt"
+    },
+    "homophones": {
+      "base": ["billed"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "Her company builds bridges.",
+        "subject": "group",
+        "es": "Su empresa construye puentes."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They built this castle in 1200.",
+        "es": "Construyeron este castillo en 1200."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "We have built a tree house.",
+        "es": "Hemos construido una casa en el árbol."
+      }
+    ]
+  },
+  {
+    "id": "choose",
+    "base": "choose",
+    "past": ["chose"],
+    "participle": ["chosen"],
+    "thirdPerson": "chooses",
+    "gerund": "choosing",
+    "translation": ["elegir"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "tʃuːz",
+      "past": "tʃəʊz",
+      "participle": "ˈtʃəʊzn"
+    },
+    "homophones": {
+      "base": ["chews"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He always chooses chocolate.",
+        "es": "Él siempre elige chocolate."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I chose the red one.",
+        "es": "Elegí el rojo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "Have you chosen a name yet?",
+        "es": "¿Ya has elegido un nombre?"
+      }
+    ]
+  },
+  {
+    "id": "forget",
+    "base": "forget",
+    "past": ["forgot"],
+    "participle": ["forgotten"],
+    "thirdPerson": "forgets",
+    "gerund": "forgetting",
+    "translation": ["olvidar"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "fəˈɡet",
+      "past": "fəˈɡɒt",
+      "participle": "fəˈɡɒtn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She never forgets a face.",
+        "es": "Ella nunca olvida una cara."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I forgot my umbrella.",
+        "es": "Se me olvidó el paraguas."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has forgotten the password.",
+        "es": "Él ha olvidado la contraseña."
+      }
+    ]
+  },
+  {
+    "id": "grow",
+    "base": "grow",
+    "past": ["grew"],
+    "participle": ["grown"],
+    "thirdPerson": "grows",
+    "gerund": "growing",
+    "translation": ["crecer", "cultivar"],
+    "type": "irregular",
+    "pattern": "ew",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ɡrəʊ",
+      "past": "ɡruː",
+      "participle": "ɡrəʊn"
+    },
+    "homophones": {
+      "participle": ["groan"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "Rice grows in wet fields.",
+        "es": "El arroz crece en campos húmedos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We grew tomatoes last year.",
+        "es": "El año pasado cultivamos tomates."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "You have grown so much!",
+        "es": "¡Cuánto has crecido!"
+      }
+    ]
+  },
+  {
+    "id": "hear",
+    "base": "hear",
+    "past": ["heard"],
+    "participle": ["heard"],
+    "thirdPerson": "hears",
+    "gerund": "hearing",
+    "translation": ["oír"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "A2",
+    "routes": ["pro"],
+    "stative": true,
+    "ipa": {
+      "base": "hɪə",
+      "past": "hɜːd",
+      "participle": "hɜːd"
+    },
+    "homophones": {
+      "base": ["here"],
+      "past": ["herd"],
+      "participle": ["herd"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He hears everything.",
+        "es": "Él lo oye todo."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I heard a strange noise.",
+        "es": "Oí un ruido extraño."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "Have you heard the news?",
+        "es": "¿Has oído la noticia?"
+      }
+    ]
+  },
+  {
+    "id": "hold",
+    "base": "hold",
+    "past": ["held"],
+    "participle": ["held"],
+    "thirdPerson": "holds",
+    "gerund": "holding",
+    "translation": ["sostener", "sujetar"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "həʊld",
+      "past": "held",
+      "participle": "held"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She holds the baby carefully.",
+        "es": "Ella sostiene al bebé con cuidado."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He held my hand.",
+        "es": "Él me cogió de la mano."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have never held a snake.",
+        "es": "Nunca he sostenido una serpiente."
+      }
+    ]
+  },
+  {
+    "id": "hurt",
+    "base": "hurt",
+    "past": ["hurt"],
+    "participle": ["hurt"],
+    "thirdPerson": "hurts",
+    "gerund": "hurting",
+    "translation": ["doler", "hacer daño"],
+    "type": "irregular",
+    "pattern": "aaa",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "hɜːt",
+      "past": "hɜːt",
+      "participle": "hɜːt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "My back hurts today.",
+        "es": "Hoy me duele la espalda."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He hurt his knee yesterday.",
+        "es": "Ayer se hizo daño en la rodilla."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has hurt her foot.",
+        "es": "Ella se ha hecho daño en el pie."
+      }
+    ]
+  },
+  {
+    "id": "leave",
+    "base": "leave",
+    "past": ["left"],
+    "participle": ["left"],
+    "thirdPerson": "leaves",
+    "gerund": "leaving",
+    "translation": ["irse", "dejar"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "liːv",
+      "past": "left",
+      "participle": "left"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The train leaves at six.",
+        "es": "El tren sale a las seis."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I left my coat in the car.",
+        "es": "Dejé el abrigo en el coche."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have already left.",
+        "es": "Ya se han ido."
+      }
+    ]
+  },
+  {
+    "id": "understand",
+    "base": "understand",
+    "past": ["understood"],
+    "participle": ["understood"],
+    "thirdPerson": "understands",
+    "gerund": "understanding",
+    "translation": ["entender", "comprender"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "A2",
+    "routes": ["pro"],
+    "stative": true,
+    "ipa": {
+      "base": "ˌʌndəˈstænd",
+      "past": "ˌʌndəˈstʊd",
+      "participle": "ˌʌndəˈstʊd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She understands Italian.",
+        "es": "Ella entiende el italiano."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I understood every word.",
+        "es": "Entendí todas las palabras."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has understood the problem.",
+        "es": "Él ha entendido el problema."
+      }
+    ]
+  },
+  {
+    "id": "wake",
+    "base": "wake",
+    "past": ["woke"],
+    "participle": ["woken"],
+    "thirdPerson": "wakes",
+    "gerund": "waking",
+    "translation": ["despertar"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "weɪk",
+      "past": "wəʊk",
+      "participle": "ˈwəʊkən"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The dog wakes me every morning.",
+        "es": "El perro me despierta todas las mañanas."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I woke up late today.",
+        "es": "Hoy me desperté tarde."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The noise has woken the baby.",
+        "es": "El ruido ha despertado al bebé."
+      }
+    ]
+  },
+  {
+    "id": "throw",
+    "base": "throw",
+    "past": ["threw"],
+    "participle": ["thrown"],
+    "thirdPerson": "throws",
+    "gerund": "throwing",
+    "translation": ["lanzar", "tirar"],
+    "type": "irregular",
+    "pattern": "ew",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "θrəʊ",
+      "past": "θruː",
+      "participle": "θrəʊn"
+    },
+    "homophones": {
+      "past": ["through"],
+      "participle": ["throne"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He throws the ball to his dog.",
+        "es": "Él le lanza la pelota a su perro."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She threw a stone into the river.",
+        "es": "Ella tiró una piedra al río."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have thrown away the old shoes.",
+        "es": "He tirado los zapatos viejos."
+      }
+    ]
+  },
+  {
+    "id": "draw",
+    "base": "draw",
+    "past": ["drew"],
+    "participle": ["drawn"],
+    "thirdPerson": "draws",
+    "gerund": "drawing",
+    "translation": ["dibujar"],
+    "type": "irregular",
+    "pattern": "ew",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "drɔː",
+      "past": "druː",
+      "participle": "drɔːn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She draws very well.",
+        "es": "Ella dibuja muy bien."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He drew a map for us.",
+        "es": "Él nos dibujó un mapa."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have drawn a dragon.",
+        "es": "He dibujado un dragón."
+      }
+    ]
+  },
+  {
+    "id": "steal",
+    "base": "steal",
+    "past": ["stole"],
+    "participle": ["stolen"],
+    "thirdPerson": "steals",
+    "gerund": "stealing",
+    "translation": ["robar"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "stiːl",
+      "past": "stəʊl",
+      "participle": "ˈstəʊlən"
+    },
+    "homophones": {
+      "base": ["steel"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The fox steals eggs at night.",
+        "es": "El zorro roba huevos por la noche."
+      },
+      {
+        "tense": "past-simple",
+        "en": "Someone stole my bike.",
+        "es": "Alguien me robó la bici."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have stolen a painting.",
+        "es": "Han robado un cuadro."
+      }
+    ]
+  },
+  {
+    "id": "become",
+    "base": "become",
+    "past": ["became"],
+    "participle": ["become"],
+    "thirdPerson": "becomes",
+    "gerund": "becoming",
+    "translation": ["convertirse en", "hacerse"],
+    "type": "irregular",
+    "pattern": "aba",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "bɪˈkʌm",
+      "past": "bɪˈkeɪm",
+      "participle": "bɪˈkʌm"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "Water becomes ice at zero degrees.",
+        "es": "El agua se convierte en hielo a cero grados."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She became a doctor in 2020.",
+        "es": "Ella se hizo médica en 2020."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has become very famous.",
+        "es": "Él se ha hecho muy famoso."
+      }
+    ]
+  },
+  {
+    "id": "travel",
+    "base": "travel",
+    "past": ["travelled"],
+    "participle": ["travelled"],
+    "variants": {
+      "past": ["traveled"],
+      "participle": ["traveled"]
+    },
+    "thirdPerson": "travels",
+    "gerund": "travelling",
+    "translation": ["viajar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˈtrævl",
+      "past": "ˈtrævld",
+      "participle": "ˈtrævld"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She travels by train.",
+        "es": "Ella viaja en tren."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We travelled around Ireland.",
+        "es": "Viajamos por Irlanda."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has travelled a lot.",
+        "es": "Él ha viajado mucho."
+      }
+    ]
+  },
+  {
+    "id": "arrive",
+    "base": "arrive",
+    "past": ["arrived"],
+    "participle": ["arrived"],
+    "thirdPerson": "arrives",
+    "gerund": "arriving",
+    "translation": ["llegar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "əˈraɪv",
+      "past": "əˈraɪvd",
+      "participle": "əˈraɪvd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The bus arrives at noon.",
+        "es": "El autobús llega a mediodía."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They arrived late.",
+        "es": "Llegaron tarde."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "Your parcel has arrived.",
+        "es": "Ha llegado tu paquete."
+      }
+    ]
+  },
+  {
+    "id": "carry",
+    "base": "carry",
+    "past": ["carried"],
+    "participle": ["carried"],
+    "thirdPerson": "carries",
+    "gerund": "carrying",
+    "translation": ["llevar", "cargar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˈkæri",
+      "past": "ˈkærid",
+      "participle": "ˈkærid"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He carries a heavy bag.",
+        "es": "Él lleva una bolsa pesada."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She carried the boxes upstairs.",
+        "es": "Ella subió las cajas."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have carried this all day.",
+        "es": "He cargado con esto todo el día."
+      }
+    ]
+  },
+  {
+    "id": "try",
+    "base": "try",
+    "past": ["tried"],
+    "participle": ["tried"],
+    "thirdPerson": "tries",
+    "gerund": "trying",
+    "translation": ["intentar", "probar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "traɪ",
+      "past": "traɪd",
+      "participle": "traɪd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She tries to help everyone.",
+        "es": "Ella intenta ayudar a todos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I tried the soup.",
+        "es": "Probé la sopa."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "We have tried everything.",
+        "es": "Lo hemos intentado todo."
+      }
+    ]
+  },
+  {
+    "id": "decide",
+    "base": "decide",
+    "past": ["decided"],
+    "participle": ["decided"],
+    "thirdPerson": "decides",
+    "gerund": "deciding",
+    "translation": ["decidir"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "dɪˈsaɪd",
+      "past": "dɪˈsaɪdɪd",
+      "participle": "dɪˈsaɪdɪd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "My sister decides what we watch.",
+        "es": "Mi hermana decide lo que vemos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They decided to stay.",
+        "es": "Decidieron quedarse."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have decided to learn German.",
+        "es": "He decidido aprender alemán."
+      }
+    ]
+  },
+  {
+    "id": "invite",
+    "base": "invite",
+    "past": ["invited"],
+    "participle": ["invited"],
+    "thirdPerson": "invites",
+    "gerund": "inviting",
+    "translation": ["invitar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "A2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ɪnˈvaɪt",
+      "past": "ɪnˈvaɪtɪd",
+      "participle": "ɪnˈvaɪtɪd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He invites us every year.",
+        "es": "Él nos invita todos los años."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She invited ten friends.",
+        "es": "Ella invitó a diez amigos."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "We have invited the neighbours.",
+        "es": "Hemos invitado a los vecinos."
+      }
+    ]
+  },
+  {
+    "id": "fall",
+    "base": "fall",
+    "past": ["fell"],
+    "participle": ["fallen"],
+    "thirdPerson": "falls",
+    "gerund": "falling",
+    "translation": ["caer"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "fɔːl",
+      "past": "fel",
+      "participle": "ˈfɔːlən"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "Snow falls in January.",
+        "es": "En enero cae nieve."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He fell off his bike.",
+        "es": "Él se cayó de la bici."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "A tree has fallen on the road.",
+        "es": "Se ha caído un árbol en la carretera."
+      }
+    ]
+  },
+  {
+    "id": "lend",
+    "base": "lend",
+    "past": ["lent"],
+    "participle": ["lent"],
+    "thirdPerson": "lends",
+    "gerund": "lending",
+    "translation": ["prestar"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "lend",
+      "past": "lent",
+      "participle": "lent"
+    },
+    "homophones": {
+      "past": ["leant", "lint"],
+      "participle": ["leant", "lint"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She lends me her notes.",
+        "es": "Ella me presta sus apuntes."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I lent him ten pounds.",
+        "es": "Le presté diez libras."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has lent his car to a friend.",
+        "es": "Él le ha prestado el coche a un amigo."
+      }
+    ]
+  },
+  {
+    "id": "lead",
+    "base": "lead",
+    "past": ["led"],
+    "participle": ["led"],
+    "thirdPerson": "leads",
+    "gerund": "leading",
+    "translation": ["dirigir", "guiar"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "liːd",
+      "past": "led",
+      "participle": "led"
+    },
+    "homophones": {
+      "past": ["lead"],
+      "participle": ["lead"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She leads a small team.",
+        "es": "Ella dirige un equipo pequeño."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The guide led us through the forest.",
+        "es": "El guía nos llevó por el bosque."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has led the company since 2018.",
+        "es": "Él dirige la empresa desde 2018."
+      }
+    ]
+  },
+  {
+    "id": "blow",
+    "base": "blow",
+    "past": ["blew"],
+    "participle": ["blown"],
+    "thirdPerson": "blows",
+    "gerund": "blowing",
+    "translation": ["soplar"],
+    "type": "irregular",
+    "pattern": "ew",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "bləʊ",
+      "past": "bluː",
+      "participle": "bləʊn"
+    },
+    "homophones": {
+      "past": ["blue"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The wind blows from the north.",
+        "es": "El viento sopla del norte."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She blew out the candles.",
+        "es": "Ella sopló las velas."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The wind has blown the door open.",
+        "es": "El viento ha abierto la puerta."
+      }
+    ]
+  },
+  {
+    "id": "beat",
+    "base": "beat",
+    "past": ["beat"],
+    "participle": ["beaten"],
+    "thirdPerson": "beats",
+    "gerund": "beating",
+    "translation": ["vencer", "golpear"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "biːt",
+      "past": "biːt",
+      "participle": "ˈbiːtn"
+    },
+    "homophones": {
+      "base": ["beet"],
+      "past": ["beet"]
+    },
+    "avoid": ["beat"],
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He always beats me at tennis.",
+        "es": "Él siempre me gana al tenis."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We beat them last week.",
+        "es": "Les ganamos la semana pasada."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have beaten the champions.",
+        "es": "Han vencido a los campeones."
+      }
+    ]
+  },
+  {
+    "id": "burn",
+    "base": "burn",
+    "past": ["burnt"],
+    "participle": ["burnt"],
+    "variants": {
+      "past": ["burned"],
+      "participle": ["burned"]
+    },
+    "thirdPerson": "burns",
+    "gerund": "burning",
+    "translation": ["quemar", "arder"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "bɜːn",
+      "past": "bɜːnt",
+      "participle": "bɜːnt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "Dry wood burns quickly.",
+        "es": "La madera seca arde rápido."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I burnt the toast again.",
+        "es": "Se me volvió a quemar la tostada."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has burnt her hand.",
+        "es": "Ella se ha quemado la mano."
+      }
+    ]
+  },
+  {
+    "id": "dream",
+    "base": "dream",
+    "past": ["dreamt"],
+    "participle": ["dreamt"],
+    "variants": {
+      "past": ["dreamed"],
+      "participle": ["dreamed"]
+    },
+    "thirdPerson": "dreams",
+    "gerund": "dreaming",
+    "translation": ["soñar"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "driːm",
+      "past": "dremt",
+      "participle": "dremt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He dreams of being a pilot.",
+        "es": "Él sueña con ser piloto."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I dreamt about you last night.",
+        "es": "Anoche soñé contigo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has dreamt of this moment.",
+        "es": "Ella ha soñado con este momento."
+      }
+    ]
+  },
+  {
+    "id": "shake",
+    "base": "shake",
+    "past": ["shook"],
+    "participle": ["shaken"],
+    "thirdPerson": "shakes",
+    "gerund": "shaking",
+    "translation": ["agitar", "temblar"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ʃeɪk",
+      "past": "ʃʊk",
+      "participle": "ˈʃeɪkən"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The bridge shakes in the wind.",
+        "es": "El puente tiembla con el viento."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He shook the bottle.",
+        "es": "Él agitó la botella."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The news has shaken everyone.",
+        "es": "La noticia ha conmocionado a todos."
+      }
+    ]
+  },
+  {
+    "id": "hide",
+    "base": "hide",
+    "past": ["hid"],
+    "participle": ["hidden"],
+    "thirdPerson": "hides",
+    "gerund": "hiding",
+    "translation": ["esconder", "ocultar"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "haɪd",
+      "past": "hɪd",
+      "participle": "ˈhɪdn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The cat hides under the sofa.",
+        "es": "El gato se esconde debajo del sofá."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I hid the present in the wardrobe.",
+        "es": "Escondí el regalo en el armario."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has hidden the key.",
+        "es": "Ella ha escondido la llave."
+      }
+    ]
+  },
+  {
+    "id": "bite",
+    "base": "bite",
+    "past": ["bit"],
+    "participle": ["bitten"],
+    "thirdPerson": "bites",
+    "gerund": "biting",
+    "translation": ["morder"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "baɪt",
+      "past": "bɪt",
+      "participle": "ˈbɪtn"
+    },
+    "homophones": {
+      "base": ["byte"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "That dog never bites.",
+        "es": "Ese perro nunca muerde."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I bit my tongue.",
+        "es": "Me mordí la lengua."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "A mosquito has bitten me.",
+        "es": "Me ha picado un mosquito."
+      }
+    ]
+  },
+  {
+    "id": "freeze",
+    "base": "freeze",
+    "past": ["froze"],
+    "participle": ["frozen"],
+    "thirdPerson": "freezes",
+    "gerund": "freezing",
+    "translation": ["congelar", "helar"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "friːz",
+      "past": "frəʊz",
+      "participle": "ˈfrəʊzn"
+    },
+    "homophones": {
+      "base": ["frees"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The pond freezes in winter.",
+        "es": "El estanque se hiela en invierno."
+      },
+      {
+        "tense": "past-simple",
+        "en": "My phone froze this morning.",
+        "es": "Se me bloqueó el móvil esta mañana."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "We have frozen the leftover soup.",
+        "es": "Hemos congelado la sopa que sobró."
+      }
+    ]
+  },
+  {
+    "id": "feed",
+    "base": "feed",
+    "past": ["fed"],
+    "participle": ["fed"],
+    "thirdPerson": "feeds",
+    "gerund": "feeding",
+    "translation": ["alimentar", "dar de comer"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "fiːd",
+      "past": "fed",
+      "participle": "fed"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She feeds the hens at seven.",
+        "es": "Ella da de comer a las gallinas a las siete."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We fed the ducks.",
+        "es": "Dimos de comer a los patos."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have fed the cat.",
+        "es": "He dado de comer al gato."
+      }
+    ]
+  },
+  {
+    "id": "fight",
+    "base": "fight",
+    "past": ["fought"],
+    "participle": ["fought"],
+    "thirdPerson": "fights",
+    "gerund": "fighting",
+    "translation": ["luchar", "pelear"],
+    "type": "irregular",
+    "pattern": "ought",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "faɪt",
+      "past": "fɔːt",
+      "participle": "fɔːt"
+    },
+    "homophones": {
+      "past": ["fort"],
+      "participle": ["fort"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He fights for his rights.",
+        "es": "Él lucha por sus derechos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "My brothers fought all day.",
+        "subject": "plural",
+        "es": "Mis hermanos se pelearon todo el día."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have fought against the law.",
+        "es": "Han luchado contra la ley."
+      }
+    ]
+  },
+  {
+    "id": "hang",
+    "base": "hang",
+    "past": ["hung"],
+    "participle": ["hung"],
+    "thirdPerson": "hangs",
+    "gerund": "hanging",
+    "translation": ["colgar"],
+    "type": "irregular",
+    "pattern": "u",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "hæŋ",
+      "past": "hʌŋ",
+      "participle": "hʌŋ"
+    },
+    "avoid": ["hanged"],
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "A lamp hangs above the table.",
+        "es": "Una lámpara cuelga sobre la mesa."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He hung his coat on the door.",
+        "es": "Él colgó el abrigo en la puerta."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "We have hung the pictures.",
+        "es": "Hemos colgado los cuadros."
+      }
+    ]
+  },
+  {
+    "id": "hit",
+    "base": "hit",
+    "past": ["hit"],
+    "participle": ["hit"],
+    "thirdPerson": "hits",
+    "gerund": "hitting",
+    "translation": ["golpear", "pegar"],
+    "type": "irregular",
+    "pattern": "aaa",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "hɪt",
+      "past": "hɪt",
+      "participle": "hɪt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She hits the ball very hard.",
+        "es": "Ella golpea la pelota muy fuerte."
+      },
+      {
+        "tense": "past-simple",
+        "en": "A car hit the wall last night.",
+        "es": "Anoche un coche chocó contra el muro."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has hit his head.",
+        "es": "Él se ha dado un golpe en la cabeza."
+      }
+    ]
+  },
+  {
+    "id": "let",
+    "base": "let",
+    "past": ["let"],
+    "participle": ["let"],
+    "thirdPerson": "lets",
+    "gerund": "letting",
+    "translation": ["dejar", "permitir"],
+    "type": "irregular",
+    "pattern": "aaa",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "let",
+      "past": "let",
+      "participle": "let"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "My boss lets me work from home.",
+        "es": "Mi jefa me deja trabajar desde casa."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They let us in for free yesterday.",
+        "es": "Ayer nos dejaron entrar gratis."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has let the dog out.",
+        "es": "Ella ha dejado salir al perro."
+      }
+    ]
+  },
+  {
+    "id": "shut",
+    "base": "shut",
+    "past": ["shut"],
+    "participle": ["shut"],
+    "thirdPerson": "shuts",
+    "gerund": "shutting",
+    "translation": ["cerrar"],
+    "type": "irregular",
+    "pattern": "aaa",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ʃʌt",
+      "past": "ʃʌt",
+      "participle": "ʃʌt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The museum shuts at five.",
+        "es": "El museo cierra a las cinco."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He shut the door and left.",
+        "es": "Él cerró la puerta y se fue."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have shut the factory.",
+        "es": "Han cerrado la fábrica."
+      }
+    ]
+  },
+  {
+    "id": "set",
+    "base": "set",
+    "past": ["set"],
+    "participle": ["set"],
+    "thirdPerson": "sets",
+    "gerund": "setting",
+    "translation": ["poner", "fijar"],
+    "type": "irregular",
+    "pattern": "aaa",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "set",
+      "past": "set",
+      "participle": "set"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She sets the alarm for six.",
+        "es": "Ella pone la alarma a las seis."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We set a date for the wedding.",
+        "es": "Fijamos una fecha para la boda."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has set the table.",
+        "es": "Él ha puesto la mesa."
+      }
+    ]
+  },
+  {
+    "id": "rise",
+    "base": "rise",
+    "past": ["rose"],
+    "participle": ["risen"],
+    "thirdPerson": "rises",
+    "gerund": "rising",
+    "translation": ["subir", "elevarse"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "raɪz",
+      "past": "rəʊz",
+      "participle": "ˈrɪzn"
+    },
+    "homophones": {
+      "past": ["rows"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The sun rises in the east.",
+        "es": "El sol sale por el este."
+      },
+      {
+        "tense": "past-simple",
+        "en": "Prices rose last month.",
+        "subject": "plural",
+        "es": "Los precios subieron el mes pasado."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The river has risen two metres.",
+        "es": "El río ha subido dos metros."
+      }
+    ]
+  },
+  {
+    "id": "shoot",
+    "base": "shoot",
+    "past": ["shot"],
+    "participle": ["shot"],
+    "thirdPerson": "shoots",
+    "gerund": "shooting",
+    "translation": ["disparar"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ʃuːt",
+      "past": "ʃɒt",
+      "participle": "ʃɒt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He shoots arrows at a target.",
+        "es": "Él dispara flechas a una diana."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She shot from outside the area.",
+        "es": "Ella disparó desde fuera del área."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has shot twice and missed.",
+        "es": "Él ha disparado dos veces y ha fallado."
+      }
+    ]
+  },
+  {
+    "id": "smell",
+    "base": "smell",
+    "past": ["smelt"],
+    "participle": ["smelt"],
+    "variants": {
+      "past": ["smelled"],
+      "participle": ["smelled"]
+    },
+    "thirdPerson": "smells",
+    "gerund": "smelling",
+    "translation": ["oler"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B1",
+    "routes": ["pro"],
+    "stative": true,
+    "ipa": {
+      "base": "smel",
+      "past": "smelt",
+      "participle": "smelt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The kitchen smells of garlic.",
+        "es": "La cocina huele a ajo."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I smelt smoke and ran.",
+        "es": "Olí humo y salí corriendo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "Have you smelt these roses?",
+        "es": "¿Has olido estas rosas?"
+      }
+    ]
+  },
+  {
+    "id": "spell",
+    "base": "spell",
+    "past": ["spelt"],
+    "participle": ["spelt"],
+    "variants": {
+      "past": ["spelled"],
+      "participle": ["spelled"]
+    },
+    "thirdPerson": "spells",
+    "gerund": "spelling",
+    "translation": ["deletrear", "escribir bien"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "spel",
+      "past": "spelt",
+      "participle": "spelt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He spells his name with a K.",
+        "es": "Él escribe su nombre con K."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She spelt my surname wrong.",
+        "es": "Ella escribió mal mi apellido."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "You have spelt it correctly.",
+        "es": "Lo has escrito bien."
+      }
+    ]
+  },
+  {
+    "id": "spill",
+    "base": "spill",
+    "past": ["spilt"],
+    "participle": ["spilt"],
+    "variants": {
+      "past": ["spilled"],
+      "participle": ["spilled"]
+    },
+    "thirdPerson": "spills",
+    "gerund": "spilling",
+    "translation": ["derramar"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "spɪl",
+      "past": "spɪlt",
+      "participle": "spɪlt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He always spills his coffee.",
+        "es": "Él siempre derrama el café."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I spilt milk on the floor.",
+        "es": "Derramé leche en el suelo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has spilt ink on her shirt.",
+        "es": "Ella se ha manchado la camisa de tinta."
+      }
+    ]
+  },
+  {
+    "id": "avoid",
+    "base": "avoid",
+    "past": ["avoided"],
+    "participle": ["avoided"],
+    "thirdPerson": "avoids",
+    "gerund": "avoiding",
+    "translation": ["evitar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "əˈvɔɪd",
+      "past": "əˈvɔɪdɪd",
+      "participle": "əˈvɔɪdɪd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She avoids the motorway.",
+        "es": "Ella evita la autopista."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We avoided the rush hour.",
+        "es": "Evitamos la hora punta."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has avoided the question.",
+        "es": "Él ha evitado la pregunta."
+      }
+    ]
+  },
+  {
+    "id": "improve",
+    "base": "improve",
+    "past": ["improved"],
+    "participle": ["improved"],
+    "thirdPerson": "improves",
+    "gerund": "improving",
+    "translation": ["mejorar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ɪmˈpruːv",
+      "past": "ɪmˈpruːvd",
+      "participle": "ɪmˈpruːvd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "Practice improves your English.",
+        "es": "La práctica mejora tu inglés."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The weather improved on Sunday.",
+        "es": "El tiempo mejoró el domingo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "Her health has improved.",
+        "es": "Su salud ha mejorado."
+      }
+    ]
+  },
+  {
+    "id": "complain",
+    "base": "complain",
+    "past": ["complained"],
+    "participle": ["complained"],
+    "thirdPerson": "complains",
+    "gerund": "complaining",
+    "translation": ["quejarse"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "kəmˈpleɪn",
+      "past": "kəmˈpleɪnd",
+      "participle": "kəmˈpleɪnd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He complains about everything.",
+        "es": "Él se queja de todo."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The neighbours complained about the noise.",
+        "subject": "plural",
+        "es": "Los vecinos se quejaron del ruido."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "Nobody has complained so far.",
+        "es": "Nadie se ha quejado hasta ahora."
+      }
+    ]
+  },
+  {
+    "id": "recommend",
+    "base": "recommend",
+    "past": ["recommended"],
+    "participle": ["recommended"],
+    "thirdPerson": "recommends",
+    "gerund": "recommending",
+    "translation": ["recomendar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˌrekəˈmend",
+      "past": "ˌrekəˈmendɪd",
+      "participle": "ˌrekəˈmendɪd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "My dentist recommends this brand.",
+        "es": "Mi dentista recomienda esta marca."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She recommended a good hotel.",
+        "es": "Ella recomendó un buen hotel."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has recommended you for the job.",
+        "es": "Él te ha recomendado para el puesto."
+      }
+    ]
+  },
+  {
+    "id": "manage",
+    "base": "manage",
+    "past": ["managed"],
+    "participle": ["managed"],
+    "thirdPerson": "manages",
+    "gerund": "managing",
+    "translation": ["lograr", "gestionar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˈmænɪdʒ",
+      "past": "ˈmænɪdʒd",
+      "participle": "ˈmænɪdʒd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She manages a large hotel.",
+        "es": "Ella gestiona un hotel grande."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We managed to find a taxi.",
+        "es": "Logramos encontrar un taxi."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has managed the budget well.",
+        "es": "Él ha gestionado bien el presupuesto."
+      }
+    ]
+  },
+  {
+    "id": "achieve",
+    "base": "achieve",
+    "past": ["achieved"],
+    "participle": ["achieved"],
+    "thirdPerson": "achieves",
+    "gerund": "achieving",
+    "translation": ["lograr", "conseguir"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "əˈtʃiːv",
+      "past": "əˈtʃiːvd",
+      "participle": "əˈtʃiːvd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She always achieves her goals.",
+        "es": "Ella siempre logra sus objetivos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They achieved a great result.",
+        "es": "Consiguieron un gran resultado."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has achieved a lot this year.",
+        "es": "Él ha logrado mucho este año."
+      }
+    ]
+  },
+  {
+    "id": "borrow",
+    "base": "borrow",
+    "past": ["borrowed"],
+    "participle": ["borrowed"],
+    "thirdPerson": "borrows",
+    "gerund": "borrowing",
+    "translation": ["pedir prestado"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˈbɒrəʊ",
+      "past": "ˈbɒrəʊd",
+      "participle": "ˈbɒrəʊd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He borrows books from the library.",
+        "es": "Él saca libros de la biblioteca."
+      },
+      {
+        "tense": "past-simple",
+        "en": "I borrowed a pen from Ana.",
+        "es": "Le pedí prestado un boli a Ana."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has borrowed my bike.",
+        "es": "Ella me ha pedido prestada la bici."
+      }
+    ]
+  },
+  {
+    "id": "apologise",
+    "base": "apologise",
+    "past": ["apologised"],
+    "participle": ["apologised"],
+    "thirdPerson": "apologises",
+    "gerund": "apologising",
+    "translation": ["disculparse"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "əˈpɒlədʒaɪz",
+      "past": "əˈpɒlədʒaɪzd",
+      "participle": "əˈpɒlədʒaɪzd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He never apologises.",
+        "es": "Él nunca se disculpa."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She apologised for the delay.",
+        "es": "Ella se disculpó por el retraso."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have apologised to us.",
+        "es": "Se han disculpado con nosotros."
+      }
+    ]
+  },
+  {
+    "id": "explain",
+    "base": "explain",
+    "past": ["explained"],
+    "participle": ["explained"],
+    "thirdPerson": "explains",
+    "gerund": "explaining",
+    "translation": ["explicar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B1",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ɪkˈspleɪn",
+      "past": "ɪkˈspleɪnd",
+      "participle": "ɪkˈspleɪnd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The teacher explains it clearly.",
+        "es": "El profesor lo explica con claridad."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He explained the rules to me.",
+        "es": "Él me explicó las reglas."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have explained it twice.",
+        "es": "Lo he explicado dos veces."
+      }
+    ]
+  },
+  {
+    "id": "bend",
+    "base": "bend",
+    "past": ["bent"],
+    "participle": ["bent"],
+    "thirdPerson": "bends",
+    "gerund": "bending",
+    "translation": ["doblar"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "bend",
+      "past": "bent",
+      "participle": "bent"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The road bends to the left.",
+        "es": "La carretera gira a la izquierda."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He bent the wire into a hook.",
+        "es": "Él dobló el alambre en forma de gancho."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "Someone has bent my key.",
+        "es": "Alguien ha doblado mi llave."
+      }
+    ]
+  },
+  {
+    "id": "bet",
+    "base": "bet",
+    "past": ["bet"],
+    "participle": ["bet"],
+    "thirdPerson": "bets",
+    "gerund": "betting",
+    "translation": ["apostar"],
+    "type": "irregular",
+    "pattern": "aaa",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "bet",
+      "past": "bet",
+      "participle": "bet"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He never bets on horses.",
+        "es": "Él nunca apuesta a los caballos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She bet me five pounds yesterday.",
+        "es": "Ayer me apostó cinco libras."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have bet on the wrong team.",
+        "es": "Han apostado por el equipo equivocado."
+      }
+    ]
+  },
+  {
+    "id": "bleed",
+    "base": "bleed",
+    "past": ["bled"],
+    "participle": ["bled"],
+    "thirdPerson": "bleeds",
+    "gerund": "bleeding",
+    "translation": ["sangrar"],
+    "type": "irregular",
+    "pattern": "abb",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "bliːd",
+      "past": "bled",
+      "participle": "bled"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "My nose bleeds in dry weather.",
+        "es": "Me sangra la nariz cuando el tiempo es seco."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The cut bled for ten minutes.",
+        "es": "El corte sangró diez minutos."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "His gums have bled since Monday.",
+        "es": "Le sangran las encías desde el lunes."
+      }
+    ]
+  },
+  {
+    "id": "burst",
+    "base": "burst",
+    "past": ["burst"],
+    "participle": ["burst"],
+    "thirdPerson": "bursts",
+    "gerund": "bursting",
+    "translation": ["reventar", "estallar"],
+    "type": "irregular",
+    "pattern": "aaa",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "bɜːst",
+      "past": "bɜːst",
+      "participle": "bɜːst"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "A bubble bursts if you touch it.",
+        "es": "Una burbuja revienta si la tocas."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The pipe burst last night.",
+        "es": "La tubería reventó anoche."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The balloon has burst.",
+        "es": "El globo ha estallado."
+      }
+    ]
+  },
+  {
+    "id": "deal",
+    "base": "deal",
+    "past": ["dealt"],
+    "participle": ["dealt"],
+    "thirdPerson": "deals",
+    "gerund": "dealing",
+    "translation": ["tratar", "ocuparse"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "diːl",
+      "past": "delt",
+      "participle": "delt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She deals with difficult customers.",
+        "es": "Ella trata con clientes difíciles."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We dealt with the problem quickly.",
+        "es": "Nos ocupamos del problema enseguida."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has dealt with worse situations.",
+        "es": "Él se ha enfrentado a situaciones peores."
+      }
+    ]
+  },
+  {
+    "id": "dig",
+    "base": "dig",
+    "past": ["dug"],
+    "participle": ["dug"],
+    "thirdPerson": "digs",
+    "gerund": "digging",
+    "translation": ["cavar", "excavar"],
+    "type": "irregular",
+    "pattern": "u",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "dɪɡ",
+      "past": "dʌɡ",
+      "participle": "dʌɡ"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The dog digs holes in the lawn.",
+        "es": "El perro cava agujeros en el césped."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They dug a deep well.",
+        "es": "Excavaron un pozo profundo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "We have dug up the old roots.",
+        "es": "Hemos desenterrado las raíces viejas."
+      }
+    ]
+  },
+  {
+    "id": "forbid",
+    "base": "forbid",
+    "past": ["forbade"],
+    "participle": ["forbidden"],
+    "thirdPerson": "forbids",
+    "gerund": "forbidding",
+    "translation": ["prohibir"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "fəˈbɪd",
+      "past": "fəˈbæd",
+      "participle": "fəˈbɪdn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The law forbids smoking here.",
+        "es": "La ley prohíbe fumar aquí."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The king forbade the marriage.",
+        "es": "El rey prohibió el matrimonio."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have forbidden mobile phones.",
+        "es": "Han prohibido los móviles."
+      }
+    ]
+  },
+  {
+    "id": "forgive",
+    "base": "forgive",
+    "past": ["forgave"],
+    "participle": ["forgiven"],
+    "thirdPerson": "forgives",
+    "gerund": "forgiving",
+    "translation": ["perdonar"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "fəˈɡɪv",
+      "past": "fəˈɡeɪv",
+      "participle": "fəˈɡɪvn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She forgives him every time.",
+        "es": "Ella lo perdona siempre."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He forgave his brother in the end.",
+        "es": "Al final perdonó a su hermano."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have forgiven you.",
+        "es": "Te he perdonado."
+      }
+    ]
+  },
+  {
+    "id": "overcome",
+    "base": "overcome",
+    "past": ["overcame"],
+    "participle": ["overcome"],
+    "thirdPerson": "overcomes",
+    "gerund": "overcoming",
+    "translation": ["superar", "vencer"],
+    "type": "irregular",
+    "pattern": "aba",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˌəʊvəˈkʌm",
+      "past": "ˌəʊvəˈkeɪm",
+      "participle": "ˌəʊvəˈkʌm"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She overcomes every obstacle.",
+        "es": "Ella supera todos los obstáculos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He overcame his fear of flying.",
+        "es": "Él superó su miedo a volar."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "We have overcome many difficulties.",
+        "es": "Hemos superado muchas dificultades."
+      }
+    ]
+  },
+  {
+    "id": "seek",
+    "base": "seek",
+    "past": ["sought"],
+    "participle": ["sought"],
+    "thirdPerson": "seeks",
+    "gerund": "seeking",
+    "translation": ["buscar"],
+    "type": "irregular",
+    "pattern": "ought",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "siːk",
+      "past": "sɔːt",
+      "participle": "sɔːt"
+    },
+    "homophones": {
+      "past": ["sort"],
+      "participle": ["sort"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The company seeks new talent.",
+        "subject": "group",
+        "es": "La empresa busca nuevos talentos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They sought shelter from the storm.",
+        "es": "Buscaron refugio de la tormenta."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has sought legal advice.",
+        "es": "Él ha buscado asesoramiento legal."
+      }
+    ]
+  },
+  {
+    "id": "shrink",
+    "base": "shrink",
+    "past": ["shrank"],
+    "participle": ["shrunk"],
+    "thirdPerson": "shrinks",
+    "gerund": "shrinking",
+    "translation": ["encoger"],
+    "type": "irregular",
+    "pattern": "iau",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ʃrɪŋk",
+      "past": "ʃræŋk",
+      "participle": "ʃrʌŋk"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "Wool shrinks in hot water.",
+        "es": "La lana encoge con agua caliente."
+      },
+      {
+        "tense": "past-simple",
+        "en": "My jumper shrank in the wash.",
+        "es": "El jersey se me encogió al lavarlo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The market has shrunk this year.",
+        "es": "El mercado se ha reducido este año."
+      }
+    ]
+  },
+  {
+    "id": "sink",
+    "base": "sink",
+    "past": ["sank"],
+    "participle": ["sunk"],
+    "thirdPerson": "sinks",
+    "gerund": "sinking",
+    "translation": ["hundirse"],
+    "type": "irregular",
+    "pattern": "iau",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "sɪŋk",
+      "past": "sæŋk",
+      "participle": "sʌŋk"
+    },
+    "homophones": {
+      "base": ["sync"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "A stone sinks in water.",
+        "es": "Una piedra se hunde en el agua."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The ship sank in 1912.",
+        "es": "El barco se hundió en 1912."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The boat has sunk near the port.",
+        "es": "La barca se ha hundido cerca del puerto."
+      }
+    ]
+  },
+  {
+    "id": "spread",
+    "base": "spread",
+    "past": ["spread"],
+    "participle": ["spread"],
+    "thirdPerson": "spreads",
+    "gerund": "spreading",
+    "translation": ["extender", "propagar"],
+    "type": "irregular",
+    "pattern": "aaa",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "spred",
+      "past": "spred",
+      "participle": "spred"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The virus spreads quickly.",
+        "es": "El virus se propaga rápido."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The fire spread during the night.",
+        "es": "El fuego se propagó durante la noche."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The rumour has spread everywhere.",
+        "es": "El rumor se ha extendido por todas partes."
+      }
+    ]
+  },
+  {
+    "id": "spin",
+    "base": "spin",
+    "past": ["spun"],
+    "participle": ["spun"],
+    "thirdPerson": "spins",
+    "gerund": "spinning",
+    "translation": ["girar", "dar vueltas"],
+    "type": "irregular",
+    "pattern": "u",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "spɪn",
+      "past": "spʌn",
+      "participle": "spʌn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The wheel spins very fast.",
+        "es": "La rueda gira muy rápido."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She spun round to look at me.",
+        "es": "Ella se giró para mirarme."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The coin has spun off the table.",
+        "es": "La moneda se ha caído de la mesa girando."
+      }
+    ]
+  },
+  {
+    "id": "split",
+    "base": "split",
+    "past": ["split"],
+    "participle": ["split"],
+    "thirdPerson": "splits",
+    "gerund": "splitting",
+    "translation": ["dividir", "separar"],
+    "type": "irregular",
+    "pattern": "aaa",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "splɪt",
+      "past": "splɪt",
+      "participle": "splɪt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The river splits into two here.",
+        "es": "El río se divide en dos aquí."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We split the bill last night.",
+        "es": "Anoche dividimos la cuenta."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The band has split up.",
+        "es": "El grupo se ha separado."
+      }
+    ]
+  },
+  {
+    "id": "stick",
+    "base": "stick",
+    "past": ["stuck"],
+    "participle": ["stuck"],
+    "thirdPerson": "sticks",
+    "gerund": "sticking",
+    "translation": ["pegar", "clavar"],
+    "type": "irregular",
+    "pattern": "u",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "stɪk",
+      "past": "stʌk",
+      "participle": "stʌk"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "This label sticks to anything.",
+        "es": "Esta etiqueta se pega a cualquier cosa."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He stuck the photo on the wall.",
+        "es": "Él pegó la foto en la pared."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The drawer has stuck again.",
+        "es": "El cajón se ha vuelto a atascar."
+      }
+    ]
+  },
+  {
+    "id": "strike",
+    "base": "strike",
+    "past": ["struck"],
+    "participle": ["struck"],
+    "thirdPerson": "strikes",
+    "gerund": "striking",
+    "translation": ["golpear", "atacar"],
+    "type": "irregular",
+    "pattern": "u",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "straɪk",
+      "past": "strʌk",
+      "participle": "strʌk"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The clock strikes twelve.",
+        "es": "El reloj da las doce."
+      },
+      {
+        "tense": "past-simple",
+        "en": "Lightning struck the tower.",
+        "es": "Un rayo alcanzó la torre."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "Disaster has struck the region.",
+        "es": "El desastre ha golpeado la región."
+      }
+    ]
+  },
+  {
+    "id": "swear",
+    "base": "swear",
+    "past": ["swore"],
+    "participle": ["sworn"],
+    "thirdPerson": "swears",
+    "gerund": "swearing",
+    "translation": ["jurar", "decir palabrotas"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "sweə",
+      "past": "swɔː",
+      "participle": "swɔːn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He swears it is true.",
+        "es": "Él jura que es verdad."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She swore to tell the truth.",
+        "es": "Ella juró decir la verdad."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have sworn to keep the secret.",
+        "es": "He jurado guardar el secreto."
+      }
+    ]
+  },
+  {
+    "id": "sweep",
+    "base": "sweep",
+    "past": ["swept"],
+    "participle": ["swept"],
+    "thirdPerson": "sweeps",
+    "gerund": "sweeping",
+    "translation": ["barrer"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "swiːp",
+      "past": "swept",
+      "participle": "swept"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He sweeps the floor every night.",
+        "es": "Él barre el suelo todas las noches."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She swept the leaves off the path.",
+        "es": "Ella barrió las hojas del camino."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have swept the kitchen.",
+        "es": "He barrido la cocina."
+      }
+    ]
+  },
+  {
+    "id": "swing",
+    "base": "swing",
+    "past": ["swung"],
+    "participle": ["swung"],
+    "thirdPerson": "swings",
+    "gerund": "swinging",
+    "translation": ["balancear"],
+    "type": "irregular",
+    "pattern": "u",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "swɪŋ",
+      "past": "swʌŋ",
+      "participle": "swʌŋ"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The gate swings in the wind.",
+        "es": "La verja se balancea con el viento."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The monkey swung from tree to tree.",
+        "es": "El mono se balanceó de árbol en árbol."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The door has swung open.",
+        "es": "La puerta se ha abierto de golpe."
+      }
+    ]
+  },
+  {
+    "id": "tear",
+    "base": "tear",
+    "past": ["tore"],
+    "participle": ["torn"],
+    "thirdPerson": "tears",
+    "gerund": "tearing",
+    "translation": ["rasgar", "romper"],
+    "type": "irregular",
+    "pattern": "en",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "teə",
+      "past": "tɔː",
+      "participle": "tɔːn"
+    },
+    "homophones": {
+      "past": ["tour"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "This paper tears easily.",
+        "es": "Este papel se rasga con facilidad."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He tore the letter in half.",
+        "es": "Él rompió la carta por la mitad."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "I have torn my trousers.",
+        "es": "Me he roto los pantalones."
+      }
+    ]
+  },
+  {
+    "id": "withdraw",
+    "base": "withdraw",
+    "past": ["withdrew"],
+    "participle": ["withdrawn"],
+    "thirdPerson": "withdraws",
+    "gerund": "withdrawing",
+    "translation": ["retirar"],
+    "type": "irregular",
+    "pattern": "ew",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "wɪðˈdrɔː",
+      "past": "wɪðˈdruː",
+      "participle": "wɪðˈdrɔːn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She withdraws cash on Fridays.",
+        "es": "Ella saca dinero los viernes."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The army withdrew from the city.",
+        "subject": "group",
+        "es": "El ejército se retiró de la ciudad."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "He has withdrawn his offer.",
+        "es": "Él ha retirado su oferta."
+      }
+    ]
+  },
+  {
+    "id": "spoil",
+    "base": "spoil",
+    "past": ["spoilt"],
+    "participle": ["spoilt"],
+    "variants": {
+      "past": ["spoiled"],
+      "participle": ["spoiled"]
+    },
+    "thirdPerson": "spoils",
+    "gerund": "spoiling",
+    "translation": ["estropear", "mimar"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "spɔɪl",
+      "past": "spɔɪlt",
+      "participle": "spɔɪlt"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He spoils his grandchildren.",
+        "es": "Él mima a sus nietos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "The rain spoilt our picnic.",
+        "es": "La lluvia nos estropeó el pícnic."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "You have spoilt the surprise.",
+        "es": "Has estropeado la sorpresa."
+      }
+    ]
+  },
+  {
+    "id": "lean",
+    "base": "lean",
+    "past": ["leant"],
+    "participle": ["leant"],
+    "variants": {
+      "past": ["leaned"],
+      "participle": ["leaned"]
+    },
+    "thirdPerson": "leans",
+    "gerund": "leaning",
+    "translation": ["apoyarse", "inclinarse"],
+    "type": "irregular",
+    "pattern": "abb-t",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "liːn",
+      "past": "lent",
+      "participle": "lent"
+    },
+    "homophones": {
+      "past": ["lent"],
+      "participle": ["lent"]
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The tower leans to one side.",
+        "es": "La torre se inclina hacia un lado."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He leant against the wall.",
+        "es": "Él se apoyó en la pared."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has leant the ladder on the tree.",
+        "es": "Ella ha apoyado la escalera en el árbol."
+      }
+    ]
+  },
+  {
+    "id": "undergo",
+    "base": "undergo",
+    "past": ["underwent"],
+    "participle": ["undergone"],
+    "thirdPerson": "undergoes",
+    "gerund": "undergoing",
+    "translation": ["someterse a", "sufrir"],
+    "type": "irregular",
+    "pattern": "unique",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˌʌndəˈɡəʊ",
+      "past": "ˌʌndəˈwent",
+      "participle": "ˌʌndəˈɡɒn"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The car undergoes a test every year.",
+        "es": "El coche pasa una revisión todos los años."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She underwent surgery in May.",
+        "es": "Ella se sometió a una operación en mayo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The city has undergone big changes.",
+        "es": "La ciudad ha sufrido grandes cambios."
+      }
+    ]
+  },
+  {
+    "id": "ensure",
+    "base": "ensure",
+    "past": ["ensured"],
+    "participle": ["ensured"],
+    "thirdPerson": "ensures",
+    "gerund": "ensuring",
+    "translation": ["garantizar", "asegurar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ɪnˈʃɔː",
+      "past": "ɪnˈʃɔːd",
+      "participle": "ɪnˈʃɔːd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "This lock ensures your safety.",
+        "es": "Esta cerradura garantiza tu seguridad."
+      },
+      {
+        "tense": "past-simple",
+        "en": "They ensured that everyone had a seat.",
+        "es": "Se aseguraron de que todos tuvieran asiento."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The new rules have ensured fair play.",
+        "es": "Las nuevas normas han garantizado el juego limpio."
+      }
+    ]
+  },
+  {
+    "id": "reveal",
+    "base": "reveal",
+    "past": ["revealed"],
+    "participle": ["revealed"],
+    "thirdPerson": "reveals",
+    "gerund": "revealing",
+    "translation": ["revelar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "rɪˈviːl",
+      "past": "rɪˈviːld",
+      "participle": "rɪˈviːld"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The report reveals the truth.",
+        "es": "El informe revela la verdad."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She revealed her plans yesterday.",
+        "es": "Ella reveló sus planes ayer."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "The study has revealed a problem.",
+        "es": "El estudio ha revelado un problema."
+      }
+    ]
+  },
+  {
+    "id": "struggle",
+    "base": "struggle",
+    "past": ["struggled"],
+    "participle": ["struggled"],
+    "thirdPerson": "struggles",
+    "gerund": "struggling",
+    "translation": ["tener dificultades"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˈstrʌɡl",
+      "past": "ˈstrʌɡld",
+      "participle": "ˈstrʌɡld"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He struggles with maths.",
+        "es": "A él le cuestan las matemáticas."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We struggled to understand him.",
+        "es": "Nos costó entenderlo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has struggled to find work.",
+        "es": "A ella le ha costado encontrar trabajo."
+      }
+    ]
+  },
+  {
+    "id": "persuade",
+    "base": "persuade",
+    "past": ["persuaded"],
+    "participle": ["persuaded"],
+    "thirdPerson": "persuades",
+    "gerund": "persuading",
+    "translation": ["persuadir", "convencer"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "pəˈsweɪd",
+      "past": "pəˈsweɪdɪd",
+      "participle": "pəˈsweɪdɪd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "She persuades people easily.",
+        "es": "Ella convence a la gente con facilidad."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He persuaded me to go.",
+        "es": "Él me convenció para ir."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have persuaded the council.",
+        "es": "Han convencido al ayuntamiento."
+      }
+    ]
+  },
+  {
+    "id": "rely",
+    "base": "rely",
+    "past": ["relied"],
+    "participle": ["relied"],
+    "thirdPerson": "relies",
+    "gerund": "relying",
+    "translation": ["depender", "confiar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "rɪˈlaɪ",
+      "past": "rɪˈlaɪd",
+      "participle": "rɪˈlaɪd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The village relies on tourism.",
+        "es": "El pueblo depende del turismo."
+      },
+      {
+        "tense": "past-simple",
+        "en": "We relied on his advice.",
+        "es": "Confiamos en su consejo."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has always relied on her friends.",
+        "es": "Ella siempre ha confiado en sus amigos."
+      }
+    ]
+  },
+  {
+    "id": "acknowledge",
+    "base": "acknowledge",
+    "past": ["acknowledged"],
+    "participle": ["acknowledged"],
+    "thirdPerson": "acknowledges",
+    "gerund": "acknowledging",
+    "translation": ["reconocer", "admitir"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "əkˈnɒlɪdʒ",
+      "past": "əkˈnɒlɪdʒd",
+      "participle": "əkˈnɒlɪdʒd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "He acknowledges his mistakes.",
+        "es": "Él reconoce sus errores."
+      },
+      {
+        "tense": "past-simple",
+        "en": "She acknowledged the problem.",
+        "es": "Ella admitió el problema."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "They have acknowledged the error.",
+        "es": "Han reconocido el error."
+      }
+    ]
+  },
+  {
+    "id": "emphasise",
+    "base": "emphasise",
+    "past": ["emphasised"],
+    "participle": ["emphasised"],
+    "thirdPerson": "emphasises",
+    "gerund": "emphasising",
+    "translation": ["enfatizar", "subrayar"],
+    "type": "regular",
+    "pattern": "regular",
+    "level": "B2",
+    "routes": ["pro"],
+    "ipa": {
+      "base": "ˈemfəsaɪz",
+      "past": "ˈemfəsaɪzd",
+      "participle": "ˈemfəsaɪzd"
+    },
+    "examples": [
+      {
+        "tense": "present-simple",
+        "en": "The report emphasises the risks.",
+        "es": "El informe subraya los riesgos."
+      },
+      {
+        "tense": "past-simple",
+        "en": "He emphasised the last word.",
+        "es": "Él enfatizó la última palabra."
+      },
+      {
+        "tense": "present-perfect",
+        "en": "She has emphasised this point.",
+        "es": "Ella ha subrayado este punto."
       }
     ]
   }

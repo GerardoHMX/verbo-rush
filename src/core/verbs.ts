@@ -1,10 +1,17 @@
 import data from '../../content/verbs.json'
-import type { Example, Family, Form, Route, SpokenForm, Verb } from './types'
+import type { Example, Family, Form, Level, Route, SpokenForm, Verb } from './types'
 
 export const VERBS = data as Verb[]
 const byId = new Map(VERBS.map((v) => [v.id, v]))
 export const getVerb = (id: string) => byId.get(id)
 export const verbsFor = (route: Route) => VERBS.filter((v) => v.routes.includes(route))
+
+export const LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2']
+export const levelRank = (v: Verb) => LEVELS.indexOf(v.level)
+
+/** Verbos con los que se juega: en Pro, hasta el nivel elegido. */
+export const playable = (route: Route, level: Level) =>
+  verbsFor(route).filter((v) => route === 'explorer' || levelRank(v) <= LEVELS.indexOf(level))
 
 /** Formas que se enseñan. */
 export function formsOf(v: Verb, form: Form | 'base'): string[] {

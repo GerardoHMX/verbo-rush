@@ -2,17 +2,19 @@
   import { onDestroy, onMount, untrack } from 'svelte'
   import { app, go, persist } from '../state.svelte'
   import ChoicePanel from '../components/ChoicePanel.svelte'
+  import ClozePanel from '../components/ClozePanel.svelte'
   import Icon from '../components/Icon.svelte'
   import MicConsent from '../components/MicConsent.svelte'
   import SayPanel from '../components/SayPanel.svelte'
+  import WritePanel from '../components/WritePanel.svelte'
   import { recordAnswer, verbMedal } from '../core/mastery'
   import { listen, type Question } from '../core/questions'
   import { pointsFor } from '../core/scoring'
   import { playToday } from '../core/streak'
-  import type { Form, Medal } from '../core/types'
-  import { getVerb, spoken, verbsFor } from '../core/verbs'
+  import type { Form, Medal, Verb } from '../core/types'
+  import { getVerb, playable, spoken } from '../core/verbs'
   import { today } from '../core/dates'
-  import { feedback } from '../feedback'
+  import { feedback, tap } from '../feedback'
   import { t } from '../i18n'
   import { MODES, type ModeId } from '../modes'
   import type { Round } from '../modes/types'
@@ -24,7 +26,8 @@
   const profile = app.progress.profile
   const route = profile.route
   const only = untrack(() => (verbId ? getVerb(verbId) : undefined))
-  const pool = verbsFor(route)
+  const known = playable(route, profile.level)
+  const pool = only && !known.includes(only) ? [...known, only] : known
 
   let phase = $state<'intro' | 'ask' | 'right' | 'wrong' | 'done'>('ask')
   let q = $state.raw<Question | null>(null)
@@ -40,6 +43,7 @@
   let answered = 0
   let bestCombo = 0
   let missed = new Set<string>()
+  let written = new Map<string, Verb>()
   let before = new Map<string, Medal>()
   let active = 0
   let noMic = false
@@ -48,15 +52,21 @@
 
   const medalOf = (id: string) => verbMedal(app.progress.verbs[id], route)
 
+  function close() {
+    tap(profile.sound, 'close')
+    go('')
+  }
+
   function start() {
     // El reto diario se juega una vez al día.
     if (modeId === 'daily' && app.progress.daily.some((d) => d.date === today() && d.route === route)) return go('')
     before = new Map(pool.map((v) => [v.id, medalOf(v.id)]))
     combo = points = number = correct = answered = bestCombo = active = 0
     missed = new Set()
+    written = new Map()
     summary = null
     round = MODES[modeId].start({
-      route, pool, progress: app.progress.verbs, day: today(), rng: Math.random,
+      route, level: profile.level, pool, progress: app.progress.verbs, day: today(), rng: Math.random,
       mic: profile.mic && micSupported && !noMic, clock: profile.clock, only,
     })
     limit = round.seconds
@@ -86,12 +96,21 @@
   }
 
   function answer(value: string) {
-    if (phase !== 'ask' || !q || q.kind === 'say') return
+    if (phase !== 'ask' || !q || q.kind === 'say' || q.kind === 'write') return
     picked = value
     const ok = value === q.answer
     // Escuchar y elegir no demuestra que se recuerde la forma: solo da puntos.
-    if (q.kind === 'choice') record(q.verb.id, q.form, ok)
+    if (q.kind !== 'listen') record(q.verb.id, q.form, ok)
     settle(ok, false)
+  }
+
+  function wrote(ok: boolean, text: string) {
+    if (phase !== 'ask' || q?.kind !== 'write') return
+    picked = text
+    written.set(q.verb.id, q.verb)
+    record(q.verb.id, 'meaning', ok)
+    settle(ok, false)
+    if (profile.sound) speak(spoken(q.verb, 'base'))
   }
 
   function settle(ok: boolean, voice: boolean) {
@@ -105,7 +124,9 @@
       points += pointsFor(combo, voice)
       phase = 'right'
       if (profile.sound && q.kind === 'choice') speak(spoken(q.verb, q.form))
-      wait = setTimeout(advance, voice ? 1100 : limit ? 550 : 850)
+      if (profile.sound && q.kind === 'cloze') speak(q.verb.speakAs?.[q.form as 'past' | 'participle'] ?? q.answer)
+      // Al escribir no se avanza solo, para poder escuchar la palabra.
+      if (q.kind !== 'write') wait = setTimeout(advance, voice ? 1100 : q.kind === 'cloze' ? 1500 : limit ? 550 : 850)
     } else {
       combo = 0
       missed.add(q.verb.id)
@@ -139,7 +160,7 @@
       const day = today()
       p.streak = playToday(p.streak, day)
       const key = `${modeId}:${route}`
-      const score = modeId === 'timed' ? correct : points
+      const score = modeId === 'timed' || modeId === 'quiz' ? correct : points
       if (modeId !== 'daily' && !only && (modeId !== 'timed' || limit !== null) && score > (p.records[key] ?? 0)) {
         record = p.records[key] !== undefined
         p.records[key] = score
@@ -153,7 +174,7 @@
       persist()
     }
     summary = {
-      points, correct, answered, bestCombo, record, restMinutes,
+      points, correct, answered, bestCombo, record, restMinutes, quiz: modeId === 'quiz', words: [...written.values()],
       up: pool.filter((v) => medalOf(v.id) !== before.get(v.id)).map((v) => ({ verb: v, medal: medalOf(v.id) })),
       review: pool.filter((v) => missed.has(v.id)),
     }
@@ -185,10 +206,10 @@
 </script>
 
 {#if phase === 'done' && summary}
-  <Result {summary} again={modeId === 'daily' ? undefined : start} />
+  <Result {summary} onend={close} again={modeId === 'daily' ? undefined : start} />
 {:else if phase === 'intro'}
   <main class="page intro">
-    <button class="iconbtn" aria-label={t('play.exit')} onclick={() => go('')}><Icon name="close" /></button>
+    <button class="iconbtn" aria-label={t('play.exit')} onclick={close}><Icon name="close" /></button>
     <h1>{t('voice.introTitle')}</h1>
     {#if micSupported}<MicConsent onenable={start} />{:else}<p>{t('voice.unsupported')}</p>{/if}
     {#if tts.status !== 'none'}
@@ -201,7 +222,7 @@
 {:else if q}
   <main class="game">
     <header>
-      <button class="iconbtn" aria-label={t('play.exit')} onclick={() => go('')}><Icon name="close" /></button>
+      <button class="iconbtn" aria-label={t('play.exit')} onclick={close}><Icon name="close" /></button>
       <div class="mid">
         {#if limit !== null}<span class="big">{Math.ceil(left)}</span><span class="muted">{t('play.seconds')}</span>
         {:else}<span class="big">{points}</span><span class="muted">{t('play.points')}</span>{/if}
@@ -213,6 +234,10 @@
     </div>
     {#if q.kind === 'say'}
       {#key number}<SayPanel {q} bonus={modeId !== 'voice'} ok={phase === 'right'} ondone={said} ondenied={denied} />{/key}
+    {:else if q.kind === 'write'}
+      <WritePanel {q} {number} {route} {picked} phase={phase as 'ask' | 'right' | 'wrong'} onanswer={wrote} onnext={advance} />
+    {:else if q.kind === 'cloze'}
+      <ClozePanel {q} {route} {picked} phase={phase as 'ask' | 'right' | 'wrong'} onpick={answer} onnext={advance} />
     {:else}
       <ChoicePanel {q} {route} {picked} phase={phase as 'ask' | 'right' | 'wrong'} slots={modeId !== 'timed'} onpick={answer} onnext={advance} />
     {/if}
@@ -228,5 +253,10 @@
   .combo .big { font-size: 38px; }
   .bar { height: 8px; background: var(--card); flex: none; }
   .bar div { height: 8px; background: var(--ink); }
+  /* Teclado abierto en el móvil: se compacta la cabecera. */
+  @media (max-height: 460px) and (orientation: portrait), (max-height: 460px) and (max-width: 699px) {
+    .game { gap: 8px; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 8px; }
+    .mid .big { font-size: 40px; } .combo .big { font-size: 30px; }
+  }
   .intro { max-width: 560px; }
 </style>

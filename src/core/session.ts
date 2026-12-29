@@ -1,6 +1,7 @@
 import { routeForms } from './mastery'
 import { shuffle, type Rng } from './random'
 import type { Form, Route, Verb, VerbProgress } from './types'
+import { levelRank } from './verbs'
 
 export interface Item { verb: string; form: Form }
 export const ROUND = 10
@@ -17,7 +18,8 @@ export function pickItems(
   const due: (Item & { at: string })[] = []
   const active: Item[] = []
   const fresh: Item[] = []
-  for (const v of shuffle(pool, rng)) {
+  // Los verbos nuevos empiezan por el nivel más alto del jugador.
+  for (const v of shuffle(pool, rng).sort((a, b) => levelRank(b) - levelRank(a))) {
     const seen = progress[v.id]
     for (const form of forms) {
       const p = seen?.[form]
@@ -52,6 +54,21 @@ export function pickItems(
   // Un jugador nuevo repite los mismos pocos verbos.
   for (let i = 0, n = out.length; n > 0 && out.length < size; i++) out.push(out[i % n])
   return spread(shuffle(out, rng))
+}
+
+/** Como `pickItems`, pero cada verbo sale una sola vez. */
+export function distinctItems(
+  pool: Verb[], progress: Record<string, VerbProgress>, route: Route, day: string, rng: Rng, forms: Form[],
+): Item[] {
+  // Lo que falte se completa con verbos ya vistos y, después, con nuevos del nivel del jugador.
+  const extra = shuffle(pool, rng)
+    .sort((a, b) => Number(!!progress[b.id]) - Number(!!progress[a.id]) || levelRank(b) - levelRank(a))
+    .map((v): Item => ({ verb: v.id, form: shuffle(forms, rng)[0] }))
+  const out = new Map<string, Item>()
+  for (const i of [...pickItems(pool, progress, route, day, rng, ROUND, forms), ...extra]) {
+    if (out.size < ROUND && !out.has(i.verb)) out.set(i.verb, i)
+  }
+  return shuffle([...out.values()], rng)
 }
 
 /** Evita, cuando se puede, que el mismo verbo salga dos veces seguidas. */

@@ -14,7 +14,7 @@
   const all = $derived(verbsFor(route).map((v) => ({
     v, medal: verbMedal(app.progress.verbs[v.id], route), misses: verbMisses(app.progress.verbs[v.id]),
   })))
-  const ORDER = ['aaa', 'aba', 'abb', 'abb-t', 'ought', 'iau', 'en', 'unique', 'regular']
+  const ORDER = ['aaa', 'aba', 'abb', 'abb-t', 'ought', 'iau', 'u', 'ew', 'en', 'unique', 'regular']
   const patterns = $derived(ORDER.filter((p) => all.some((x) => x.v.pattern === p)))
   const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   const shown = $derived.by(() => {
@@ -23,7 +23,7 @@
     return all.filter(({ v, medal }) =>
       (!text || [v.base, ...v.past, ...v.participle, ...v.translation].some((w) => plain(w).includes(text))) &&
       (!f.type || v.type === f.type) && (!f.pattern || v.pattern === f.pattern) &&
-      (!f.level || String(v.level) === f.level) && (!f.medal || medal === f.medal),
+      (!f.level || v.level === f.level) && (!f.medal || medal === f.medal),
     ).sort((a, b) => f.sort === 'misses' ? b.misses - a.misses || az(a, b)
       : f.sort === 'az' ? az(a, b) : ORDER.indexOf(a.v.pattern) - ORDER.indexOf(b.v.pattern) || az(a, b))
   })
@@ -44,7 +44,7 @@
     <label>{t('collection.pattern')}<select id="pattern" bind:value={f.pattern}><option value="">{t('collection.all')}</option>
       {#each patterns as p}<option value={p}>{t(`pattern.${p}` as Key)}</option>{/each}</select></label>
     <label>{t('collection.level')}<select id="level" bind:value={f.level}><option value="">{t('collection.all')}</option>
-      {#each levels.levels as l}<option value={String(l.id)}>{l.id}. {l.name}</option>{/each}</select></label>
+      {#each levels.levels as l}<option value={l.id}>{l.id}, {l.name.toLowerCase()}</option>{/each}</select></label>
     <label>{t('collection.medal')}<select id="medal" bind:value={f.medal}><option value="">{t('collection.all')}</option>
       {#each MEDALS as m}<option value={m}>{t(`medal.${m}`)}</option>{/each}</select></label>
   </div>
@@ -56,7 +56,7 @@
         {#each g.items as { v, medal } (v.id)}
           <li><a href="#/verbo/{v.id}">
             <span class="forms" lang="en"><strong class="big">{v.base}</strong><span>{label(v, 'past')}, {label(v, 'participle')}</span></span>
-            <span class="side"><span class="muted">{label(v, 'meaning')}</span><MedalTag {medal} /></span>
+            <span class="side"><span class="muted">{label(v, 'meaning')}</span>{#if medal === 'new'}<span class="muted">{v.level}</span>{:else}<MedalTag {medal} />{/if}</span>
           </a></li>
         {/each}
       </ul>

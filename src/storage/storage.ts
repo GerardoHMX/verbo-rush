@@ -14,7 +14,7 @@ export const migrations: Record<number, (d: Raw) => Raw> = {}
 export const emptyProgress = (): Progress => ({
   schemaVersion: SCHEMA_VERSION,
   profile: {
-    nickname: '', avatar: 'fox', route: 'explorer', theme: 'system',
+    nickname: '', avatar: 'fox', route: 'explorer', level: 'A2', theme: 'system',
     sound: true, mic: false, clock: true, mode: 'trio', onboarded: false,
   },
   streak: newStreak(),

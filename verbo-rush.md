@@ -69,6 +69,8 @@ Los irregulares se agrupan por patrón (*sing-sang-sung*, *ring-rang-rung*), no 
 | Contrarreloj | Todas las formas posibles en 60 segundos | 1 |
 | Trío | Completar base, pasado y participio | 1 |
 | Dilo en voz alta | Pronunciar el verbo o la frase y recibir una nota | 1 |
+| Quiz | Completar 10 oraciones eligiendo entre tres opciones; al final, el puntaje [Decidido] | 1 |
+| Escribe | Escribir el verbo en inglés a partir de su significado, con el teclado del dispositivo, y escucharlo después [Decidido] | 1 |
 | Caza el error | Encontrar el verbo incorrecto en una frase | 2 |
 | Línea del tiempo | Elegir el tiempo verbal según la situación | 2 |
 | Jefe final | Quiz mixto que desbloquea el siguiente nivel | 2 |
@@ -275,13 +277,15 @@ Las fechas usan el día local del jugador, no UTC. La estructura completa está 
 Objetivo: comprobar si engancha antes de invertir en el resto.
 
 - [x] Elegir framework y crear el proyecto
-- [ ] Contenido de los 40 verbos, revisado (escrito en `content/verbs.json`; falta la revisión de Juan)
+- [ ] Contenido de los 142 verbos, revisado (escrito en `content/verbs.json`; falta la revisión de Juan)
 - [x] Motor de repaso y dominio, con pruebas
 - [x] Guardado en el dispositivo, con versión
 - [x] Rutas Explorador y Pro
 - [x] Modo Trío
 - [x] Modo Contrarreloj
 - [x] Modo Dilo en voz alta, con alternativa sin micrófono (falta probarlo con voces reales en móvil)
+- [x] Modo Quiz
+- [x] Modo Escribe
 - [x] Reto diario y racha con descansos
 - [x] Inicio, Partida, Resultado, Colección y Perfil
 - [x] Modo claro y oscuro
@@ -299,7 +303,7 @@ Objetivo: comprobar si engancha antes de invertir en el resto.
 
 ### Fase 2: versión completa
 
-- [ ] Los cinco niveles y 100 irregulares o más
+- [ ] Los cinco niveles (los 109 irregulares ya están, adelantados a la fase 1)
 - [ ] Caza el error, Línea del tiempo y Jefe final
 - [ ] Cuentas creadas por un adulto, con varios perfiles
 - [ ] Progreso en varios dispositivos
@@ -327,7 +331,18 @@ Hay 32 irregulares y 8 regulares.
 | Únicos | be-was/were-been, go-went-gone, do-did-done |
 | Regulares | play-played, work-worked, watch-watched, want-wanted, study-studied, stop-stopped, like-liked, help-helped |
 
-**Verbos de Explorador [Decidido]:** 24 de los 40; Pro usa todos.
+### Ampliación por nivel de inglés [Decidido]
+
+Juan pidió más verbos de A2, B1 y B2. Hay 142: 109 irregulares y 33 regulares. En Pro se elige nivel: los verbos nuevos salen primero del nivel elegido y también entran los anteriores. El reto diario es igual para quienes comparten ruta y nivel. La clasificación es aproximada y está pendiente de revisar.
+
+| Nivel | Verbos | Cuáles |
+|---|---|---|
+| A1 | 44 | be, have, do, go, come, eat, drink, sleep, run, swim, sing, read, write, see, make, take, give, learn, play, watch, like, want, help, study, put, buy, think, teach, say, tell, find, feel, get, speak, work, stop, know, meet, sit, drive, wear, live, open, ask |
+| A2 | 34 | cut, bring, catch, begin, lose, win, pay, send, spend, sell, keep, fly, ride, break, build, choose, forget, grow, hear, hold, hurt, leave, understand, wake, throw, draw, steal, become, travel, arrive, carry, try, decide, invite |
+| B1 | 32 | fall, lend, lead, blow, beat, burn, dream, shake, hide, bite, freeze, feed, fight, hang, hit, let, shut, set, rise, shoot, smell, spell, spill, avoid, improve, complain, recommend, manage, achieve, borrow, apologise, explain |
+| B2 | 32 | bend, bet, bleed, burst, deal, dig, forbid, forgive, overcome, seek, shrink, sink, spread, spin, split, stick, strike, swear, sweep, swing, tear, withdraw, spoil, lean, undergo, ensure, reveal, struggle, persuade, rely, acknowledge, emphasise |
+
+**Verbos de Explorador [Decidido]:** 24, todos de A1; Pro usa todos.
 
 - Irregulares (18): *be, have, do, go, come, eat, drink, sleep, run, swim, sing, read, write, see, make, take, give, learn*.
 - Regulares (6): *play, watch, like, want, help, study*.

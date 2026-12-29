@@ -2,28 +2,43 @@
   import type { Medal as MedalName, Verb } from '../core/types'
   export interface Summary {
     points: number; correct: number; answered: number; bestCombo: number; record: boolean; restMinutes: number
+    /** Quiz enseña el puntaje como aciertos sobre el total. */
+    quiz: boolean
     up: { verb: Verb; medal: MedalName }[]
     review: Verb[]
+    /** Palabras escritas, para escucharlas al terminar. */
+    words: Verb[]
   }
 </script>
 <script lang="ts">
-  import { go } from '../state.svelte'
+  import Icon from '../components/Icon.svelte'
   import Medal from '../components/Medal.svelte'
-  import { label } from '../core/verbs'
+  import { label, spoken } from '../core/verbs'
   import { t } from '../i18n'
-  let { summary: s, again }: { summary: Summary; again?: () => void } = $props()
+  import { speak, tts } from '../speech/tts.svelte'
+  let { summary: s, again, onend }: { summary: Summary; again?: () => void; onend: () => void } = $props()
   const focus = (el: HTMLElement) => el.focus()
 </script>
 
 <main>
   <header>
     <h1 tabindex="-1" {@attach focus}>{t(s.record ? 'result.record' : 'result.title')}</h1>
-    <p class="score"><span class="big">{s.points}</span> {t('result.points')}</p>
-    <p>{t('result.score', { correct: s.correct, total: s.answered })}. {t('result.combo', { n: s.bestCombo })}.</p>
+    {#if s.quiz}
+      <p class="score"><span class="big">{s.correct}/{s.answered}</span> {t('result.hits')}</p>
+      <p>{s.points} {t('result.points')}. {t('result.combo', { n: s.bestCombo })}.</p>
+    {:else}
+      <p class="score"><span class="big">{s.points}</span> {t('result.points')}</p>
+      <p>{t('result.score', { correct: s.correct, total: s.answered })}. {t('result.combo', { n: s.bestCombo })}.</p>
+    {/if}
   </header>
   <div class="body">
     {#if s.restMinutes}<p class="rest">{t('result.rest', { n: s.restMinutes })}</p>{/if}
     <div class="lists">
+      {#if s.words.length}<section><h2>{t('result.words')}</h2>
+        <ul>{#each s.words as verb}<li>
+          <span><strong lang="en">{verb.base}</strong> <span class="ipa">/{verb.ipa.base}/</span><br><span class="muted">{label(verb, 'meaning')}</span></span>
+          {#if tts.status !== 'none'}<button class="iconbtn" aria-label={t('verb.listen', { word: verb.base })} onclick={() => speak(spoken(verb, 'base'))}><Icon name="sound" /></button>{/if}
+        </li>{/each}</ul></section>{/if}
       {#if s.up.length}<section><h2>{t('result.up')}</h2>
         <ul>{#each s.up as { verb, medal }}<li><strong lang="en">{verb.base}</strong><Medal {medal} /></li>{/each}</ul></section>{/if}
       {#if s.review.length}<section><h2>{t('result.review')}</h2>
@@ -33,7 +48,7 @@
   </div>
   <footer>
     {#if again}<button class={['btn cut', { soft: s.restMinutes > 0 }]} onclick={again}>{t('result.again')}</button>{/if}
-    <button class={['btn cut', { soft: again && !s.restMinutes }]} onclick={() => go('')}>{t('result.end')}</button>
+    <button class={['btn cut', { soft: again && !s.restMinutes }]} onclick={onend}>{t('result.end')}</button>
   </footer>
 </main>
 
@@ -48,6 +63,7 @@
   .lists { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
   ul { list-style: none; margin: 10px 0 0; padding: 0; }
   li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; border-bottom: 2px solid var(--line); font-size: 18px; }
+  .ipa { font-family: system-ui, sans-serif; color: var(--muted); font-size: 16px; }
   .rest { background: var(--present); color: var(--night); padding: 16px 20px; font-weight: 600; }
   footer { position: sticky; bottom: 0; background: var(--bg); display: flex; gap: 12px; padding-block: 12px calc(16px + env(safe-area-inset-bottom)); }
   footer .btn { flex: 1; }

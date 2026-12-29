@@ -1,6 +1,7 @@
 <script lang="ts">
   import { app, persist } from '../state.svelte'
   import MicConsent from '../components/MicConsent.svelte'
+  import LevelPicker from '../components/LevelPicker.svelte'
   import RoutePicker from '../components/RoutePicker.svelte'
   import { t } from '../i18n'
   import { micSupported } from '../speech/recognition'
@@ -30,6 +31,9 @@
     </div>
   </section>
   <section class="wide"><h2>{t('profile.route')}</h2><RoutePicker value={p.route} onpick={(route) => set({ route })} /></section>
+  {#if p.route === 'pro'}
+    <section class="wide"><h2>{t('level.title')}</h2><LevelPicker value={p.level} onpick={(level) => set({ level })} /><p class="muted">{t('level.text')}</p></section>
+  {/if}
   <section><h2>{t('profile.theme')}</h2>
     <div class="seg">{#each ['system', 'light', 'dark'] as const as m}<button aria-pressed={p.theme === m} onclick={() => set({ theme: m })}>{t(`theme.${m}`)}</button>{/each}</div>
   </section>

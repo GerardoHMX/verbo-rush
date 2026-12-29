@@ -1,9 +1,10 @@
 import type { Question } from '../core/questions'
 import type { Rng } from '../core/random'
-import type { Route, Verb, VerbProgress } from '../core/types'
+import type { Level, Route, Verb, VerbProgress } from '../core/types'
 
 export interface ModeContext {
   route: Route
+  level: Level
   pool: Verb[]
   progress: Record<string, VerbProgress>
   day: string
@@ -30,4 +31,4 @@ export interface Mode {
   start(ctx: ModeContext): Round
 }
 
-export type ModeId = 'trio' | 'timed' | 'voice' | 'daily'
+export type ModeId = 'trio' | 'timed' | 'voice' | 'quiz' | 'write' | 'daily'
