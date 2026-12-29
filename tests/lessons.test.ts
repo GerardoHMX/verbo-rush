@@ -22,7 +22,7 @@ describe('camino', () => {
     expect(nextLesson('explorer', 'A2', ['be'])!.id).toBe('be-have')
     expect(nextLesson('explorer', 'A2', ['be', 'have'])!.id).toBe('go-eat')
     expect(nextLesson('pro', 'B1', [])!.level).toBe('B1')
-    expect(nextLesson('pro', 'B2', VERBS.filter((v) => v.level === 'B2').map((v) => v.id))!.level).toBe('A1')
+    expect(nextLesson('pro', 'C1', VERBS.filter((v) => v.level === 'C1').map((v) => v.id))!.level).toBe('A1')
     expect(nextLesson('pro', 'A1', VERBS.map((v) => v.id))).toBeUndefined()
     expect(isDone(getLesson('be-have')!, ['be', 'have'])).toBe(true)
   })

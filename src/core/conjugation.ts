@@ -65,7 +65,7 @@ function ask(verb: Verb, table: TenseTable, person: Person, rng: Rng): Conjugate
     goingTo: [],
     presentPerfect: [`have ${verb.base}`, `has ${verb.gerund}`],
   }
-  const wrong = [...persons.map((p) => p.text), ...shuffle(extra[key], rng)]
+  const wrong = [...persons.map((p) => p.text), ...shuffle(extra[key], rng), verb.gerund]
     .filter((o, i, a) => o !== answer && a.indexOf(o) === i && !verb.variants?.past?.includes(o) && !(key === 'pastSimple' && verb.avoid?.includes(o)))
   return {
     kind: 'conjugate', verb, tense: key, family, answer, who: shuffle(person.who, rng)[0],

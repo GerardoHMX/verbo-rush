@@ -49,6 +49,8 @@ export type Question = ChoiceQuestion | SayQuestion | ListenQuestion | ClozeQues
 
 /** Error típico: tratar el verbo como regular sin reglas de ortografía. */
 export const naivePast = (base: string) => (base.endsWith('e') ? `${base}d` : `${base}ed`)
+/** Otro error típico, para verbos con pocas formas distintas (quit, broadcast). */
+export const naiveParticiple = (base: string) => (base.endsWith('e') ? `${base}n` : `${base}en`)
 
 export function choice(item: Item, pool: Verb[], rng: Rng): ChoiceQuestion {
   const verb = getVerb(item.verb)!
@@ -89,7 +91,7 @@ export function cloze(verb: Verb, form: ClozeForm, rng: Rng): ClozeQuestion {
     if (subject !== 'plural') valid.add(verb.thirdPerson)
   }
   const near = [verb.base, verb.thirdPerson, verb.gerund, ...verb.past, ...verb.participle]
-  const wrong = [...new Set([...shuffle(near, rng), naivePast(verb.base)])].filter((w) => !valid.has(w)).slice(0, 2)
+  const wrong = [...new Set([...shuffle(near, rng), naivePast(verb.base), naiveParticiple(verb.base)])].filter((w) => !valid.has(w)).slice(0, 2)
   return {
     kind: 'cloze', verb, form, answer, es: example.es,
     before: example.en.slice(0, found.index), after: example.en.slice(found.index + answer.length),

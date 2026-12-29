@@ -293,7 +293,7 @@ Las fechas usan el día local del jugador, no UTC. La estructura completa está 
 Objetivo: comprobar si engancha antes de invertir en el resto.
 
 - [x] Elegir framework y crear el proyecto
-- [ ] Contenido de los 142 verbos, revisado (escrito en `content/verbs.json`; falta la revisión de Juan)
+- [ ] Contenido de los 428 verbos, revisado (escrito en `content/verbs.json`; falta la revisión de una persona que domine el inglés)
 - [x] Motor de repaso y dominio, con pruebas
 - [x] Guardado en el dispositivo, con versión
 - [x] Rutas Explorador y Pro
@@ -321,7 +321,7 @@ Objetivo: comprobar si engancha antes de invertir en el resto.
 
 ### Fase 2: versión completa
 
-- [ ] Los cinco niveles (los 109 irregulares ya están, adelantados a la fase 1)
+- [x] Los cinco niveles, de A1 a C1
 - [ ] Caza el error, Línea del tiempo y Jefe final
 - [ ] Cuentas creadas por un adulto, con varios perfiles
 - [ ] Progreso en varios dispositivos
@@ -351,14 +351,15 @@ Hay 32 irregulares y 8 regulares.
 
 ### Ampliación por nivel de inglés [Decidido]
 
-Juan pidió más verbos de A2, B1 y B2. Hay 142: 109 irregulares y 33 regulares. En Pro se elige nivel: los verbos nuevos salen primero del nivel elegido y también entran los anteriores. El reto diario es igual para quienes comparten ruta y nivel. La clasificación es aproximada y está pendiente de revisar.
+Una profesora recomendó al menos 206 irregulares y 205 regulares. Hay 428: 213 irregulares y 215 regulares. En Pro se elige nivel: los verbos nuevos salen primero del nivel elegido y también entran los anteriores. El reto diario es igual para quienes comparten ruta y nivel. C1 reúne verbos poco frecuentes o literarios. La clasificación es aproximada y está pendiente de revisar.
 
 | Nivel | Verbos | Cuáles |
 |---|---|---|
-| A1 | 44 | be, have, do, go, come, eat, drink, sleep, run, swim, sing, read, write, see, make, take, give, learn, play, watch, like, want, help, study, put, buy, think, teach, say, tell, find, feel, get, speak, work, stop, know, meet, sit, drive, wear, live, open, ask |
-| A2 | 34 | cut, bring, catch, begin, lose, win, pay, send, spend, sell, keep, fly, ride, break, build, choose, forget, grow, hear, hold, hurt, leave, understand, wake, throw, draw, steal, become, travel, arrive, carry, try, decide, invite |
-| B1 | 32 | fall, lend, lead, blow, beat, burn, dream, shake, hide, bite, freeze, feed, fight, hang, hit, let, shut, set, rise, shoot, smell, spell, spill, avoid, improve, complain, recommend, manage, achieve, borrow, apologise, explain |
-| B2 | 32 | bend, bet, bleed, burst, deal, dig, forbid, forgive, overcome, seek, shrink, sink, spread, spin, split, stick, strike, swear, sweep, swing, tear, withdraw, spoil, lean, undergo, ensure, reveal, struggle, persuade, rely, acknowledge, emphasise |
+| A1 | 88 | be, have, do, go, come, eat, drink, sleep, run, swim, sing, read, write, see, make, take, give, learn, play, watch, like, want, help, study, put, buy, think, teach, say, tell, find, feel, get, speak, work, stop, know, meet, sit, drive, wear, live, open, ask, call, clean, close, cook, dance, finish, laugh, listen, look, love, need, paint, rain, smile, start, talk, touch, turn, use, visit, wait, walk, wash, answer, jump, kiss, cry, brush, count, climb, enjoy, hate, change, add, move, phone, shop, thank, point, push, pull, kick, stand, show |
+| A2 | 108 | cut, bring, catch, begin, lose, win, pay, send, spend, sell, keep, fly, ride, break, build, choose, forget, grow, hear, hold, hurt, leave, understand, wake, throw, draw, steal, become, travel, arrive, carry, try, decide, invite, plan, drop, chat, prefer, agree, allow, appear, believe, belong, book, camp, collect, compare, complete, continue, copy, cross, deliver, describe, die, discuss, download, earn, end, explore, fail, fill, fix, follow, guess, happen, hope, hurry, imagine, include, introduce, join, lift, mix, offer, order, pack, plant, practise, prepare, pass, promise, receive, relax, remember, rent, repair, repeat, reply, return, save, share, shout, skate, sign, stay, taste, tidy, train, type, wish, worry, cost, mean, lie, ring, shine, light, upset |
+| B1 | 100 | fall, lend, lead, blow, beat, burn, dream, shake, hide, bite, freeze, feed, fight, hang, hit, let, shut, set, rise, shoot, smell, spell, spill, avoid, improve, complain, recommend, manage, achieve, borrow, apologise, explain, accept, advise, announce, argue, attack, behave, breathe, cancel, cause, celebrate, connect, control, create, damage, deny, destroy, develop, disappear, discover, encourage, escape, expect, involve, mention, notice, organise, perform, prevent, produce, protect, provide, realise, reduce, refuse, remind, replace, search, solve, succeed, suggest, support, survive, warn, quit, undo, redo, rebuild, rewrite, mistake, misunderstand, oversleep, overeat, overhear, overtake, stink, sting, slide, kneel, knit, sew, leap, reset, repay, misread, misspell, mishear, spit, retell |
+| B2 | 92 | bend, bet, bleed, burst, deal, dig, forbid, forgive, overcome, seek, shrink, sink, spread, spin, split, stick, strike, swear, sweep, swing, tear, withdraw, spoil, lean, undergo, ensure, reveal, struggle, persuade, rely, acknowledge, emphasise, abandon, adapt, assume, demand, hesitate, investigate, maintain, neglect, negotiate, postpone, pretend, pursue, reject, resign, resist, threaten, lay, arise, awake, bear, bind, bid, breed, broadcast, cast, cling, creep, flee, fling, foresee, forecast, grind, mislead, mow, oversee, override, outgrow, outdo, outrun, overdo, overthrow, overspend, prove, rethink, saw, shed, sow, speed, spring, strive, swell, tread, unwind, uphold, weave, weep, withhold, withstand, wring, offset |
+| C1 | 40 | allocate, alleviate, compel, comply, contemplate, deter, dismantle, endure, enhance, infer, mitigate, refrain, thwart, undermine, thrust, befall, behold, beset, dwell, forgo, foretell, forsake, partake, slay, sling, slit, smite, stride, strew, sublet, undercut, outbid, outshine, overhang, interweave, shear, mislay, underlie, underwrite, hew |
 
 **Verbos de Explorador [Decidido]:** 24, todos de A1; Pro usa todos.
 
@@ -375,6 +376,8 @@ Juan pidió más verbos de A2, B1 y B2. Hay 142: 109 irregulares y 33 regulares.
 - [x] Qué verbos de los 40 entran en Explorador: 24 (lista en el apartado 14)
 - [x] Color de cada tiempo verbal: cinco colores por familia (apartado 11)
 - [x] Origen de los dibujos: Fluent Emoji de Microsoft (licencia MIT), incluidos en la app; los 24 verbos de Explorador llevan dibujo en todas las pantallas; en Pro, solo algunos
+- [x] Logros: días practicando, racha, verbos aprendidos y medallas, con una imagen que se crea en el dispositivo. El apodo solo sale si se marca. De los días se guarda la cantidad, no cuáles
+- [x] Compartir e instalar desde Perfil. Una web no puede desinstalarse sola: se enseñan los pasos de cada dispositivo
 - [ ] Disponibilidad del nombre: dominio, tiendas de apps y registro de marcas. Una búsqueda web rápida no encontró ninguna app con ese nombre, pero eso no confirma que esté libre
 
 ## 16. Referencia: verboseningles.com.mx

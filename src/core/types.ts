@@ -1,6 +1,6 @@
 export type Route = 'explorer' | 'pro'
 /** Nivel del Marco Común Europeo de Referencia. */
-export type Level = 'A1' | 'A2' | 'B1' | 'B2'
+export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1'
 export type Medal = 'new' | 'bronze' | 'silver' | 'gold'
 /** Forma que se practica y se registra por separado en el progreso. */
 export type Form = 'past' | 'participle' | 'third' | 'meaning'
@@ -70,6 +70,8 @@ export interface Profile {
 export interface Streak {
   days: number
   best: number
+  /** Días con alguna partida o lección terminada. Es solo un número: no se guarda cuáles. */
+  total: number
   restDaysLeft: number
   lastPlayed: string | null
 }

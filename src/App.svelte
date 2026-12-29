@@ -1,10 +1,12 @@
 <script lang="ts">
+  import './install.svelte'
   import { registerSW } from 'virtual:pwa-register'
   import { app, applyTheme } from './state.svelte'
   import { tapEverywhere } from './feedback'
   import Icon from './components/Icon.svelte'
   import { t } from './i18n'
   import { isMode } from './modes'
+  import Awards from './screens/Awards.svelte'
   import Collection from './screens/Collection.svelte'
   import Learn from './screens/Learn.svelte'
   import Lesson from './screens/Lesson.svelte'
@@ -23,7 +25,7 @@
     { id: 'coleccion', icon: 'book', key: 'nav.collection' },
     { id: 'perfil', icon: 'user', key: 'nav.profile' },
   ] as const
-  const tab = $derived(path[0] === 'verbo' ? 'coleccion' : ['aprende', 'coleccion', 'perfil'].includes(path[0]) ? path[0] : '')
+  const tab = $derived(path[0] === 'verbo' ? 'coleccion' : ['aprende', 'coleccion', 'perfil'].includes(path[0]) ? path[0] : path[0] === 'logros' ? 'perfil' : '')
 
   let updateReady = $state(false)
   /** Recién abierta o recargada, aún no hay nada que interrumpir. */
@@ -61,6 +63,7 @@
       {:else if path[0] === 'coleccion'}<Collection />
       {:else if path[0] === 'verbo'}{#key path[1]}<VerbCard id={path[1] ?? ''} />{/key}
       {:else if path[0] === 'perfil'}<Profile />
+      {:else if path[0] === 'logros'}<Awards />
       {:else}<Home />{/if}
     </main>
   </div>

@@ -6,7 +6,7 @@ const byId = new Map(VERBS.map((v) => [v.id, v]))
 export const getVerb = (id: string) => byId.get(id)
 export const verbsFor = (route: Route) => VERBS.filter((v) => v.routes.includes(route))
 
-export const LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2']
+export const LEVELS: Level[] = ['A1', 'A2', 'B1', 'B2', 'C1']
 export const levelRank = (v: Verb) => LEVELS.indexOf(v.level)
 
 /** Verbos con los que se juega: en Pro, hasta el nivel elegido. */

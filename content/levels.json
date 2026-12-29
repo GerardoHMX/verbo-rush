@@ -15,6 +15,10 @@
     {
       "id": "B2",
       "name": "Intermedio alto"
+    },
+    {
+      "id": "C1",
+      "name": "Avanzado"
     }
   ],
   "routes": {

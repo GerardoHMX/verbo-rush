@@ -15,9 +15,10 @@ Es gratis y no pide cuenta. Funciona en el móvil, la tableta y el ordenador. Se
 ![Cuatro pantallas de la app: inicio, ficha del verbo drink, su conjugación y una pregunta de Trío](docs/app.png)
 
 - **Aprende paso a paso:** lecciones de dos verbos en tres pasos: conocerlos, conjugarlos y practicarlos.
-- **142 verbos de A1 a B2**, con significado, pronunciación, ejemplos y conjugación.
+- **428 verbos de A1 a C1** (213 irregulares y 215 regulares), con significado, pronunciación, ejemplos y conjugación.
 - **Dos rutas:** Explorador, de 8 a 11 años, con 24 verbos, dibujos y un botón que guía el orden (aprender, escribir, decir y jugar); y Pro, desde 12 años y para adultos, con todos los verbos y niveles.
 - **Repaso espaciado:** cada verbo vuelve a los 1, 3, 7, 14 y 30 días. Las medallas piden acertar en días distintos.
+- **Logros:** días practicando, racha, verbos aprendidos y medallas, con una imagen para compartir.
 - **Un color para cada tiempo:** presente, pasado, futuro, perfecto y condicional.
 
 | Modo | Cómo se juega |

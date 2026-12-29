@@ -1,8 +1,11 @@
 <script lang="ts">
   import { app, persist } from '../state.svelte'
+  import Icon from '../components/Icon.svelte'
+  import InstallApp from '../components/InstallApp.svelte'
   import MicConsent from '../components/MicConsent.svelte'
   import LevelPicker from '../components/LevelPicker.svelte'
   import RoutePicker from '../components/RoutePicker.svelte'
+  import ShareApp from '../components/ShareApp.svelte'
   import { t } from '../i18n'
   import { micSupported } from '../speech/recognition'
   import { tts } from '../speech/tts.svelte'
@@ -20,6 +23,7 @@
 
 <div class="page">
   <h1>{t('nav.profile')}</h1>
+  <a class="btn cut wide" href="#/logros"><Icon name="medal" size={30} />{t('profile.awards')}</a>
   <section>
     <label for="nick"><h2>{t('profile.nickname')}</h2></label>
     <input id="nick" type="text" maxlength="14" autocomplete="off" value={p.nickname} oninput={(e) => set({ nickname: e.currentTarget.value.trim() })}>
@@ -51,6 +55,8 @@
     {:else if p.mic}{@render toggle('mic', t('profile.mic'), p.mic, (mic) => set({ mic }))}
     {:else}<p class="muted">{t('profile.micOff')}</p><MicConsent />{/if}
   </section>
+  <section><h2>{t('install.title')}</h2><InstallApp /></section>
+  <section><h2>{t('share.title')}</h2><p class="muted">{t('share.text')}</p><ShareApp /></section>
   <p class="muted wide">{t('profile.privacy')}</p>
   <nav class="wide" aria-label={t('profile.about')}>
     {#each [['', 'about'], ['legal/#aviso', 'legal'], ['legal/#privacidad', 'privacyPage'], ['legal/#cookies', 'cookies']] as const as [path, key]}

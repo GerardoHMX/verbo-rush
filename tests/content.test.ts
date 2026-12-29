@@ -10,9 +10,10 @@ import { understood } from '../src/speech/match'
 const has = (s: string, w: string) => new RegExp(`\\b${w}\\b`, 'i').test(s)
 
 describe('contenido', () => {
-  it('tiene ids únicos, más de 100 irregulares, 24 de Explorador y todos los niveles', () => {
+  it('tiene ids únicos, al menos 206 irregulares y 205 regulares, 24 de Explorador y todos los niveles', () => {
     expect(new Set(VERBS.map((v) => v.id)).size).toBe(VERBS.length)
-    expect(VERBS.filter((v) => v.type === 'irregular').length).toBeGreaterThan(100)
+    expect(VERBS.filter((v) => v.type === 'irregular').length).toBeGreaterThanOrEqual(206)
+    expect(VERBS.filter((v) => v.type === 'regular').length).toBeGreaterThanOrEqual(205)
     expect(verbsFor('explorer')).toHaveLength(24)
     expect(LEVELS.map((l) => playable('pro', l).length)).toEqual(LEVELS.map((_, i) => VERBS.filter((v) => LEVELS.indexOf(v.level) <= i).length))
     LEVELS.forEach((l) => expect(VERBS.filter((v) => v.level === l).length).toBeGreaterThan(20))

@@ -54,7 +54,8 @@ export function load(store: Store): Progress {
     return {
       ...base, ...d, schemaVersion: SCHEMA_VERSION,
       profile: { ...base.profile, ...d.profile },
-      streak: { ...base.streak, ...d.streak },
+      // Quien ya jugaba empieza con su mejor racha: son, como mínimo, los días que ha practicado.
+      streak: { ...base.streak, total: d.streak?.best ?? 0, ...d.streak },
       playtime: { ...base.playtime, ...d.playtime },
       verbs: isObject(d.verbs) ? d.verbs as Progress['verbs'] : {},
       records: isObject(d.records) ? d.records as Progress['records'] : {},

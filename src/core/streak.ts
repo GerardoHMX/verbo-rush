@@ -5,7 +5,7 @@ export const MAX_RESTS = 2
 /** Cada siete días de racha se gana un descanso. */
 export const REST_EVERY = 7
 
-export const newStreak = (): Streak => ({ days: 0, best: 0, restDaysLeft: 1, lastPlayed: null })
+export const newStreak = (): Streak => ({ days: 0, best: 0, total: 0, restDaysLeft: 1, lastPlayed: null })
 
 export function playToday(s: Streak, day: string): Streak {
   const gap = s.lastPlayed ? daysBetween(s.lastPlayed, day) : null
@@ -16,7 +16,7 @@ export function playToday(s: Streak, day: string): Streak {
   const days = alive ? s.days + 1 : 1
   let rests = alive ? s.restDaysLeft - missed : 1
   if (alive && days % REST_EVERY === 0) rests = Math.min(MAX_RESTS, rests + 1)
-  return { days, best: Math.max(s.best, days), restDaysLeft: rests, lastPlayed: day }
+  return { days, best: Math.max(s.best, days), total: s.total + 1, restDaysLeft: rests, lastPlayed: day }
 }
 
 /** Lo que se enseña hoy: descuenta los descansos ya gastados y no muestra rachas perdidas. */

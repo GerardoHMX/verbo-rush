@@ -32,7 +32,7 @@
       <div class="forms">
         {#each ['base', 'past', 'participle'] as const as f}
           <div class={familyOf(f)}><span class="top">{t(`form.${f}`)}</span>
-            <div><strong class="big" lang="en">{label(v, f)}</strong><span class="ipa">/{v.ipa[f]}/</span></div>{@render hear(label(v, f), spoken(v, f))}</div>
+            <div><strong class={['big', { long: label(v, f).length > 8 }]} lang="en">{label(v, f)}</strong><span class="ipa">/{v.ipa[f]}/</span></div>{@render hear(label(v, f), spoken(v, f))}</div>
         {/each}
       </div>
       {#if variants.length}<p class="variant">{t('verb.variant', { words: variants.join(', ') })}</p>{/if}
@@ -57,6 +57,7 @@
   header { text-align: center; }
   .hero { display: flex; justify-content: center; align-items: center; gap: 20px; }
   h1 { font-size: min(clamp(84px, 26vw, 150px), 185vw / var(--n, 1)); }
+  @media (min-width: 700px) { h1 { font-size: min(150px, 155vw / var(--n, 1)); } }
   .tr { font-size: var(--t4); }
   .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: center; margin-top: 8px; }
   section { display: grid; gap: 12px; }
@@ -65,12 +66,13 @@
   .forms .top { grid-column: 1 / -1; background: var(--c); color: var(--night); margin: 0 -12px 0 -16px; padding: 4px 16px; font-weight: 600; font-size: var(--t3); }
   .forms div div { display: grid; gap: 4px; }
   .forms .big { font-size: clamp(36px, 10vw, 50px); }
+  .forms .long { font-size: min(35px, 10vw); }
   .ipa { font-family: system-ui, sans-serif; color: var(--muted); }
   .variant { font-weight: 600; }
   .ex { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; font-size: var(--t3); }
   .ex > :global(svg) { background: var(--c); color: var(--night); padding: 6px; width: 36px; height: 36px; }
   dl { margin: 0; display: grid; gap: 0 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
-  dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 2px solid var(--line); }
+  dl div { display: grid; grid-template-columns: minmax(min-content, 1fr) 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 2px solid var(--line); }
   dd { margin: 0; font-size: var(--t3); }
-  dt .tag { font-size: var(--t3); }
+  dt { overflow-wrap: normal; } dt .tag { font-size: var(--t3); }
 </style>

@@ -45,7 +45,7 @@
           {#each trio as f}
                         <div class={[f !== 'meaning' && familyOf(f), { target: f === q.form }]}>
               <span>{t(`form.${f}`)}</span>
-              <strong class={{ tight: label(q.verb, f).length > 8 && f !== 'meaning' }} lang={f === 'meaning' ? 'es' : 'en'}>{#if f === q.form && phase === 'ask'}<span aria-hidden="true">?</span><span class="sr">{t('play.missing')}</span>{:else}{label(q.verb, f)}{/if}</strong>
+              <strong class={{ tight: label(q.verb, f).length > 6 && f !== 'meaning' }} lang={f === 'meaning' ? 'es' : 'en'}>{#if f === q.form && phase === 'ask'}<span aria-hidden="true">?</span><span class="sr">{t('play.missing')}</span>{:else}{label(q.verb, f)}{/if}</strong>
             </div>
           {/each}
         </div>
@@ -89,7 +89,7 @@
   .slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .slots div { background: var(--panel); padding: 8px 6px 8px 8px; display: grid; gap: 2px; font-size: min(var(--t1), 4.4vw); align-content: start; border-top: 4px solid var(--line); }
   .slots strong { font-size: var(--t4); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
-  .slots .tight { font: 800 clamp(13px, 4.2vw, 24px)/1.3 'Saira Condensed', 'Arial Narrow', sans-serif; }
+  .slots .tight { font: 800 clamp(12px, 4vw, 24px)/1.3 'Saira Condensed', 'Arial Narrow', sans-serif; }
   .slots .target { background: var(--c, var(--lime)); border-color: var(--c, var(--lime)); color: var(--night); }
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .opt { background: var(--card); min-height: clamp(64px, 11.5dvh, 108px); padding: 8px 10px; display: flex; align-items: center; justify-content: center; gap: 5px; font: 800 min(clamp(28px, 9.4vw, 46px), (111vw - 178px) / var(--n, 1))/1.05 'Saira Condensed', 'Arial Narrow', sans-serif; }
@@ -109,7 +109,7 @@
     h1 { font-size: min(clamp(110px, 17vw, 210px), 185vw / var(--n, 1)); }
     .row:has(:global(img)) h1 { font-size: min(clamp(100px, 14vw, 150px), 95vw / var(--n, 1)); }
     .opt { font-size: 52px; min-height: 130px; } .long { font-size: 36px; }
-    .slots strong { font-size: clamp(28px, 8vw, 38px); } .slots .tight { font-size: 24px; }
+    .slots strong { font-size: clamp(28px, 8vw, 34px); } .slots .tight { font-size: 24px; }
   }
   @media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
     .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }

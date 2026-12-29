@@ -38,11 +38,12 @@
       <a href="#/perfil"><span>{profile.nickname ? t('home.hello', { name: profile.nickname }) : profile.route === 'pro' ? t('route.proLevel', { level: profile.level }) : t('route.explorer')}</span>
         <img src="emoji/{profile.avatar}.svg" alt="" width="36" height="36"></a>
     </div>
-    <div class="stats">
+    <a class="stats" href="#/logros" aria-label={t('home.awards', { days: streak.days, streak: t(streak.days === 1 ? 'home.streak.one' : 'home.streak') })}>
       <div><span class="big lime">{streak.days}</span><span>{t(streak.days === 1 ? 'home.streak.one' : 'home.streak')}</span></div>
       {#if record}<div><span class="big">{record}</span><span>{t('home.record')}</span></div>
       {:else}<div><span class="big">{medals}</span><span>{t('home.mastered')}</span></div>{/if}
-    </div>
+      <Icon name="next" size={28} />
+    </a>
   </header>
   <div class="actions">
     {#if g}
@@ -88,7 +89,7 @@
   h1 { font-size: clamp(26px, 8vw, 32px); white-space: nowrap; flex: none; }
   .top a { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600; text-decoration: none; }
   .top a span { text-align: right; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stats { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; text-decoration: none; }
   .stats div { display: grid; gap: 4px; align-content: start; font-size: var(--t1); line-height: 1.2; }
   .stats .big { font-size: clamp(60px, 11dvh, 110px); line-height: .85; }
   .lime { color: var(--lime); }
@@ -116,7 +117,7 @@
     .home { display: grid; grid-template-columns: 2fr 3fr; }
     .actions { padding: 32px; gap: 16px; }
     header { padding: 32px; }
-    .stats { grid-template-columns: 1fr; gap: 32px; }
+    .stats { grid-template-columns: 1fr auto; gap: 32px 16px; } .stats :global(svg) { grid-area: 1 / 2 / 3; }
     .stats .big { font-size: clamp(90px, 20dvh, 180px); }
     .play .big { font-size: clamp(90px, 20dvh, 170px); } .guided .big { font-size: min(20dvh, 13vw); }
   }
