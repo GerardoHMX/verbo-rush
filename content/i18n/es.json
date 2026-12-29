@@ -1,0 +1,82 @@
+{
+  "app.name": "Verbo Rush",
+  "nav.home": "Inicio", "nav.collection": "Colección", "nav.profile": "Perfil", "nav.label": "Secciones", "nav.back": "Volver",
+
+  "welcome.title": "Elige tu ruta",
+  "welcome.text": "Puedes cambiarla cuando quieras sin perder nada.",
+  "route.explorer": "Explorador", "route.pro": "Pro",
+  "route.explorer.text": "De 8 a 11 años. 24 verbos cotidianos, con dibujos y sin prisa.",
+  "route.pro.text": "Desde 12 años y adultos. 40 verbos, tres formas y contrarreloj.",
+  "route.current": "Ruta {route}",
+
+  "home.play": "Jugar", "home.streak": "días de racha", "home.streak.one": "día de racha",
+  "home.record": "récord Contrarreloj", "home.mastered": "verbos con medalla",
+  "home.mode": "Modo de juego",
+  "home.daily": "Reto diario", "home.daily.todo": "Sin jugar hoy", "home.daily.done": "Hecho: {correct} de {total}",
+  "home.hello": "Hola, {name}",
+
+  "mode.trio": "Trío", "mode.timed": "Contrarreloj", "mode.voice": "Dilo", "mode.daily": "Reto diario",
+  "mode.trio.text": "Completa sus formas", "mode.timed.text": "Todas las que puedas",
+  "mode.timed.free": "15 preguntas sin reloj", "mode.voice.text": "Di el verbo en voz alta",
+
+  "form.base": "Base", "form.past": "Pasado", "form.participle": "Participio", "form.third": "Presente con she", "form.meaning": "Significado",
+  "family.present": "Presente", "family.past": "Pasado", "family.future": "Futuro", "family.perfect": "Perfecto", "family.conditional": "Condicional",
+
+  "play.exit": "Salir de la partida", "play.seconds": "segundos", "play.combo": "combo", "play.points": "puntos",
+  "play.progress": "Pregunta {n} de {total}", "play.pick": "Elige la forma que falta", "play.pickMeaning": "¿Qué significa?",
+  "play.right": "¡Bien!", "play.wrong": "Se dice", "play.meaningWrong": "Significa", "play.next": "Seguir",
+  "play.missing": "falta",
+
+  "voice.sayWord": "Di esta palabra", "voice.sayForm": "Di esta forma del verbo",
+  "voice.speak": "Pulsa y habla", "voice.listening": "Te escucho…", "voice.skip": "Saltar",
+  "voice.ok": "Se te entiende", "voice.retry": "No lo he pillado. Prueba otra vez.",
+  "voice.enough": "A veces el micrófono no acierta. No pasa nada, seguimos.",
+  "voice.error": "El micrófono no responde. Puedes saltar esta ronda.",
+  "voice.denied": "No hay permiso para usar el micrófono. Seguimos escuchando.",
+  "voice.bonus": "Ronda extra", "voice.reveal": "La forma es",
+  "listen.title": "¿Qué has oído?", "listen.again": "Escuchar otra vez",
+  "voice.introTitle": "Dilo en voz alta",
+  "voice.unsupported": "Este navegador no reconoce la voz. Puedes jugar escuchando y eligiendo.",
+  "voice.noAudio": "Este dispositivo no tiene voz en inglés ni micrófono activado, así que este modo no puede jugarse aquí.",
+  "voice.playTrio": "Jugar a Trío",
+
+  "mic.title": "Usar el micrófono",
+  "mic.text": "Tu navegador puede enviar tu voz a servidores externos para reconocerla. Verbo Rush no guarda grabaciones.",
+  "mic.adult": "Tengo 14 años o más, o un adulto me da permiso",
+  "mic.enable": "Activar micrófono", "mic.without": "Jugar sin micrófono",
+
+  "result.title": "Partida terminada", "result.points": "puntos", "result.score": "{correct} de {total} aciertos", "result.combo": "Mejor combo: {n}",
+  "result.record": "¡Nuevo récord!", "result.up": "Suben de medalla", "result.review": "Toca repasar",
+  "result.clean": "Ningún fallo. Vuelve mañana para que no se te olviden.",
+  "result.again": "Otra", "result.end": "Terminar",
+  "result.rest": "Llevas {n} minutos jugando hoy y ya has practicado mucho. Buen momento para descansar.",
+
+  "medal.new": "Sin medalla", "medal.bronze": "Bronce", "medal.silver": "Plata", "medal.gold": "Oro",
+
+  "collection.search": "Buscar verbo o traducción", "collection.type": "Tipo", "collection.pattern": "Patrón", "collection.level": "Nivel",
+  "collection.medal": "Dominio", "collection.sort": "Orden", "collection.all": "Todos",
+  "collection.count": "{n} verbos", "collection.count.one": "1 verbo", "collection.empty": "Ningún verbo coincide. Prueba con otros filtros.",
+  "collection.clear": "Quitar filtros",
+  "sort.pattern": "Por patrón", "sort.az": "De la A a la Z", "sort.misses": "Los que más fallas",
+  "type.regular": "Regulares", "type.irregular": "Irregulares", "type.regular.one": "Regular", "type.irregular.one": "Irregular",
+  "pattern.aaa": "Las tres formas iguales", "pattern.ought": "Pasado en -ought o -aught", "pattern.abb": "Pasado y participio iguales",
+  "pattern.abb-t": "Pasado y participio en -t", "pattern.iau": "Vocales i, a, u", "pattern.en": "Participio en -en o -n",
+  "pattern.aba": "Base y participio iguales", "pattern.unique": "Únicos", "pattern.regular": "Regulares",
+
+  "verb.forms": "Formas", "verb.examples": "Ejemplos", "verb.tenses": "Tiempos", "verb.listen": "Escuchar {word}",
+  "verb.variant": "También verás {words}. Es una variante válida.", "verb.play": "Jugar con este verbo", "verb.missing": "No existe ese verbo.",
+  "tense.presentSimple": "Presente simple", "tense.presentContinuous": "Presente continuo", "tense.pastSimple": "Pasado simple",
+  "tense.pastContinuous": "Pasado continuo", "tense.goingTo": "Futuro con going to", "tense.will": "Futuro con will",
+  "tense.presentPerfect": "Presente perfecto", "tense.pastPerfect": "Pasado perfecto", "tense.conditional": "Condicional",
+
+  "profile.nickname": "Apodo", "profile.nicknameHelp": "Mejor que no sea tu nombre real.", "profile.avatar": "Avatar", "profile.route": "Ruta",
+  "profile.theme": "Tema", "theme.system": "Automático", "theme.light": "Claro", "theme.dark": "Oscuro",
+  "profile.sound": "Sonido", "profile.clock": "Reloj en Contrarreloj", "profile.clockHelp": "Sin reloj son 15 preguntas, sin prisa.",
+  "profile.mic": "Micrófono", "profile.micOff": "Desactivado. Se puede jugar a todo sin él.",
+  "profile.micUnsupported": "Este navegador no reconoce la voz.",
+  "profile.voice": "Voz en inglés", "tts.british": "Británica", "tts.other": "Tu dispositivo no tiene voz británica: el acento será otro.",
+  "tts.none": "Tu dispositivo no tiene voz en inglés. Se juega sin audio.",
+  "profile.privacy": "Tu progreso se guarda solo en este dispositivo.",
+  "avatar.fox": "Zorro", "avatar.panda": "Panda", "avatar.owl": "Búho", "avatar.lion": "León", "avatar.octopus": "Pulpo", "avatar.frog": "Rana", "avatar.penguin": "Pingüino", "avatar.robot": "Robot",
+  "storage.failed": "No se puede guardar el progreso en este navegador. Si cierras la app, se perderá."
+}

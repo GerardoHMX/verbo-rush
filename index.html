@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Verbo Rush</title>
+    <meta name="description" content="Aprende los verbos en inglés jugando partidas de un minuto.">
+    <meta name="theme-color" content="#F4F6F5">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script>
+      // Evita el destello de tema claro antes de que cargue la app.
+      try {
+        var p = JSON.parse(localStorage.getItem('verbo-rush:progress') || '{}').profile || {}
+        var d = p.theme === 'dark' || (p.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = d ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "levels": [
+    {
+      "id": 1,
+      "name": "Básico"
+    },
+    {
+      "id": 2,
+      "name": "Pasado"
+    }
+  ],
+  "routes": {
+    "explorer": {
+      "forms": [
+        "past",
+        "meaning"
+      ],
+      "timedSeconds": 120
+    },
+    "pro": {
+      "forms": [
+        "past",
+        "participle"
+      ],
+      "timedSeconds": 60
+    }
+  }
+}

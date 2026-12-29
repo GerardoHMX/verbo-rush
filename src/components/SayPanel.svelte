@@ -1,0 +1,80 @@
+<script lang="ts">
+  import { onDestroy } from 'svelte'
+  import type { SayQuestion } from '../core/questions'
+  import { familyOf, label, spoken } from '../core/verbs'
+  import { t, type Key } from '../i18n'
+  import { understood } from '../speech/match'
+  import { hear } from '../speech/recognition'
+  import { hush, speak, tts } from '../speech/tts.svelte'
+  import Icon from './Icon.svelte'
+
+  let { q, bonus, ok, ondone, ondenied }: {
+    q: SayQuestion; bonus: boolean; ok: boolean; ondone: (ok: boolean) => void; ondenied: () => void
+  } = $props()
+  const TRIES = 3
+  let tries = $state(0)
+  let listening = $state(false)
+  let message = $state<Key | null>(null)
+  let session: ReturnType<typeof hear> | null = null
+  let gone = false
+
+  const family = $derived(familyOf(q.form))
+  const spent = $derived(tries >= TRIES)
+  const visible = $derived(q.showWord || spent || ok)
+
+  async function talk() {
+    if (listening || ok) return
+    hush()
+    listening = true
+    message = null
+    session = hear()
+    const r = await session.result
+    if (gone) return
+    listening = false
+    if ('error' in r) {
+      if (r.error === 'denied') return ondenied()
+      message = 'voice.error'
+      return
+    }
+    if (understood(q.verb, q.form, r.heard)) return ondone(true)
+    tries++
+    message = spent ? 'voice.enough' : 'voice.retry'
+  }
+  onDestroy(() => { gone = true; session?.cancel() })
+</script>
+
+<div class="say">
+  <div class="ask">
+    {#if bonus}<p class="bonus">{t('voice.bonus')}</p>{/if}
+    <p>{t(q.showWord ? 'voice.sayWord' : 'voice.sayForm')}</p>
+    <span class="tag {family}"><Icon name={family} size={22} />{t(`form.${q.form}`)}</span>
+    <h1 lang="en">{visible ? label(q.verb, q.form) : q.verb.base}</h1>
+    <p class="muted">{#if visible}<span class="ipa">/{q.verb.ipa[q.form]}/</span>{/if} {label(q.verb, 'meaning')}</p>
+    {#if visible && tts.status !== 'none'}
+      <button class="iconbtn" aria-label={t('verb.listen', { word: label(q.verb, q.form) })} disabled={listening} onclick={() => speak(spoken(q.verb, q.form))}><Icon name="sound" /></button>
+    {/if}
+  </div>
+  <div class="actions">
+    <p aria-live="polite" class="msg">{#if ok}<strong>{t('voice.ok')}</strong>{:else if message}{t(message)}{/if}</p>
+    {#if !spent && !ok}
+      <button class={['btn cut mic', { listening }]} onclick={talk}><Icon name="mic" size={36} />{t(listening ? 'voice.listening' : 'voice.speak')}</button>
+    {/if}
+    {#if !ok}<button class={['btn cut', { soft: !spent }]} onclick={() => ondone(false)}>{t(spent ? 'play.next' : 'voice.skip')}</button>{/if}
+  </div>
+</div>
+
+<style>
+  .say { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .ask { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; }
+  h1 { font-size: clamp(64px, min(27vw, 17dvh), 170px); }
+  p { font-size: 18px; }
+  .bonus { font-weight: 600; background: var(--lime); color: var(--night); padding: 4px 10px; }
+  .ipa { font-family: system-ui, sans-serif; margin-right: 8px; }
+  .actions { display: grid; gap: 12px; }
+  .msg { min-height: 52px; display: grid; align-content: end; }
+  .msg strong { font: 800 34px/1 'Saira Condensed', sans-serif; }
+  .mic { min-height: 104px; font-size: 36px; }
+  .listening { background: var(--past); animation: beat 1s infinite alternate; }
+  @keyframes beat { to { opacity: .7; } }
+  @media (min-width: 900px), (min-width: 700px) and (orientation: landscape) { .say { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; } }
+</style>
