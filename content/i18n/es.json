@@ -1,6 +1,6 @@
 {
   "app.name": "Verbo Rush",
-  "nav.home": "Inicio", "nav.collection": "Colección", "nav.profile": "Perfil", "nav.label": "Secciones", "nav.back": "Volver",
+  "nav.home": "Inicio", "nav.learn": "Aprende", "nav.collection": "Colección", "nav.profile": "Perfil", "nav.label": "Secciones", "nav.back": "Volver",
 
   "welcome.title": "Elige tu ruta",
   "welcome.text": "Puedes cambiarla cuando quieras sin perder nada.",
@@ -8,6 +8,17 @@
   "route.explorer.text": "De 8 a 11 años. {n} verbos cotidianos, con dibujos y sin prisa.",
   "route.pro.text": "Desde 12 años y adultos. {n} verbos de A1 a B2, tres formas y contrarreloj.",
   "route.proLevel": "Pro, {level}",
+  "learn.title": "Aprende paso a paso", "learn.text": "Cada lección tiene dos verbos: los conoces, los conjugas y los practicas.",
+  "learn.lesson": "Lección {n}", "learn.start": "Empezar", "learn.next": "Siguiente", "learn.done": "Hecha", "learn.progress": "{done} de {total} lecciones",
+  "learn.all": "¡Has completado todas las lecciones!", "learn.and": "{a} y {b}",
+  "learn.play": "Juega con lo aprendido", "learn.playText": "Solo salen los {n} verbos de tus lecciones.", "learn.playLocked": "Termina tu primera lección para abrir los juegos con lo aprendido.",
+  "learn.writeLocked": "Escribe se abre con 4 verbos.",
+  "stage.meet": "Conoce", "stage.conjugate": "Conjuga", "stage.practise": "Practica",
+  "lesson.exit": "Salir de la lección", "lesson.next": "Siguiente", "lesson.toConjugate": "A conjugar", "lesson.ready": "Lo tengo",
+  "lesson.example": "Ejemplo", "lesson.table": "Así se conjuga", "lesson.pick": "Elige la forma correcta",
+  "lesson.tipBe": "«Be» es especial: cambia con cada persona.", "lesson.tipThird": "Con he, she e it se usa «{word}».", 
+  "lesson.tipRegular": "Es regular: el pasado termina en -ed.", "lesson.tipIrregular": "Es irregular: el pasado es «{word}».",
+  "lesson.finished": "¡Lección completada!", "lesson.now": "Ya conoces", "lesson.nextLesson": "Siguiente lección", "lesson.back": "Volver al camino",
   "level.title": "Tu nivel", "level.text": "Primero salen los verbos nuevos de tu nivel. También entran los de niveles anteriores.", "level.count": "{n} verbos",
 
   "home.play": "Jugar", "home.streak": "días de racha", "home.streak.one": "día de racha",
@@ -84,6 +95,7 @@
   "profile.micUnsupported": "Este navegador no reconoce la voz.",
   "profile.voice": "Voz en inglés", "tts.british": "Británica", "tts.other": "Tu dispositivo no tiene voz británica: el acento será otro.",
   "tts.none": "Tu dispositivo no tiene voz en inglés. Se juega sin audio.",
+  "profile.about": "Sobre Verbo Rush", "profile.legal": "Aviso legal", "profile.privacyPage": "Privacidad", "profile.cookies": "Cookies",
   "profile.privacy": "Tu progreso se guarda solo en este dispositivo.",
   "avatar.fox": "Zorro", "avatar.panda": "Panda", "avatar.owl": "Búho", "avatar.lion": "León", "avatar.octopus": "Pulpo", "avatar.frog": "Rana", "avatar.penguin": "Pingüino", "avatar.robot": "Robot",
   "storage.failed": "No se puede guardar el progreso en este navegador. Si cierras la app, se perderá."

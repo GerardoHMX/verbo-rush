@@ -37,7 +37,7 @@
       {#if s.words.length}<section><h2>{t('result.words')}</h2>
         <ul>{#each s.words as verb}<li>
           <span><strong lang="en">{verb.base}</strong> <span class="ipa">/{verb.ipa.base}/</span><br><span class="muted">{label(verb, 'meaning')}</span></span>
-          {#if tts.status !== 'none'}<button class="iconbtn" aria-label={t('verb.listen', { word: verb.base })} onclick={() => speak(spoken(verb, 'base'))}><Icon name="sound" /></button>{/if}
+          {#if tts.status !== 'none'}<button data-quiet class="iconbtn" aria-label={t('verb.listen', { word: verb.base })} onclick={() => speak(spoken(verb, 'base'))}><Icon name="sound" /></button>{/if}
         </li>{/each}</ul></section>{/if}
       {#if s.up.length}<section><h2>{t('result.up')}</h2>
         <ul>{#each s.up as { verb, medal }}<li><strong lang="en">{verb.base}</strong><Medal {medal} /></li>{/each}</ul></section>{/if}

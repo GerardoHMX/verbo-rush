@@ -22,7 +22,7 @@
   <div class="ask">
     {#if q.kind === 'listen'}
       <h1 class="title">{t('listen.title')}</h1>
-      <button class="hear cut" aria-label={t('listen.again')} onclick={() => speak(spoken(q.verb, q.form))}><Icon name="sound" size={72} /></button>
+      <button data-quiet class="hear cut" aria-label={t('listen.again')} onclick={() => speak(spoken(q.verb, q.form))}><Icon name="sound" size={72} /></button>
     {:else}
       <div class="row">
         <div>
@@ -73,7 +73,7 @@
   .ask { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .row img { width: clamp(84px, 26vw, 150px); }
-  h1 { font-size: min(clamp(72px, min(34vw, 17dvh), 136px), 185vw / var(--n, 1)); line-height: .98; margin: 6px 0 2px; }
+  h1 { font-size: min(clamp(72px, min(34vw, 17dvh), 136px), 185vw / var(--n, 1)); line-height: .98; margin: 6px 0 2px; padding-bottom: .1em; }
   h1.title { font-size: 40px; text-align: center; }
   .hear { --cut: 28px; background: var(--lime); color: var(--night); width: min(200px, 60vw); height: clamp(110px, 22dvh, 180px); margin: 0 auto; display: grid; place-items: center; }
   p { font-size: 18px; }

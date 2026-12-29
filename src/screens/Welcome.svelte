@@ -11,7 +11,8 @@
     if (level) app.progress.profile.level = level
     app.progress.profile.onboarded = true
     persist()
-    go('')
+    // Quien empieza va primero a las lecciones.
+    go(route === 'explorer' || level === 'A1' ? 'aprende' : '')
   }
 </script>
 <main>

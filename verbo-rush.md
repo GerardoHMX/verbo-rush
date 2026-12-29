@@ -79,6 +79,20 @@ El **reto diario** es igual para todos los jugadores de una misma ruta y entra e
 
 En Explorador, Contrarreloj se juega con tiempo amplio o sin reloj.
 
+### Aprende paso a paso [Decidido]
+
+Guía para principiantes. **Aprende** ordena los verbos en lecciones de dos (`content/path.json`): 12 en Explorador y 71 en Pro, por niveles. Cada lección tiene tres pasos:
+
+1. **Conoce:** significado, dibujo, audio y un ejemplo.
+2. **Conjuga:** tabla por personas y preguntas de presente, pasado y futuro; en Pro, también presente perfecto.
+3. **Practica:** elegir el significado, completar una oración y escribir el verbo.
+
+Al terminar, los demás modos se pueden jugar solo con los verbos aprendidos. Las lecciones no se bloquean: se recomienda la siguiente, pero se puede abrir cualquiera. Quien elige Explorador o A1 entra primero aquí.
+
+### Página de presentación [Decidido]
+
+Está en `/conoce/`, separada de la app. Solo ella carga el widget; la app sigue sin publicidad ni servicios externos. Perfil enlaza a ella y a los textos legales.
+
 ## 6. Pantallas [Propuesto]
 
 1. **Inicio:** gran botón «Jugar», reto diario y racha.
@@ -284,8 +298,10 @@ Objetivo: comprobar si engancha antes de invertir en el resto.
 - [x] Modo Trío
 - [x] Modo Contrarreloj
 - [x] Modo Dilo en voz alta, con alternativa sin micrófono (falta probarlo con voces reales en móvil)
+- [x] Aprende paso a paso, con lecciones de dos verbos
 - [x] Modo Quiz
 - [x] Modo Escribe
+- [x] Página de presentación, con aviso legal, privacidad y cookies
 - [x] Reto diario y racha con descansos
 - [x] Inicio, Partida, Resultado, Colección y Perfil
 - [x] Modo claro y oscuro

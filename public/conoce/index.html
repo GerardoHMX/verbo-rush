@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verbo Rush · Aprende los verbos en inglés jugando</title>
+<meta name="description" content="Juego gratuito para aprender los verbos en inglés: lecciones de dos verbos, cinco modos de juego y 142 verbos de A1 a B2. Sin cuenta y sin publicidad durante el juego.">
+<link rel="canonical" href="https://gerardohmx.github.io/verbo-rush/conoce/">
+<meta name="theme-color" content="#0B1413">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Verbo Rush: aprende los verbos en inglés jugando">
+<meta property="og:description" content="Lecciones de dos verbos, cinco modos de juego y 142 verbos de A1 a B2. Gratis y sin cuenta.">
+<meta property="og:url" content="https://gerardohmx.github.io/verbo-rush/conoce/">
+<meta property="og:image" content="https://gerardohmx.github.io/verbo-rush/conoce/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Verbo Rush, con las tres formas del verbo go: go, went, gone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="fuentes/saira-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="salto" href="#aprende">Saltar al contenido</a>
+<header class="nav"><div>
+  <a class="marca" href="#inicio"><img src="../icon.svg" alt="" width="34" height="34">Verbo Rush</a>
+  <nav aria-label="Secciones"><a href="#aprende">Cómo se aprende</a><a href="#modos">Modos</a><a href="#familias">Irregulares</a><a href="#instalar">Instalar</a></nav>
+  <button class="ico" type="button" data-compartir aria-label="Compartir esta página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg></button>
+  <a class="btn cut" href="../">Jugar</a>
+</div></header>
+
+<main>
+<section class="banda noche portada" id="inicio"><div>
+  <div class="lema">
+    <h1>Aprende los verbos en inglés jugando</h1>
+    <p>Empieza por dos verbos, aprende a conjugarlos y ponte a prueba en partidas cortas. Para niños desde 8 años, adolescentes y adultos.</p>
+    <div class="acciones">
+      <a class="btn cut" href="../"><svg class="lleno" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Jugar gratis</a>
+      <button class="btn liso cut" type="button" data-compartir>Compartir</button>
+    </div>
+    <p>Sin cuenta. Funciona en el móvil, la tableta y el ordenador, también sin conexión.</p>
+  </div>
+  <div class="juego cut" id="juego" role="group" aria-label="Partida de prueba"><noscript>Activa JavaScript para probar una partida.</noscript></div>
+</div></section>
+
+<section class="banda" id="aprende">
+  <div class="intro"><h2>Dos verbos cada vez, en tres pasos</h2><p>¿Empiezas de cero? El camino «Aprende» te dice por dónde ir. Los fallos vuelven a salir un poco después, sin castigos.</p></div>
+  <ol class="pasos">
+    <li><div class="foto cut" style="--c:var(--present)"><img src="img/conoce.webp" alt="Ficha del verbo drink: significado, dibujo, pronunciación y un ejemplo" width="585" height="945" loading="lazy"></div><div><h3>Conoce</h3><p>Qué significa, cómo suena y una frase para verlo en uso.</p></div></li>
+    <li><div class="foto cut" style="--c:var(--past)"><img src="img/conjuga.webp" alt="Tabla de drink en presente, pasado y futuro con cada persona" width="585" height="945" loading="lazy"></div><div><h3>Conjuga</h3><p>Primero ves la tabla con I, you, he, she… y después eliges la forma correcta.</p></div></li>
+    <li><div class="foto cut" style="--c:var(--perfect)"><img src="img/practica.webp" alt="Pregunta de la práctica: elegir el significado de un verbo" width="585" height="945" loading="lazy"></div><div><h3>Practica</h3><p>Eliges el significado, completas una oración y escribes el verbo. Ya puedes jugar con él.</p></div></li>
+  </ol>
+</section>
+
+<section class="banda noche" id="modos">
+  <div class="intro"><h2>Cinco maneras de jugar</h2><p>Puedes usar toda la colección o solo los verbos que ya has aprendido. Cada día hay además un reto distinto.</p></div>
+  <div class="modos">
+    <div class="lista" role="tablist" aria-label="Modos de juego" aria-orientation="vertical">
+      <button class="cut" role="tab" id="m-trio" aria-controls="visor" aria-selected="true" style="--c:var(--perfect)" data-img="trio" data-alt="Trío: elegir el participio de un verbo"><b>Trío</b><span>Completa las tres formas: base, pasado y participio.</span></button>
+      <button class="cut" role="tab" id="m-quiz" aria-controls="visor" aria-selected="false" tabindex="-1" style="--c:var(--present)" data-img="quiz" data-alt="Quiz: una oración con un hueco y tres opciones"><b>Quiz</b><span>Diez oraciones con un hueco y tres opciones.</span></button>
+      <button class="cut" role="tab" id="m-escribe" aria-controls="visor" aria-selected="false" tabindex="-1" style="--c:var(--conditional)" data-img="escribe" data-alt="Escribe: un significado en español y un campo para el verbo en inglés"><b>Escribe</b><span>Del español al inglés, con tu teclado. Y luego lo escuchas.</span></button>
+      <button class="cut" role="tab" id="m-reloj" aria-controls="visor" aria-selected="false" tabindex="-1" style="--c:var(--past)" data-img="contrarreloj" data-alt="Contrarreloj: una pregunta con los segundos arriba"><b>Contrarreloj</b><span>Todas las que puedas en 60 segundos.</span></button>
+      <button class="cut" role="tab" id="m-dilo" aria-controls="visor" aria-selected="false" tabindex="-1" style="--c:var(--future)" data-img="dilo" data-alt="Dilo: una palabra en inglés y el botón para hablar"><b>Dilo</b><span>Di el verbo en voz alta. Sin micrófono, escuchas y eliges.</span></button>
+    </div>
+    <div class="visor cut" id="visor" role="tabpanel" aria-labelledby="m-trio" style="--c:var(--perfect)"><img src="img/trio.webp" alt="Trío: elegir el participio de un verbo" width="585" height="1020" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="banda tiempos" id="tiempos">
+  <div class="intro"><h2>Cada tiempo tiene su color</h2><p>El color y el icono son los mismos en toda la app. Así sabes de un vistazo cuándo ocurre cada cosa.</p></div>
+  <ul>
+    <li style="--c:var(--present)"><div><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 11v2"/></svg>Presente</span><span class="f" lang="en">She <b>eats</b> breakfast.</span><span>Ella desayuna.</span></div></li>
+    <li style="--c:var(--past)"><div><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>Pasado</span><span class="f" lang="en">She <b>ate</b> breakfast.</span><span>Ella desayunó.</span></div></li>
+    <li style="--c:var(--future)"><div><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>Futuro</span><span class="f" lang="en">She <b>is going to eat</b> breakfast.</span><span>Ella va a desayunar.</span></div></li>
+    <li style="--c:var(--perfect)"><div><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Perfecto</span><span class="f" lang="en">She <b>has eaten</b> breakfast.</span><span>Ella ha desayunado.</span></div></li>
+    <li style="--c:var(--conditional)"><div><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8L5 5M12 13l7-8M5 10V5h5M14 5h5v5"/></svg>Condicional</span><span class="f" lang="en">She <b>would eat</b> breakfast.</span><span>Ella desayunaría.</span></div></li>
+  </ul>
+</section>
+
+<section class="banda" id="familias">
+  <div class="intro"><h2>Los irregulares también tienen truco</h2><p>Muchos se parecen entre sí. La colección los agrupa por familias: si te sabes uno, los demás cuestan menos. Elige una.</p></div>
+  <div class="familias">
+    <div class="trucos" role="group" aria-label="Familias de verbos">
+      <button type="button" data-f="iau">Cambian i, a, u</button>
+      <button type="button" data-f="ought">Pasado en -ought</button>
+      <button type="button" data-f="aaa">No cambian nunca</button>
+      <button type="button" data-f="ew">Pasado en -ew</button>
+      <button type="button" data-f="aba">Vuelven a la base</button>
+      <button type="button" data-f="en">Participio en -en</button>
+    </div>
+    <table class="tabla"><thead><tr><th scope="col">Base</th><th scope="col">Pasado</th><th scope="col">Participio</th><th class="oir"><span class="sr">Escuchar</span></th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<section class="banda noche" id="rutas">
+  <div class="intro"><h2>Una ruta para cada edad</h2></div>
+  <div class="rutas">
+    <article class="cut" style="background:var(--conditional);color:var(--night)"><h3>Explorador</h3><p class="cifra">24</p><p>verbos cotidianos, de 8 a 11 años</p>
+      <div class="dibujos"><img src="../emoji/person-swimming.svg" alt=""><img src="../emoji/cup-with-straw.svg" alt=""><img src="../emoji/soccer-ball.svg" alt=""><img src="../emoji/sleeping-face.svg" alt=""><img src="../emoji/wrapped-gift.svg" alt=""></div>
+      <ul><li>Con dibujos y pistas</li><li>Se puede jugar sin reloj</li><li>12 lecciones</li></ul></article>
+    <article class="cut" style="background:var(--present);color:var(--night)"><h3>Pro</h3><p class="cifra">142</p><p>verbos, desde 12 años y para adultos</p>
+      <div class="niveles"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>
+      <ul><li>Eliges tu nivel, y puedes cambiarlo</li><li>Tres formas de cada verbo y contrarreloj</li><li>71 lecciones</li></ul></article>
+  </div>
+</section>
+
+<section class="banda noche" id="casa" style="padding-top:0">
+  <div class="intro"><h2>Para usarlo tranquilos en casa o en clase</h2></div>
+  <div class="casa">
+    <div><h3>Sin cuenta ni nombres</h3><p>Basta con un apodo. El progreso se guarda solo en el dispositivo.</p></div>
+    <div><h3>Sin publicidad al jugar</h3><p>La app no lleva anuncios, compras ni chat. Las tarjetas promocionales solo salen en esta página.</p></div>
+    <div><h3>El micrófono es opcional</h3><p>Se activa con 14 años o más, o con permiso de un adulto. El navegador puede enviar la voz a sus servidores para reconocerla; Verbo Rush no guarda grabaciones.</p></div>
+    <div><h3>Repaso a su tiempo</h3><p>Cada verbo vuelve a los 1, 3, 7, 14 y 30 días. Las medallas piden acertar en días distintos, no hacer una maratón.</p></div>
+  </div>
+</section>
+
+<section class="banda" id="instalar">
+  <div class="intro"><h2>Llévatelo a la pantalla de inicio</h2><p>No hace falta instalar nada para jugar. Si lo añades, se abre como una app y funciona sin conexión.</p></div>
+  <div class="instala">
+    <div><h3>iPhone y iPad</h3><ol><li>Abre <a href="../">Verbo Rush</a> en Safari.</li><li>Pulsa Compartir.</li><li>Elige «Añadir a pantalla de inicio».</li></ol></div>
+    <div><h3>Android</h3><ol><li>Abre <a href="../">Verbo Rush</a> en Chrome.</li><li>Pulsa el menú de los tres puntos.</li><li>Elige «Añadir a pantalla de inicio» o «Instalar aplicación».</li></ol></div>
+    <div><h3>Ordenador</h3><ol><li>Abre <a href="../">Verbo Rush</a> en Chrome o Edge.</li><li>Pulsa el icono de instalar, en la barra de direcciones.</li><li>Confirma con «Instalar».</li></ol></div>
+  </div>
+  <p class="nota">Las voces y el reconocimiento de voz dependen de tu dispositivo y tu navegador.</p>
+</section>
+
+<section class="banda cierre"><div><h2>¿Te sabes el pasado de «go»?</h2><a class="btn cut" href="../">Jugar</a></div></section>
+</main>
+
+<footer><div>
+  <p>Verbo Rush, un proyecto de <a href="https://tuwebapp.es/" target="_blank" rel="noopener">Tu web a precio de estudiante</a></p>
+  <a href="legal/#aviso">Aviso legal</a><a href="legal/#privacidad">Privacidad</a><a href="legal/#cookies">Cookies</a>
+  <a href="https://github.com/GerardoHMX/verbo-rush" target="_blank" rel="noopener">Código en GitHub</a>
+</div></footer>
+
+<dialog id="compartir" aria-labelledby="ct">
+  <form method="dialog"><h2 id="ct" style="font-size:36px">Compartir</h2><button class="ico" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+  <div class="copia"><input id="enlace" readonly aria-label="Enlace de la página"><button class="btn" id="copiar" type="button">Copiar</button></div>
+  <div class="redes"><a data-red="whatsapp" target="_blank" rel="noopener">WhatsApp</a><a data-red="telegram" target="_blank" rel="noopener">Telegram</a><a data-red="facebook" target="_blank" rel="noopener">Facebook</a><a data-red="email">Correo</a></div>
+</dialog>
+
+<script src="pagina.js" defer></script>
+<!-- Promoción de Lienzo Web y botón «Opinar» -->
+<script src="https://tuwebapp.es/widget/v1.js" data-theme="black" data-feedback="on" defer></script>
+</body>
+</html>

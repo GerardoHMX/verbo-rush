@@ -12,7 +12,7 @@
   import { pointsFor } from '../core/scoring'
   import { playToday } from '../core/streak'
   import type { Form, Medal, Verb } from '../core/types'
-  import { getVerb, playable, spoken } from '../core/verbs'
+  import { getVerb, playable, spoken, verbsFor } from '../core/verbs'
   import { today } from '../core/dates'
   import { feedback, tap } from '../feedback'
   import { t } from '../i18n'
@@ -25,9 +25,12 @@
   let { modeId, verbId }: { modeId: ModeId; verbId?: string } = $props()
   const profile = app.progress.profile
   const route = profile.route
+  const learnedOnly = untrack(() => verbId === 'aprendidos')
   const only = untrack(() => (verbId ? getVerb(verbId) : undefined))
+  const home = learnedOnly ? 'aprende' : ''
   const known = playable(route, profile.level)
-  const pool = only && !known.includes(only) ? [...known, only] : known
+  const from = learnedOnly ? verbsFor(route).filter((v) => app.progress.learned.includes(v.id)) : undefined
+  const pool = learnedOnly ? verbsFor(route) : only && !known.includes(only) ? [...known, only] : known
 
   let phase = $state<'intro' | 'ask' | 'right' | 'wrong' | 'done'>('ask')
   let q = $state.raw<Question | null>(null)
@@ -54,10 +57,11 @@
 
   function close() {
     tap(profile.sound, 'close')
-    go('')
+    go(home)
   }
 
   function start() {
+    if (from && !from.length) return go(home)
     // El reto diario se juega una vez al día.
     if (modeId === 'daily' && app.progress.daily.some((d) => d.date === today() && d.route === route)) return go('')
     before = new Map(pool.map((v) => [v.id, medalOf(v.id)]))
@@ -66,7 +70,7 @@
     written = new Map()
     summary = null
     round = MODES[modeId].start({
-      route, level: profile.level, pool, progress: app.progress.verbs, day: today(), rng: Math.random,
+      route, level: profile.level, pool, from, progress: app.progress.verbs, day: today(), rng: Math.random,
       mic: profile.mic && micSupported && !noMic, clock: profile.clock, only,
     })
     limit = round.seconds
@@ -161,7 +165,7 @@
       p.streak = playToday(p.streak, day)
       const key = `${modeId}:${route}`
       const score = modeId === 'timed' || modeId === 'quiz' ? correct : points
-      if (modeId !== 'daily' && !only && (modeId !== 'timed' || limit !== null) && score > (p.records[key] ?? 0)) {
+      if (modeId !== 'daily' && !only && !learnedOnly && (modeId !== 'timed' || limit !== null) && score > (p.records[key] ?? 0)) {
         record = p.records[key] !== undefined
         p.records[key] = score
       }

@@ -51,13 +51,13 @@
     <h1 lang="en" style="--n: {label(q.verb, q.form).length}">{visible ? label(q.verb, q.form) : q.verb.base}</h1>
     <p class="muted">{#if visible}<span class="ipa">/{q.verb.ipa[q.form]}/</span>{/if} {label(q.verb, 'meaning')}</p>
     {#if visible && tts.status !== 'none'}
-      <button class="iconbtn" aria-label={t('verb.listen', { word: label(q.verb, q.form) })} disabled={listening} onclick={() => speak(spoken(q.verb, q.form))}><Icon name="sound" /></button>
+      <button data-quiet class="iconbtn" aria-label={t('verb.listen', { word: label(q.verb, q.form) })} disabled={listening} onclick={() => speak(spoken(q.verb, q.form))}><Icon name="sound" /></button>
     {/if}
   </div>
   <div class="actions">
     <p aria-live="polite" class="msg">{#if ok}<strong>{t('voice.ok')}</strong>{:else if message}{t(message)}{/if}</p>
     {#if !spent && !ok}
-      <button class={['btn cut mic', { listening }]} onclick={talk}><Icon name="mic" size={36} />{t(listening ? 'voice.listening' : 'voice.speak')}</button>
+      <button data-quiet class={['btn cut mic', { listening }]} onclick={talk}><Icon name="mic" size={36} />{t(listening ? 'voice.listening' : 'voice.speak')}</button>
     {/if}
     {#if !ok}<button class={['btn cut', { soft: !spent }]} onclick={() => ondone(false)}>{t(spent ? 'play.next' : 'voice.skip')}</button>{/if}
   </div>

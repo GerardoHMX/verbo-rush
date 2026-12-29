@@ -80,6 +80,8 @@ export interface Progress {
   streak: Streak
   verbs: Record<string, VerbProgress>
   records: Record<string, number>
+  /** Verbos cuya lección se ha completado. */
+  learned: string[]
   daily: { date: string; route: Route; points: number; correct: number; total: number }[]
   playtime: { date: string; seconds: number; notices: number }
 }

@@ -1,10 +1,13 @@
 <script lang="ts">
   import { registerSW } from 'virtual:pwa-register'
   import { app, applyTheme } from './state.svelte'
+  import { tapEverywhere } from './feedback'
   import Icon from './components/Icon.svelte'
   import { t } from './i18n'
   import { isMode } from './modes'
   import Collection from './screens/Collection.svelte'
+  import Learn from './screens/Learn.svelte'
+  import Lesson from './screens/Lesson.svelte'
   import Home from './screens/Home.svelte'
   import Play from './screens/Play.svelte'
   import Profile from './screens/Profile.svelte'
@@ -13,18 +16,21 @@
 
   const path = $derived(app.hash.replace(/^#\/?/, '').split('/'))
   const playing = $derived(path[0] === 'jugar' && isMode(path[1] ?? ''))
+  const studying = $derived(path[0] === 'leccion')
   const tabs = [
     { id: '', icon: 'home', key: 'nav.home' },
+    { id: 'aprende', icon: 'learn', key: 'nav.learn' },
     { id: 'coleccion', icon: 'book', key: 'nav.collection' },
     { id: 'perfil', icon: 'user', key: 'nav.profile' },
   ] as const
-  const tab = $derived(path[0] === 'verbo' ? 'coleccion' : ['coleccion', 'perfil'].includes(path[0]) ? path[0] : '')
+  const tab = $derived(path[0] === 'verbo' ? 'coleccion' : ['aprende', 'coleccion', 'perfil'].includes(path[0]) ? path[0] : '')
 
   let updateReady = $state(false)
   const update = registerSW({ onNeedRefresh: () => { updateReady = true } })
   // Nunca se recarga a mitad de una partida.
-  $effect(() => { if (updateReady && !playing) void update(true) })
+  $effect(() => { if (updateReady && !playing && !studying) void update(true) })
   $effect(() => { void app.progress.profile.theme; applyTheme() })
+  $effect(() => tapEverywhere(() => app.progress.profile.sound))
   $effect(() => { void app.hash; scrollTo(0, 0) })
 </script>
 
@@ -32,6 +38,8 @@
   <Welcome />
 {:else if playing && isMode(path[1])}
   {#key app.hash}<Play modeId={path[1]} verbId={path[2]} />{/key}
+{:else if studying}
+  {#key path[1]}<Lesson id={path[1] ?? ''} />{/key}
 {:else}
   <div class="shell">
     <nav aria-label={t('nav.label')}>
@@ -41,7 +49,8 @@
     </nav>
     <main>
       {#if app.saveFailed}<p class="warn" role="alert">{t('storage.failed')}</p>{/if}
-      {#if path[0] === 'coleccion'}<Collection />
+      {#if path[0] === 'aprende'}<Learn />
+      {:else if path[0] === 'coleccion'}<Collection />
       {:else if path[0] === 'verbo'}{#key path[1]}<VerbCard id={path[1] ?? ''} />{/key}
       {:else if path[0] === 'perfil'}<Profile />
       {:else}<Home />{/if}

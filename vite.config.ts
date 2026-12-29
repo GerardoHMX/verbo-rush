@@ -11,7 +11,12 @@ export default defineConfig({
       // La actualización se aplica fuera de las partidas (ver App.svelte).
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'apple-touch-icon.png', 'emoji/*.svg'],
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // La presentación es independiente: ni se guarda ni la sustituye la app.
+        globIgnores: ['conoce/**'],
+        navigateFallbackDenylist: [/\/conoce(\/|$)/],
+      },
       manifest: {
         name: 'Verbo Rush', short_name: 'Verbo Rush', lang: 'es',
         description: 'Aprende los verbos en inglés jugando partidas de un minuto.',

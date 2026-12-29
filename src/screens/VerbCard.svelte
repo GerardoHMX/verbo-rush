@@ -15,7 +15,7 @@
 </script>
 
 {#snippet hear(word: string, say: string)}
-  {#if tts.status !== 'none'}<button class="iconbtn" aria-label={t('verb.listen', { word })} onclick={() => speak(say)}><Icon name="sound" /></button>{/if}
+  {#if tts.status !== 'none'}<button data-quiet class="iconbtn" aria-label={t('verb.listen', { word })} onclick={() => speak(say)}><Icon name="sound" /></button>{/if}
 {/snippet}
 
 <div class="page">

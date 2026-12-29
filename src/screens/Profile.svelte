@@ -52,6 +52,11 @@
     {:else}<p class="muted">{t('profile.micOff')}</p><MicConsent />{/if}
   </section>
   <p class="muted wide">{t('profile.privacy')}</p>
+  <nav class="wide" aria-label={t('profile.about')}>
+    {#each [['', 'about'], ['legal/#aviso', 'legal'], ['legal/#privacidad', 'privacyPage'], ['legal/#cookies', 'cookies']] as const as [path, key]}
+      <a href="conoce/{path}" target="_blank" rel="noopener">{t(`profile.${key}`)}</a>
+    {/each}
+  </nav>
 </div>
 
 <style>
@@ -61,6 +66,7 @@
   .avatars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .avatars button { background: var(--card); min-height: 72px; display: grid; place-items: center; }
   .avatars [aria-pressed='true'] { background: var(--lime); }
+  nav { display: flex; flex-wrap: wrap; gap: 0 24px; } nav a { min-height: 48px; display: flex; align-items: center; }
   .seg { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
   .seg button { min-height: 52px; background: var(--card); font-weight: 600; }
   .seg [aria-pressed='true'] { background: var(--ink); color: var(--bg); }

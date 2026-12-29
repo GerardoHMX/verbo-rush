@@ -14,7 +14,7 @@ export const timed: Mode = {
   id: 'timed',
   start(ctx) {
     const clock = ctx.route === 'pro' || ctx.clock
-    const batch = () => pickItems(ctx.pool, ctx.progress, ctx.route, ctx.day, ctx.rng, 10, FORMS[ctx.route])
+    const batch = () => pickItems(ctx.from ?? ctx.pool, ctx.progress, ctx.route, ctx.day, ctx.rng, 10, FORMS[ctx.route])
     let queue: Item[] = batch()
     let asked = 0
     let last = ''

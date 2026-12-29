@@ -20,6 +20,7 @@ export const emptyProgress = (): Progress => ({
   streak: newStreak(),
   verbs: {},
   records: {},
+  learned: [],
   daily: [],
   playtime: { date: '', seconds: 0, notices: 0 },
 })
@@ -55,6 +56,7 @@ export function load(store: Store): Progress {
       playtime: { ...base.playtime, ...d.playtime },
       verbs: isObject(d.verbs) ? d.verbs as Progress['verbs'] : {},
       records: isObject(d.records) ? d.records as Progress['records'] : {},
+      learned: Array.isArray(d.learned) ? d.learned : [],
       daily: Array.isArray(d.daily) ? d.daily : [],
     }
   } catch {

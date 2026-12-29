@@ -6,6 +6,8 @@ export interface ModeContext {
   route: Route
   level: Level
   pool: Verb[]
+  /** Verbos que se preguntan, si son menos que `pool`: los aprendidos en las lecciones. */
+  from?: Verb[]
   progress: Record<string, VerbProgress>
   day: string
   rng: Rng

@@ -13,7 +13,7 @@ const oneVerb = ({ only, route, rng }: ModeContext): Item[] => {
 export const trio: Mode = {
   id: 'trio',
   start(ctx) {
-    const items = ctx.only ? oneVerb(ctx) : spread(pickItems(ctx.pool, ctx.progress, ctx.route, ctx.day, ctx.rng))
+    const items = ctx.only ? oneVerb(ctx) : spread(pickItems(ctx.from ?? ctx.pool, ctx.progress, ctx.route, ctx.day, ctx.rng))
     const questions: Question[] = items.map((i) => choice(i, ctx.pool, ctx.rng))
     // Ronda de voz ocasional, con puntos extra; se puede saltar.
     if (ctx.mic && !ctx.only) {

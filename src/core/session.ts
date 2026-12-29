@@ -56,7 +56,7 @@ export function pickItems(
   return spread(shuffle(out, rng))
 }
 
-/** Como `pickItems`, pero cada verbo sale una sola vez. */
+/** Como `pickItems`, pero cada verbo sale una sola vez; si hay pocos verbos, una vez por forma. */
 export function distinctItems(
   pool: Verb[], progress: Record<string, VerbProgress>, route: Route, day: string, rng: Rng, forms: Form[],
 ): Item[] {
@@ -67,6 +67,10 @@ export function distinctItems(
   const out = new Map<string, Item>()
   for (const i of [...pickItems(pool, progress, route, day, rng, ROUND, forms), ...extra]) {
     if (out.size < ROUND && !out.has(i.verb)) out.set(i.verb, i)
+  }
+  if (pool.length < ROUND) {
+    const rest = pool.flatMap((v) => forms.map((form): Item => ({ verb: v.id, form }))).filter((i) => out.get(i.verb)?.form !== i.form)
+    return spread(shuffle([...out.values(), ...shuffle(rest, rng)].slice(0, ROUND), rng))
   }
   return shuffle([...out.values()], rng)
 }

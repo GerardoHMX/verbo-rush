@@ -1,6 +1,7 @@
 <script lang="ts">
   import { app, go, persist } from '../state.svelte'
   import Icon from '../components/Icon.svelte'
+  import { nextLesson } from '../core/lessons'
   import { verbMedal } from '../core/mastery'
   import { currentStreak } from '../core/streak'
   import { verbsFor } from '../core/verbs'
@@ -12,6 +13,7 @@
   const record = $derived(app.progress.records[`timed:${profile.route}`])
   const medals = $derived(verbsFor(profile.route).filter((v) => verbMedal(app.progress.verbs[v.id], profile.route) !== 'new').length)
   const daily = $derived(app.progress.daily.find((d) => d.date === app.day && d.route === profile.route))
+  const lesson = $derived(nextLesson(profile.route, profile.level, app.progress.learned))
   const modes = ['trio', 'timed', 'voice', 'quiz', 'write'] as const
   const hint = $derived(profile.mode === 'timed' && profile.route === 'explorer' && !profile.clock ? 'mode.timed.free' as const : `mode.${profile.mode}.text` as const)
   function play(mode: string) {
@@ -46,10 +48,16 @@
     <div class="modes" role="group" aria-label={t('home.mode')}>
       {#each modes as m}<button aria-pressed={profile.mode === m} onclick={() => pick(m)}>{t(`mode.${m}`)}</button>{/each}
     </div>
+    <div class="pair">
+    <button class="lesson cut" onclick={() => { tap(profile.sound); go('aprende') }}>
+      <span class="big">{t('nav.learn')}</span>
+      <span>{lesson ? lesson.verbs.map((v) => v.base).join(' + ') : t('learn.done')}</span>
+    </button>
     <button class="daily cut" disabled={!!daily} onclick={() => play('daily')}>
       <span class="big">{t('home.daily')}</span>
       <span>{daily ? t('home.daily.done', { correct: daily.correct, total: daily.total }) : t('home.daily.todo')}</span>
     </button>
+    </div>
   </div>
 </div>
 
@@ -73,8 +81,11 @@
   .modes button { flex: 1 1 30%; min-height: 44px; background: var(--card); font-weight: 600; padding: 0 6px; }
   .modes [aria-pressed='true'] { background: var(--ink); color: var(--bg); }
   @media (max-width: 340px) { .modes button { font-size: 14px; } }
-  .daily { background: var(--card); min-height: 64px; padding: 12px 32px 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; }
-  .daily .big { font-size: 28px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pair button { min-height: 68px; padding: 10px 14px; display: grid; gap: 4px; align-content: center; text-align: left; font-size: 15px; overflow-wrap: anywhere; }
+  .pair .big { font-size: 26px; }
+  .lesson { background: var(--present); color: var(--night); font-weight: 600; }
+  .daily { background: var(--card); }
   .daily:disabled { cursor: default; color: var(--muted); }
   @media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
     .home { display: grid; grid-template-columns: 2fr 3fr; }

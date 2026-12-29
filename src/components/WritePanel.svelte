@@ -64,7 +64,7 @@
         <div class={['answer', phase]}>
           <Icon name={phase === 'right' ? 'check' : 'close'} size={30} />
           <p><span class="sr">{t(phase === 'right' ? 'play.right' : 'play.wrong')}</span><strong class="big" lang="en">{q.verb.base}</strong> <span class="ipa">/{q.verb.ipa.base}/</span></p>
-          {#if tts.status !== 'none'}<button type="button" class="hear" aria-label={t('verb.listen', { word: q.verb.base })} onpointerdown={keep} onmousedown={keep} onclick={() => speak(spoken(q.verb, 'base'))}><Icon name="sound" />{t('write.listen')}</button>{/if}
+          {#if tts.status !== 'none'}<button data-quiet type="button" class="hear" aria-label={t('verb.listen', { word: q.verb.base })} onpointerdown={keep} onmousedown={keep} onclick={() => speak(spoken(q.verb, 'base'))}><Icon name="sound" />{t('write.listen')}</button>{/if}
         </div>
         {#if phase === 'wrong'}<p class="muted">{t('write.yours', { word: picked })}</p>{/if}
       {/if}
