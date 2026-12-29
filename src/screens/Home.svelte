@@ -1,6 +1,7 @@
 <script lang="ts">
   import { app, go, persist } from '../state.svelte'
   import Icon from '../components/Icon.svelte'
+  import QuickBar from '../components/QuickBar.svelte'
   import Drawing from '../components/Drawing.svelte'
   import { GUIDE } from '../core/guide'
   import { currentGuide } from '../guide.svelte'
@@ -38,6 +39,7 @@
       <a href="#/perfil"><span>{profile.nickname ? t('home.hello', { name: profile.nickname }) : profile.route === 'pro' ? t('route.proLevel', { level: profile.level }) : t('route.explorer')}</span>
         <img src="emoji/{profile.avatar}.svg" alt="" width="36" height="36"></a>
     </div>
+    <QuickBar />
     <a class="stats" href="#/logros" aria-label={t('home.awards', { days: streak.days, streak: t(streak.days === 1 ? 'home.streak.one' : 'home.streak') })}>
       <div><span class="big lime">{streak.days}</span><span>{t(streak.days === 1 ? 'home.streak.one' : 'home.streak')}</span></div>
       {#if record}<div><span class="big">{record}</span><span>{t('home.record')}</span></div>
@@ -95,14 +97,14 @@
   .top a span { text-align: right; line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
   .stats { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; text-decoration: none; }
   .stats div { display: grid; gap: 4px; align-content: start; font-size: var(--t1); line-height: 1.2; }
-  .stats .big { font-size: clamp(60px, 11dvh, 110px); line-height: .85; }
+  .stats .big { font-size: clamp(44px, 7dvh, 110px); line-height: .85; }
   .lime { color: var(--lime); }
   .actions { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px 20px; }
-  .play { --cut: 36px; flex: 1; min-height: 148px; background: var(--lime); color: var(--night); padding: 12px 24px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
+  .play { --cut: 36px; flex: 1; min-height: 148px; background: var(--lime); color: var(--night); padding: 8px 24px 10px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
   .play > span { display: grid; gap: 2px; }
   .play .big { font-size: clamp(60px, 12dvh, 100px); line-height: 1.08; }
   .learn { background: var(--present); } .write { background: var(--conditional); } .voice { background: var(--future); }
-  .guided .big { font-size: min(clamp(60px, 11dvh, 100px), 21vw); }
+  .guided .big { font-size: min(clamp(54px, 10dvh, 100px), 21vw); line-height: 1; }
   .guided .pics { display: flex; gap: 14px; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-weight: 600; font-size: var(--t1); color: var(--muted); }
   .steps li { border-top: 6px solid var(--card); padding-top: 4px; } .steps .done { border-color: var(--perfect); } .steps [aria-current] { border-color: var(--ink); color: var(--ink); }

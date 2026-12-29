@@ -18,6 +18,7 @@
 <meta property="og:image:alt" content="Verbo Rush, con las tres formas del verbo go: go, went, gone">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="fuentes/saira-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
@@ -26,8 +27,9 @@
 <a class="salto" href="#aprende">Saltar al contenido</a>
 <header class="nav"><div>
   <a class="marca" href="#inicio"><img src="../icon.svg" alt="" width="34" height="34">Verbo Rush</a>
-  <nav aria-label="Secciones"><a href="#aprende">Cómo se aprende</a><a href="#modos">Modos</a><a href="#familias">Irregulares</a><a href="#instalar">Instalar</a></nav>
-  <button class="ico" type="button" data-compartir aria-label="Compartir esta página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg></button>
+  <nav aria-label="Secciones"><a href="#aprende">Cómo se aprende</a><a href="#modos">Modos</a><a href="#familias">Irregulares</a></nav>
+  <button class="btn liso cut instalar" type="button" data-instalar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Instalar</span></button>
+  <button class="ico" type="button" data-compartir aria-label="Compartir esta página" title="Compartir"><svg class="lleno" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M3.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M15.5 19a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M8.2 10.700l7.600-4.400M8.2 13.300l7.600 4.400"/></svg></button>
   <a class="btn cut" href="../">Jugar</a>
 </div></header>
 
@@ -38,7 +40,8 @@
     <p>Empieza por dos verbos, aprende a conjugarlos y ponte a prueba en partidas cortas. Para niños desde 8 años, adolescentes y adultos.</p>
     <div class="acciones">
       <a class="btn cut" href="../"><svg class="lleno" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Jugar gratis</a>
-      <button class="btn liso cut" type="button" data-compartir>Compartir</button>
+      <button class="btn liso cut" type="button" data-instalar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Instalar</span></button>
+      <button class="btn liso cut" type="button" data-compartir><svg class="lleno" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M3.5 12a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M15.5 19a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M8.2 10.700l7.600-4.400M8.2 13.300l7.600 4.400"/></svg>Compartir</button>
     </div>
     <p>Sin cuenta. Funciona en el móvil, la tableta y el ordenador, también sin conexión.</p>
   </div>
@@ -118,11 +121,12 @@
 </section>
 
 <section class="banda" id="instalar">
-  <div class="intro"><h2>Llévatelo a la pantalla de inicio</h2><p>No hace falta instalar nada para jugar. Si lo añades, se abre como una app y funciona sin conexión.</p></div>
+  <div class="intro"><h2>Llévatelo a la pantalla de inicio</h2><p>No hace falta instalar nada para jugar. Si lo añades, se abre como una app y funciona sin conexión.</p>
+    <button class="btn oscuro cut" type="button" data-instalar><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span>Instalar</span></button></div>
   <div class="instala">
-    <div><h3>iPhone y iPad</h3><ol><li>Abre <a href="../">Verbo Rush</a> en Safari.</li><li>Pulsa Compartir.</li><li>Elige «Añadir a pantalla de inicio».</li></ol></div>
-    <div><h3>Android</h3><ol><li>Abre <a href="../">Verbo Rush</a> en Chrome.</li><li>Pulsa el menú de los tres puntos.</li><li>Elige «Añadir a pantalla de inicio» o «Instalar aplicación».</li></ol></div>
-    <div><h3>Ordenador</h3><ol><li>Abre <a href="../">Verbo Rush</a> en Chrome o Edge.</li><li>Pulsa el icono de instalar, en la barra de direcciones.</li><li>Confirma con «Instalar».</li></ol></div>
+    <div data-equipo="ios"><h3>iPhone y iPad</h3><ol><li>Abre esta página en Safari.</li><li>Pulsa Compartir <svg class="enlinea" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></svg>. Si no lo ves, abre antes el menú de los tres puntos.</li><li>Elige «Añadir a pantalla de inicio».</li></ol></div>
+    <div data-equipo="android"><h3>Android</h3><ol><li>Abre esta página en Chrome.</li><li>Pulsa el menú de los tres puntos.</li><li>Elige «Añadir a pantalla de inicio» o «Instalar aplicación».</li></ol></div>
+    <div data-equipo="ordenador"><h3>Ordenador</h3><ol><li>Abre esta página en Chrome o Edge.</li><li>Pulsa el icono de instalar, en la barra de direcciones.</li><li>Confirma con «Instalar».</li></ol></div>
   </div>
   <p class="nota">Las voces y el reconocimiento de voz dependen de tu dispositivo y tu navegador.</p>
 </section>
@@ -135,6 +139,12 @@
   <a href="legal/#aviso">Aviso legal</a><a href="legal/#privacidad">Privacidad</a><a href="legal/#cookies">Cookies</a>
   <a href="https://github.com/GerardoHMX/verbo-rush" target="_blank" rel="noopener">Código en GitHub</a>
 </div></footer>
+
+<dialog id="como" aria-labelledby="it">
+  <form method="dialog"><h2 id="it" style="font-size:36px">Instalar</h2><button class="ico" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>
+  <div class="pasos-equipo"></div>
+  <p>Si estás dentro de otra app, como Instagram o Facebook, pulsa su menú de los tres puntos y elige abrir en el navegador.</p>
+</dialog>
 
 <dialog id="compartir" aria-labelledby="ct">
   <form method="dialog"><h2 id="ct" style="font-size:36px">Compartir</h2><button class="ico" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></form>

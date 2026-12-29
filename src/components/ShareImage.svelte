@@ -4,7 +4,7 @@
   import { canShareImage, H, W } from '../share'
   import Icon from './Icon.svelte'
   /** `draw` crea la imagen; se repite cuando cambia algo de lo que usa. */
-  let { draw, alt, note }: { draw: () => Promise<File>; alt: string; note: string } = $props()
+  let { draw, alt, note, text }: { draw: () => Promise<File>; alt: string; note: string; text?: string } = $props()
   const sharing = canShareImage()
   let file = $state.raw<File | null>(null)
   let url = $state('')
@@ -34,7 +34,7 @@
     link.click()
   }
   async function share() {
-    try { await navigator.share({ files: [file!] }) }
+    try { await navigator.share({ files: [file!], ...(text && { text }) }) }
     catch (e) { if ((e as Error)?.name !== 'AbortError') download() }
   }
 </script>

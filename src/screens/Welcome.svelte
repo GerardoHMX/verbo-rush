@@ -27,6 +27,7 @@
       <h1>{t('welcome.title')}</h1>
       <p class="muted">{t('welcome.text')}</p>
       <RoutePicker value={null} onpick={(r) => pick(r)} />
+      <button class="btn soft cut code" onclick={() => go('duelo')}>{t('welcome.code')}</button>
     {/if}
   </div>
 </main>
@@ -35,4 +36,5 @@
   .name { background: var(--night); color: var(--lime); font-size: clamp(76px, 25vw, 170px); line-height: .84; padding: calc(40px + env(safe-area-inset-top)) max(24px, calc(50vw - 420px)) 36px; max-width: 100%; }
   .body { width: 100%; max-width: 888px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 16px; }
   h1 { font-size: clamp(42px, 11.5vw, 60px); }
+  .code { font-size: clamp(24px, 6.8vw, 32px); }
 </style>

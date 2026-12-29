@@ -28,6 +28,8 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .btn { --corte: 16px; min-height: 60px; padding: 10px 28px; background: var(--lime); color: var(--night); font: var(--titulo); font-size: 28px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; }
 .btn:hover { background: #fff; } .btn svg, .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; } .btn .lleno { fill: currentColor; }
 .btn.liso { background: #1E2C29; color: #fff; } .btn.liso:hover { background: #34453F; }
+.btn.oscuro { background: var(--night); color: #fff; justify-self: start; } .btn.oscuro:hover { background: #1E2C29; } .btn:disabled { opacity: .6; cursor: default; }
+.ico .lleno { fill: currentColor; } .enlinea { display: inline-block; width: 22px; height: 22px; vertical-align: -4px; fill: none; stroke: currentColor; stroke-width: 2.5; }
 
 .nav { position: sticky; top: 0; z-index: 5; background: var(--night); color: #fff; padding: 10px max(5vw, 18px); }
 .nav > div { max-width: 1240px; margin: auto; display: flex; align-items: center; gap: 8px 26px; }
@@ -35,12 +37,12 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .nav nav { display: flex; gap: 26px; } .nav nav a { text-decoration: none; font-weight: 600; min-height: 48px; display: flex; align-items: center; } .nav nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .nav .btn { min-height: 48px; font-size: 22px; padding: 6px 20px; }
 .ico { width: 48px; height: 48px; display: grid; place-items: center; background: #1E2C29; color: #fff; } .ico:hover { background: #34453F; }
-@media (max-width: 960px) { .nav nav { display: none; } .nav > div { gap: 8px; } }
+@media (max-width: 960px) { .nav nav, .nav .instalar { display: none; } .nav > div { gap: 8px; } }
 
 .portada { padding-block: clamp(28px, 4vw, 60px) clamp(48px, 6vw, 88px); }
 .portada > div { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(28px, 5vw, 76px); align-items: center; }
 .lema { display: grid; gap: 24px; } .lema > p { font-size: 20px; max-width: 46ch; }
-.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; } .acciones .btn { padding-inline: 22px; }
 .juego { --corte: 56px; background: var(--lime); color: var(--night); padding: clamp(18px, 2.6vw, 36px); min-height: 590px; display: flex; flex-direction: column; gap: 18px; }
 .marcador { display: flex; justify-content: space-between; align-items: end; border-bottom: 4px solid var(--night); padding-bottom: 12px; }
 .marcador b { display: block; font: var(--titulo); font-size: 54px; line-height: .85; } .marcador div:last-child { text-align: right; }
@@ -97,6 +99,8 @@ footer { padding: 32px max(5vw, 18px) 110px; } footer > div { max-width: 1240px;
 
 dialog { border: 0; padding: 26px; margin: auto; width: min(440px, 100% - 32px); background: #fff; color: var(--night); } dialog::backdrop { background: rgb(11 20 19 / .75); }
 dialog form { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; } dialog .copia { display: flex; gap: 8px; } dialog input { flex: 1; font: inherit; font-size: 16px; padding: 0 12px; border: 2px solid var(--night); border-radius: 0; background: #fff; color: inherit; } dialog .btn { min-height: 48px; font-size: 22px; padding-inline: 18px; } dialog .btn:hover { background: var(--card); }
+.pasos-equipo .btn { margin: 14px 0; }
+.pasos-equipo ol { padding-left: 1.2em; margin: 12px 0 16px; display: grid; gap: 8px; }
 .redes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; } .redes a { min-height: 48px; display: grid; place-items: center; background: var(--card); font-weight: 600; text-decoration: none; }
 
 @media (max-width: 900px) {
@@ -106,5 +110,5 @@ dialog form { display: flex; justify-content: space-between; align-items: center
   .trucos { display: flex; flex-wrap: wrap; } .instala { grid-template-columns: minmax(0, 1fr); }
   .tiempos li > div { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 640px) { .rutas, .casa { grid-template-columns: minmax(0, 1fr); } .juego { --corte: 38px; min-height: 540px; } .lista { grid-template-columns: minmax(0, 1fr); } .lista button { min-height: 68px; } .trucos button { min-height: 46px; padding: 6px 12px; } .portada .btn { flex: 1 1 auto; } .tabla .oir { width: 50px; } .nav .ico { display: none; } }
+@media (max-width: 640px) { .rutas, .casa { grid-template-columns: minmax(0, 1fr); } .juego { --corte: 38px; min-height: 540px; } .lista { grid-template-columns: minmax(0, 1fr); } .lista button { min-height: 68px; } .trucos button { min-height: 46px; padding: 6px 12px; } .portada .btn { flex: 1 1 auto; } .acciones .btn { padding-inline: 12px; } .acciones .btn:first-child { flex-basis: 100%; } .acciones .liso { font-size: 25px; } .tabla .oir { width: 50px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

@@ -5,6 +5,7 @@
   import { tapEverywhere } from './feedback'
   import Icon from './components/Icon.svelte'
   import { t } from './i18n'
+  import { readCode } from './core/duelCode'
   import { isMode } from './modes'
   import Awards from './screens/Awards.svelte'
   import Collection from './screens/Collection.svelte'
@@ -20,8 +21,8 @@
   const path = $derived(app.hash.replace(/^#\/?/, '').split('/'))
   const playing = $derived(path[0] === 'jugar' && isMode(path[1] ?? ''))
   const studying = $derived(path[0] === 'leccion')
-  /** Duelo: solo en Pro. */
-  const dueling = $derived(path[0] === 'duelo' && app.progress.profile.route === 'pro')
+  /** Duelo: solo en Pro. Con una invitación se entra siempre: al aceptarla se pasa a Pro. */
+  const dueling = $derived(path[0] === 'duelo' && (app.progress.profile.route === 'pro' || !app.progress.profile.onboarded || !!readCode(path[1] ?? '')))
   const tabs = [
     { id: '', icon: 'home', key: 'nav.home' },
     { id: 'aprende', icon: 'learn', key: 'nav.learn' },
@@ -47,7 +48,7 @@
   $effect(() => { void app.hash; scrollTo(0, 0) })
 </script>
 
-{#if !app.progress.profile.onboarded}
+{#if !app.progress.profile.onboarded && !dueling}
   <Welcome />
 {:else if playing && isMode(path[1])}
   {#key app.hash}<Play modeId={path[1]} verbId={path[2]} />{/key}

@@ -3,17 +3,20 @@
   import levels from '../../content/levels.json'
   import DuelCode from '../components/DuelCode.svelte'
   import Icon from '../components/Icon.svelte'
+  import Invite from '../components/Invite.svelte'
   import ShareImage from '../components/ShareImage.svelte'
   import { today } from '../core/dates'
   import { clock, DUEL_MODES, DUEL_SIZES, DUEL_TENSES, duelResult, HARD_SECONDS, promptOf, TENSE_FAMILY, type DuelMode, type DuelResult, type DuelRound, type DuelTense } from '../core/duel'
-  import { cleanCode, CODE_LENGTH, duelFrom, makeCode, readCode, type DuelSetup } from '../core/duelCode'
+  import { cleanCode, CODE_LENGTH, duelFrom, findCode, makeCode, readCode, type DuelSetup } from '../core/duelCode'
   import { recordAnswer } from '../core/mastery'
   import { playToday } from '../core/streak'
   import type { Form, Level, Verb } from '../core/types'
   import { label, playable, spoken } from '../core/verbs'
   import { feedback, tap } from '../feedback'
   import { t } from '../i18n'
-  import { drawDuel } from '../share'
+  import { dropInvite, keepInvite } from '../invite'
+  import { install } from '../install.svelte'
+  import { drawDuel, duelText } from '../share'
   import { hush, speak } from '../speech/tts.svelte'
   import { app, go, persist } from '../state.svelte'
 
@@ -28,7 +31,11 @@
   let typed = $state(untrack(() => invited))
   let code = $state('')
 
-  let stage = $state<'setup' | 'intro' | 'ask' | 'right' | 'wrong' | 'end'>('setup')
+  let noCode = $state(false)
+  const canPaste = 'readText' in (navigator.clipboard ?? {})
+
+  let stage = $state<'invite' | 'setup' | 'intro' | 'ask' | 'right' | 'wrong' | 'end'>(untrack(() => readCode(invited)) ? 'invite' : 'setup')
+  if (untrack(() => stage) === 'invite') untrack(() => keepInvite(cleanCode(invited)))
   let rounds = $state.raw<DuelRound[]>([])
   let r = $state(0)
   let i = $state(0)
@@ -60,8 +67,19 @@
     if (!tenses.includes(x)) tenses = [...tenses, x]
     else if (tenses.length > 1) tenses = tenses.filter((y) => y !== x)
   }
+  /** Aceptar una invitación pasa a Pro. Quien aún no ha elegido ruta la elige al terminar. */
+  function accept() {
+    if (profile.onboarded && profile.route !== 'pro') { profile.route = 'pro'; persist() }
+    start(typed)
+  }
+  async function paste() {
+    const found = findCode(await navigator.clipboard.readText().catch(() => ''))
+    noCode = !found
+    if (found) typed = found
+  }
   /** Con código se juega el mismo duelo; sin él, uno nuevo con lo elegido. */
   function start(from?: string) {
+    dropInvite()
     if (from) ({ mode, level, tenses, size } = readCode(from)!)
     code = from ? cleanCode(from) : makeCode({ mode, level, tenses, size }, Math.random)
     rounds = duelFrom(code)
@@ -130,22 +148,36 @@
   }
   function leave() {
     tap(profile.sound, 'close')
+    dropInvite()
     go('')
   }
   onDestroy(() => { clearTimeout(wait); hush() })
 </script>
 
-{#if stage === 'setup'}
+{#snippet details()}{#if friend}{t('duel.friend', { mode: t(`duel.mode.${friend.mode}`).toLowerCase(), level: friend.level, tenses: friend.tenses.map((x) => t(`duel.tense.${x}`)).join(', '), n: count(friend) })}{/if}{/snippet}
+
+{#if stage === 'invite'}
+  <main class="page">
+    <div class="top"><button class="iconbtn" aria-label={t('duel.exit')} onclick={leave}><Icon name="close" /></button><h1>{t('invite.title')}</h1></div>
+    <p>{@render details()}</p>
+    <p>{t('invite.same')}{#if profile.onboarded && profile.route !== 'pro'}{' '}{t('invite.pro')}{/if}</p>
+    <button class="btn cut" onclick={accept}>{t('duel.join')}</button>
+    {#if !install.inside}<Invite code={cleanCode(invited)} />{/if}
+  </main>
+{:else if stage === 'setup'}
   <main class="page">
     <div class="top"><button class="iconbtn" aria-label={t('duel.exit')} onclick={leave}><Icon name="close" /></button><h1>{t('duel.title')}</h1></div>
     <p>{t('duel.text')}</p>
     <section class="friend"><label for="code"><h2>{t('duel.have')}</h2></label>
-      <input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABC-234" bind:value={typed}>
+      <div class="enter"><input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABC-234" bind:value={typed}
+        onpaste={(e) => { const found = findCode(e.clipboardData?.getData('text') ?? ''); if (found) { e.preventDefault(); typed = found } }}>
+        {#if canPaste}<button onclick={paste}><Icon name="copy" />{t('duel.paste')}</button>{/if}</div>
       <div aria-live="polite">
-        {#if friend}<p>{t('duel.friend', { mode: t(`duel.mode.${friend.mode}`).toLowerCase(), level: friend.level, tenses: friend.tenses.map((x) => t(`duel.tense.${x}`)).join(', '), n: count(friend) })}</p>
-        {:else if cleanCode(typed).length >= CODE_LENGTH}<p>{t('duel.badCode')}</p>{/if}
+        {#if friend}<p>{@render details()}</p>
+        {:else if cleanCode(typed).length >= CODE_LENGTH}<p>{t('duel.badCode')}</p>
+        {:else if noCode}<p>{t('duel.noCode')}</p>{/if}
       </div>
-      {#if friend}<button class="btn cut" onclick={() => start(typed)}>{t('duel.join')}</button>{/if}
+      {#if friend}<button class="btn cut" onclick={accept}>{t('duel.join')}</button>{/if}
     </section>
     <h2 class="new">{t('duel.new')}</h2>
     <section><h3>{t('duel.mode')}</h3>
@@ -176,7 +208,7 @@
     <section>
       <h2>{t('duel.image')}</h2>
       {#if profile.nickname}<label class="named"><input type="checkbox" bind:checked={named}><span>{t('awards.named')}</span></label>{/if}
-      <ShareImage draw={() => drawDuel(result!, code, profile.avatar, named ? profile.nickname : '')} alt={t('duel.imageAlt')} note={t('awards.privacy')} />
+      <ShareImage text={duelText(code)} draw={() => drawDuel(result!, code, profile.avatar, named ? profile.nickname : '')} alt={t('duel.imageAlt')} note={t('awards.privacy')} />
     </section>
     <section>
       <h2>{t('duel.review')}</h2>
@@ -229,7 +261,8 @@
 <style>
   .top { display: flex; align-items: center; gap: 14px; } h1 { font-size: clamp(40px, 11.5vw, 68px); outline: none; }
   h3 { font-size: clamp(22px, 6.4vw, 30px); } .new { margin-top: 8px; }
-  .friend { background: var(--panel); border: 2px solid var(--line); padding: 16px; } #code { width: 100%; min-height: 60px; padding: 0 14px; background: var(--bg); border: 2px solid var(--muted); border-radius: 0; font: 800 34px 'Saira Condensed', 'Arial Narrow', sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+  .friend { background: var(--panel); border: 2px solid var(--line); padding: 16px; } #code { width: 0; min-height: 60px; padding: 0 10px; background: var(--bg); border: 2px solid var(--muted); border-radius: 0; font: 800 clamp(26px, 8.6vw, 34px) 'Saira Condensed', 'Arial Narrow', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+  .enter { display: flex; flex-wrap: wrap; gap: 8px; } .enter input { flex: 1 1 180px; } .enter button { flex: 0 1 auto; min-height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--card); font-weight: 600; }
   section { display: grid; gap: 12px; align-content: start; } h2 { font-size: clamp(26px, 7.4vw, 36px); }
   .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .five { grid-template-columns: repeat(5, 1fr); } .four { grid-template-columns: repeat(4, 1fr); }
   .chips button { min-height: 52px; background: var(--card); font-weight: 600; font-size: min(var(--t2), 4.6vw); } .chips [aria-pressed='true'] { background: var(--ink); color: var(--bg); }

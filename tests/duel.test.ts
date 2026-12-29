@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { clock, createDuel, DUEL_MODES, DUEL_SIZES, DUEL_TENSES, duelQuestion, duelResult } from '../src/core/duel'
-import { CODE_LENGTH, duelFrom, makeCode, readCode, showCode } from '../src/core/duelCode'
+import { CODE_LENGTH, duelFrom, findCode, makeCode, readCode, showCode } from '../src/core/duelCode'
 import { seeded } from '../src/core/random'
 import { acceptedForms, getVerb, LEVELS, playable, VERBS } from '../src/core/verbs'
 
@@ -54,6 +54,14 @@ describe('código de duelo', () => {
     const [a, b] = [makeCode(setup, seeded('a')), makeCode(setup, seeded('b'))]
     expect(duelFrom(a)).toEqual(duelFrom(showCode(a).toLowerCase()))
     expect(duelFrom(a)).not.toEqual(duelFrom(b))
+  })
+  it('encuentra el código en la invitación, en el enlace o suelto', () => {
+    for (let i = 0; i < 50; i++) {
+      const code = makeCode({ mode: 'hard', level: 'B2', size: 50, tenses: ['past', 'gerund'] }, rng)
+      const text = `Te reto a un duelo de verbos en inglés. Abre el enlace y acéptalo. Si te pide el código, es ${showCode(code)}.`
+      for (const s of [code, showCode(code).toLowerCase(), text, `${text} https://gerardohmx.github.io/verbo-rush/?duelo=${code}`, `https://gerardohmx.github.io/verbo-rush/#/duelo/${code}`]) expect(findCode(s)).toBe(code)
+    }
+    expect(findCode('Hola, ¿jugamos?')).toBeNull()
   })
   it('detecta una letra cambiada, dos intercambiadas o un código incompleto', () => {
     const code = makeCode({ mode: 'hard', level: 'A2', size: 20, tenses: ['past'] }, rng)

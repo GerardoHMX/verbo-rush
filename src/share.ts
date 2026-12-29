@@ -26,9 +26,12 @@ async function share(text: string, url: string, copy: string): Promise<Shared> {
   }
 }
 export const shareApp = () => share(t('share.appMessage'), APP_URL, APP_URL)
+/** El enlace lleva el código: al abrirlo ya sale el duelo. */
+const duelUrl = (code: string) => `https://${SHORT_URL}/?duelo=${code}`
+export const duelText = (code: string) => `${t('duel.dareText', { code: showCode(code) })} ${duelUrl(code)}`
 export function shareDuel(code: string) {
   const text = t('duel.invite', { code: showCode(code) })
-  const url = `https://${SHORT_URL}/#/duelo/${code}`
+  const url = duelUrl(code)
   return share(text, url, `${text} ${url}`)
 }
 

@@ -55,6 +55,14 @@ export function readCode(text: string): DuelSetup | null {
   }
 }
 
+/** Busca un código válido en un texto pegado: la invitación entera, el enlace o el código solo. */
+export function findCode(text: string): string | null {
+  for (const pattern of [/duelo[=/]([0-9a-z]{6})/gi, /\b([0-9a-z]{3}[-\s][0-9a-z]{3})\b/gi, /\b([0-9a-z]{6})\b/gi]) {
+    for (const [, found] of text.matchAll(pattern)) if (readCode(found)) return cleanCode(found)
+  }
+  return null
+}
+
 /** El mismo código da siempre las mismas preguntas, con las opciones en el mismo orden. */
 export function duelFrom(code: string): DuelRound[] {
   const { level, tenses, size } = readCode(code)!

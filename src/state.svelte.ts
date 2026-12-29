@@ -1,3 +1,4 @@
+import './invite'
 import { today } from './core/dates'
 import { KEY, load, save, type Store } from './storage/storage'
 import type { Progress } from './core/types'

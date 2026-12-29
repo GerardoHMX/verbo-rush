@@ -116,8 +116,29 @@
   $$('.trucos button').forEach((b) => b.addEventListener('click', () => familia(b.dataset.f)));
   familia('iau');
 
+  // --- Instalar: al momento si el navegador lo permite; si no, los pasos de este dispositivo
+  let aviso = null;
+  const URL_PAGINA = 'https://gerardohmx.github.io/verbo-rush/conoce/', SIN = URL_PAGINA.slice(8);
+  const FUERA = { ios: `x-safari-https://${SIN}`, android: `intent://${SIN}#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(URL_PAGINA)};end` };
+  const como = $('#como'), ua = navigator.userAgent;
+  const equipo = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : 'ordenador';
+  // Navegador metido en otra app, como Instagram o Facebook.
+  const dentro = /FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|musical_ly|Bytedance|Snapchat|LinkedInApp|Twitter|WhatsApp|Line\/|; wv\)/i.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua));
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); aviso = e; });
+  window.addEventListener('appinstalled', () => $$('[data-instalar]').forEach((b) => { b.disabled = true; $('span', b).textContent = 'Instalada'; }));
+  $$('[data-instalar]').forEach((b) => b.addEventListener('click', () => {
+    // Cada aviso del navegador solo sirve una vez.
+    if (aviso) { const a = aviso; aviso = null; a.prompt(); return; }
+    if (dentro) {
+      const abrir = crea('a', { className: 'btn cut', href: FUERA[equipo] ?? URL_PAGINA, textContent: equipo === 'ios' ? 'Abrir en Safari' : 'Abrir en el navegador' });
+      $('.pasos-equipo').replaceChildren(crea('p', { textContent: 'Estás dentro de otra app y desde aquí no se puede instalar.' }), abrir);
+    } else $('.pasos-equipo').replaceChildren(...$(`[data-equipo=${equipo}]`).cloneNode(true).children);
+    como.showModal();
+  }));
+  como.addEventListener('click', (e) => { if (e.target === como) como.close(); });
+
   // --- Compartir: menú del dispositivo o, si no hay, enlaces
-  const URL_PAGINA = 'https://gerardohmx.github.io/verbo-rush/conoce/', TEXTO = 'Verbo Rush: aprende los verbos en inglés jugando. Gratis y sin cuenta.';
+  const TEXTO = 'Verbo Rush: aprende los verbos en inglés jugando. Gratis y sin cuenta.';
   const u = encodeURIComponent(URL_PAGINA), x = encodeURIComponent(TEXTO), hoja = $('#compartir');
   const REDES = { whatsapp: `https://wa.me/?text=${x}%20${u}`, telegram: `https://t.me/share/url?url=${u}&text=${x}`, facebook: `https://www.facebook.com/sharer/sharer.php?u=${u}`, email: `mailto:?subject=Verbo%20Rush&body=${x}%20${u}` };
   $$('[data-red]').forEach((a) => { a.href = REDES[a.dataset.red]; });
