@@ -26,9 +26,17 @@
   const tab = $derived(path[0] === 'verbo' ? 'coleccion' : ['aprende', 'coleccion', 'perfil'].includes(path[0]) ? path[0] : '')
 
   let updateReady = $state(false)
+  /** Recién abierta o recargada, aún no hay nada que interrumpir. */
+  let untouched = $state(true)
+  $effect(() => {
+    const touch = () => { untouched = false }
+    addEventListener('pointerdown', touch, { once: true })
+    addEventListener('keydown', touch, { once: true })
+    return () => { removeEventListener('pointerdown', touch); removeEventListener('keydown', touch) }
+  })
   const update = registerSW({ onNeedRefresh: () => { updateReady = true } })
   // Nunca se recarga a mitad de una partida.
-  $effect(() => { if (updateReady && !playing && !studying) void update(true) })
+  $effect(() => { if (updateReady && (untouched || (!playing && !studying))) void update(true) })
   $effect(() => { void app.progress.profile.theme; applyTheme() })
   $effect(() => tapEverywhere(() => app.progress.profile.sound))
   $effect(() => { void app.hash; scrollTo(0, 0) })
@@ -65,7 +73,7 @@
     position: sticky; bottom: 0; z-index: 2; display: flex; background: var(--panel); border-top: 2px solid var(--line);
     padding: 4px 12px calc(4px + env(safe-area-inset-bottom));
   }
-  a { flex: 1; min-height: 56px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; }
+  a { flex: 1; min-height: 56px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: var(--t1); font-weight: 600; color: var(--muted); text-decoration: none; }
   a[aria-current] { color: var(--ink); box-shadow: inset 0 4px 0 var(--ink); }
   .warn { background: var(--conditional); color: var(--night); padding: 12px 20px; font-weight: 600; }
   @media (min-width: 700px) {

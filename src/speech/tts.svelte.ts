@@ -28,6 +28,19 @@ export function speak(text: string) {
   u.lang = voice.lang
   u.rate = 0.9
   synth.speak(u)
+  return u
+}
+
+/** Lee y avisa al terminar. Si la voz falla o no avisa, sigue a los 2,5 segundos. */
+export function speakAndWait(text: string): Promise<void> {
+  if (!synth || !voice) return Promise.resolve()
+  return new Promise((resolve) => {
+    const done = () => { clearTimeout(limit); resolve() }
+    const limit = setTimeout(done, 2500)
+    const u = speak(text)
+    if (u) u.onend = u.onerror = done
+    else done()
+  })
 }
 
 export const hush = () => synth?.cancel()

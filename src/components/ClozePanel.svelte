@@ -3,6 +3,7 @@
   import type { Route } from '../core/types'
   import { familyOf } from '../core/verbs'
   import { t } from '../i18n'
+  import Drawing from './Drawing.svelte'
   import Icon from './Icon.svelte'
 
   let { q, route, picked, phase, onpick, onnext }: {
@@ -19,7 +20,7 @@
   <div class="ask">
     <h1>{t('quiz.title')}</h1>
     <p class="sentence" lang="en">{q.before}{#if phase === 'ask'}<span class="blank"><span class="sr">{t('play.missing')}</span></span>{:else}<strong class={family}>{q.answer}</strong>{/if}{q.after}</p>
-    <div class="help">{#if help}<span class="tag {family}"><Icon name={family} size={20} />{t(`family.${family}`)}</span><p class="muted">{q.es}</p>{/if}</div>
+    <div class="help">{#if help}<div><span class="tag {family}"><Icon name={family} size={20} />{t(`family.${family}`)}</span><p class="muted">{q.es}</p></div>{/if}{#if route === 'explorer'}<Drawing verb={q.verb} size="clamp(64px, 11dvh, 120px)" />{/if}</div>
   </div>
   <div class="answers">
     {#each q.options as o (o)}
@@ -38,20 +39,20 @@
 </div>
 
 <style>
-  .panel { flex: 1; display: flex; flex-direction: column; gap: 16px; }
-  .ask { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-  h1 { font: 600 17px/1.4 'Saira', system-ui, sans-serif; color: var(--muted); }
-  .sentence { font: 800 clamp(32px, 10.5vw, 46px)/1.2 'Saira Condensed', 'Arial Narrow', sans-serif; text-wrap: balance; }
+  .panel { flex: 1; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+  .ask { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  h1 { font: 600 var(--t2)/1.25 'Saira', system-ui, sans-serif; color: var(--muted); }
+  .sentence { font: 800 clamp(34px, min(11vw, 6.6dvh), 68px)/1.12 'Saira Condensed', 'Arial Narrow', sans-serif; text-wrap: balance; }
   .sentence strong { background: var(--c); color: var(--night); padding: 0 .2em .06em; display: inline-block; line-height: 1.02; }
   .blank { display: inline-block; width: 2.6em; height: .8em; border-bottom: 5px solid currentColor; }
-  .help { min-height: 72px; display: grid; gap: 8px; align-content: start; }
-  .answers { display: grid; gap: 10px; }
-  .opt { background: var(--card); min-height: clamp(56px, 9.5dvh, 84px); padding: 8px 20px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 800 32px/1.05 'Saira Condensed', 'Arial Narrow', sans-serif; }
+  .help { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 16px; } .help p { margin-top: 8px; }
+  .answers { display: grid; gap: 8px; }
+  .opt { background: var(--card); min-height: clamp(52px, 8.5dvh, 84px); padding: 8px 20px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 800 clamp(34px, 9.6vw, 46px)/1.05 'Saira Condensed', 'Arial Narrow', sans-serif; }
   .good { background: var(--perfect); color: var(--night); }
   .bad { background: var(--ink); color: var(--bg); text-decoration: line-through; }
-  .feedback { min-height: 100px; display: grid; gap: 10px; align-content: start; font-size: 18px; }
-  .feedback .big { font-size: 34px; text-align: center; }
-  @media (min-width: 700px) { .sentence { font-size: 68px; } .opt { font-size: 42px; min-height: 100px; } }
+  .feedback { min-height: 100px; padding-top: clamp(6px, 2dvh, 20px); display: grid; gap: clamp(16px, 3.4dvh, 32px); align-content: start; font-size: var(--t3); }
+  .feedback .big { font-size: clamp(36px, 10vw, 50px); text-align: center; }
+  @media (min-width: 700px) { .sentence { font-size: 68px; } .opt { font-size: 50px; min-height: 100px; } }
   @media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
     .panel { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; align-items: center; }
     .sentence { font-size: clamp(36px, 5.4vw, 68px); } .opt { min-height: clamp(56px, 12dvh, 100px); }

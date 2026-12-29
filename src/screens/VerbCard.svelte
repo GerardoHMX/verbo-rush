@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Drawing from '../components/Drawing.svelte'
   import { app, go } from '../state.svelte'
   import Icon from '../components/Icon.svelte'
   import Medal from '../components/Medal.svelte'
@@ -22,12 +23,9 @@
   <a class="back" href="#/coleccion"><Icon name="past" />{t('nav.collection')}</a>
   {#if !v}<h1>{t('verb.missing')}</h1>{:else}
     <header>
-      <div>
-        <h1 lang="en" style="--n: {v.base.length}">{v.base}</h1>
-        <p class="tr">{label(v, 'meaning')}</p>
-        <p class="meta"><Medal medal={verbMedal(app.progress.verbs[v.id], route)} /><span>{t(`type.${v.type}.one`)}</span><span>{t('verb.level', { level: v.level })}</span></p>
-      </div>
-      {#if v.drawing}<img src="emoji/{v.drawing}.svg" alt="" width="128" height="128">{/if}
+      <div class="hero"><h1 lang="en" style="--n: {v.base.length}">{v.base}</h1><Drawing verb={v} size="clamp(88px, 28vw, 150px)" /></div>
+      <p class="tr">{label(v, 'meaning')}</p>
+      <p class="meta"><Medal medal={verbMedal(app.progress.verbs[v.id], route)} /><span>{t(`type.${v.type}.one`)}</span><span>{t('verb.level', { level: v.level })}</span></p>
     </header>
     <button class="btn cut" onclick={() => go(`jugar/trio/${v.id}`)}><Icon name="play" />{t('verb.play')}</button>
     <section><h2>{t('verb.forms')}</h2>
@@ -56,23 +54,23 @@
 
 <style>
   .back { display: flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; text-decoration: none; width: fit-content; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  header { text-align: center; }
+  .hero { display: flex; justify-content: center; align-items: center; gap: 20px; }
   h1 { font-size: min(clamp(84px, 26vw, 150px), 185vw / var(--n, 1)); }
-  .tr { font-size: 22px; }
-  .meta { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
-  img { width: clamp(88px, 28vw, 150px); height: auto; }
+  .tr { font-size: var(--t4); }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: center; margin-top: 8px; }
   section { display: grid; gap: 12px; }
   .forms { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
   .forms > div { background: var(--panel); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 0 12px 12px 16px; }
-  .forms .top { grid-column: 1 / -1; background: var(--c); color: var(--night); margin: 0 -12px 0 -16px; padding: 4px 16px; font-weight: 600; font-size: 15px; }
+  .forms .top { grid-column: 1 / -1; background: var(--c); color: var(--night); margin: 0 -12px 0 -16px; padding: 4px 16px; font-weight: 600; font-size: var(--t3); }
   .forms div div { display: grid; gap: 4px; }
-  .forms .big { font-size: 34px; }
+  .forms .big { font-size: clamp(36px, 10vw, 50px); }
   .ipa { font-family: system-ui, sans-serif; color: var(--muted); }
   .variant { font-weight: 600; }
-  .ex { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; font-size: 18px; }
+  .ex { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; font-size: var(--t3); }
   .ex > :global(svg) { background: var(--c); color: var(--night); padding: 6px; width: 36px; height: 36px; }
   dl { margin: 0; display: grid; gap: 0 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
   dl div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 2px solid var(--line); }
-  dd { margin: 0; font-size: 17px; }
-  dt .tag { font-size: 15px; }
+  dd { margin: 0; font-size: var(--t3); }
+  dt .tag { font-size: var(--t3); }
 </style>

@@ -3,19 +3,21 @@
   import ChoicePanel from '../components/ChoicePanel.svelte'
   import ClozePanel from '../components/ClozePanel.svelte'
   import ConjugatePanel from '../components/ConjugatePanel.svelte'
+  import Drawing from '../components/Drawing.svelte'
   import Icon from '../components/Icon.svelte'
   import PracticeModes from '../components/PracticeModes.svelte'
+  import TenseTables from '../components/TenseTables.svelte'
   import WritePanel from '../components/WritePanel.svelte'
-  import { tables } from '../core/conjugation'
   import { today } from '../core/dates'
   import { getLesson, lessonSteps, nextLesson, repeatLater, STAGES, type Step } from '../core/lessons'
   import { recordAnswer } from '../core/mastery'
   import { playToday } from '../core/streak'
   import { exampleFor, label, spoken, verbsFor } from '../core/verbs'
-  import type { Form, Verb } from '../core/types'
+  import type { Form } from '../core/types'
   import { feedback, tap } from '../feedback'
   import { t } from '../i18n'
   import { hush, speak, tts } from '../speech/tts.svelte'
+  import { currentGuide } from '../guide.svelte'
   import { app, go, persist } from '../state.svelte'
 
   let { id }: { id: string } = $props()
@@ -42,7 +44,7 @@
 
   function leave() {
     tap(profile.sound, 'close')
-    go('aprende')
+    go(route === 'explorer' ? '' : 'aprende')
   }
 
   function advance() {
@@ -86,7 +88,10 @@
   function finish() {
     const p = app.progress
     const day = today()
-    p.learned = [...new Set([...p.learned, ...lesson!.verbs.map((v) => v.id)])]
+    // Los últimos aprendidos quedan al final: Inicio los nombra.
+    const ids = lesson!.verbs.map((v) => v.id)
+    p.learned = [...p.learned.filter((id) => !ids.includes(id)), ...ids]
+    p.guide = 'write'
     p.streak = playToday(p.streak, day)
     const seconds = Math.min(1800, Math.round((performance.now() - started) / 1000))
     p.playtime = p.playtime.date === day ? { ...p.playtime, seconds: p.playtime.seconds + seconds } : { date: day, seconds, notices: 0 }
@@ -94,8 +99,6 @@
     feedback('end', profile.sound)
   }
 
-  const tip = (v: Verb) => v.id === 'be' ? t('lesson.tipBe') : t('lesson.tipThird', { word: v.thirdPerson })
-  const pastTip = (v: Verb) => v.id === 'be' ? '' : v.type === 'regular' ? t('lesson.tipRegular') : t('lesson.tipIrregular', { word: v.past[0] })
   onDestroy(() => { clearTimeout(wait); hush() })
 </script>
 
@@ -109,15 +112,22 @@
     <section>
       <p>{t('lesson.now')}</p>
       {#each lesson.verbs as v}
-        <div class="known">{#if v.drawing}<img src="emoji/{v.drawing}.svg" alt="" width="52" height="52">{/if}
+        <div class="known"><Drawing verb={v} size={52} />
           <p><strong class="big" lang="en">{v.base}</strong><br><span class="muted">{label(v, 'meaning')}</span></p>{@render hear(v.base, spoken(v, 'base'))}</div>
       {/each}
     </section>
+    {#if route === 'explorer'}
+      <div class="buttons">
+        <a class="btn cut" href="#/{currentGuide()!.path}">{t(`guide.now.${currentGuide()!.step}`)}</a>
+        <button class="btn soft cut" onclick={leave}>{t('lesson.home')}</button>
+      </div>
+    {:else}
     <PracticeModes />
     <div class="buttons">
       {#if next}<a class="btn cut" href="#/leccion/{next.id}">{t('lesson.nextLesson')}</a>{/if}
       <button class="btn soft cut" onclick={leave}>{t('lesson.back')}</button>
     </div>
+    {/if}
   </main>
 {:else if step}
   <main class="lesson">
@@ -134,28 +144,19 @@
     {#if step.kind === 'card'}
       <div class="card">
         <div class="hero">
-          <div><h1 lang="en" style="--n: {step.verb.base.length}">{step.verb.base}</h1><p class="tr">{label(step.verb, 'meaning')}</p><p class="ipa">/{step.verb.ipa.base}/</p></div>
-          {#if step.verb.drawing}<img src="emoji/{step.verb.drawing}.svg" alt="" width="120" height="120">{/if}
+          <h1 lang="en" style="--n: {step.verb.base.length}">{step.verb.base}</h1>
+          <Drawing verb={step.verb} size="clamp(84px, 28vw, 150px)" />
         </div>
+        <div><p class="tr">{label(step.verb, 'meaning')}</p><p class="ipa">/{step.verb.ipa.base}/</p></div>
         {@render hear(step.verb.base, spoken(step.verb, 'base'))}
         <div class="example"><span class="tag present">{t('lesson.example')}</span>
           <p><span lang="en" class="en">{exampleFor(step.verb, 'third').en}</span><br><span class="muted">{exampleFor(step.verb, 'third').es}</span></p>{@render hear(exampleFor(step.verb, 'third').en, exampleFor(step.verb, 'third').en)}</div>
       </div>
       <button class="btn cut" onclick={forward}>{t(steps[at + 1]?.stage === 'meet' ? 'lesson.next' : 'lesson.toConjugate')}</button>
     {:else if step.kind === 'table'}
-      <div class="table">
-        <h1 class="small">{t('lesson.table')} <span lang="en">{step.verb.base}</span></h1>
-        {#each tables(step.verb, route) as tb}
-          <section class={tb.family}>
-            <h2><Icon name={tb.family} size={18} />{t(`tense.${tb.key}`)}</h2>
-            <dl lang="en">{#each tb.persons as p}<div><dt>{p.who.join(', ')}</dt><dd>{p.text}</dd></div>{/each}</dl>
-          </section>
-        {/each}
-        <p class="tips">{tip(step.verb)} {pastTip(step.verb)}</p>
-      </div>
-      <button class="btn cut" onclick={forward}>{t('lesson.ready')}</button>
+      {#key at}<TenseTables verb={step.verb} {route} onready={forward} />{/key}
     {:else if q?.kind === 'conjugate'}
-      <ConjugatePanel {q} {picked} {phase} onpick={pick} onnext={advance} />
+      <ConjugatePanel {q} {route} {picked} {phase} onpick={pick} onnext={advance} />
     {:else if q?.kind === 'cloze'}
       <ClozePanel {q} route="explorer" {picked} {phase} onpick={pick} onnext={advance} />
     {:else if q?.kind === 'write'}
@@ -170,27 +171,19 @@
   .lesson { min-height: 100dvh; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; padding: calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); }
   header { display: flex; gap: 12px; align-items: center; }
   ol { flex: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  li { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+  li { display: grid; gap: 4px; font-size: var(--t1); color: var(--muted); }
   li[aria-current] { color: var(--ink); font-weight: 600; }
   .bar { height: 8px; background: var(--card); } .bar div { height: 8px; background: var(--ink); }
-  .card, .table { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-  .hero { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .hero img { width: clamp(84px, 28vw, 150px); height: auto; }
+  .card { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .card { align-items: center; text-align: center; }
+  .hero { display: flex; justify-content: center; align-items: center; gap: 20px; }
   .card h1 { font-size: min(clamp(80px, 26vw, 150px), 185vw / var(--n, 1)); }
-  .tr { font-size: 26px; font-weight: 600; } .ipa { font-family: system-ui, sans-serif; color: var(--muted); }
-  .example { background: var(--panel); padding: 14px; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
-  .example .tag { grid-column: 1 / -1; font-size: 15px; } .en { font-size: 20px; font-weight: 600; }
-  .small { font-size: 32px; } .table { gap: 10px; }
-  .table section { background: var(--panel); }
-  .table h2 { background: var(--c); color: var(--night); font: 600 15px/1.3 'Saira', sans-serif; padding: 5px 12px; display: flex; align-items: center; gap: 6px; }
-  dl { margin: 0; padding: 4px 12px 6px; }
-  dl div { display: grid; grid-template-columns: 5fr 6fr; gap: 10px; align-items: baseline; padding: 3px 0; }
-  dt { color: var(--muted); font-size: 15px; } dd { margin: 0; font-weight: 600; font-size: 18px; }
-  .tips { font-weight: 600; }
+  .tr { font-size: clamp(28px, 8vw, 38px); font-weight: 600; } .ipa { font-family: system-ui, sans-serif; color: var(--muted); }
+  .example { background: var(--panel); padding: 14px; width: 100%; display: grid; gap: 10px; justify-items: center; }
+  .example .tag { font-size: var(--t3); } .en { font-size: var(--t4); font-weight: 600; }
   .end { max-width: 640px; } .end section { display: grid; gap: 12px; }
   .known { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; background: var(--panel); padding: 12px 14px; }
-  .known p { grid-column: 2; } .known .big { font-size: 34px; } .known :global(button) { grid-column: 3; }
+  .known p { grid-column: 2; } .known .big { font-size: clamp(36px, 10vw, 50px); } .known :global(button) { grid-column: 3; }
   .buttons { display: grid; gap: 10px; }
   @media (max-height: 460px) and (max-width: 699px) { .lesson { gap: 8px; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 8px; } }
-  @media (min-width: 700px) { .table { display: grid; grid-template-columns: 1fr 1fr; align-content: center; align-items: start; } .small, .tips { grid-column: 1 / -1; } }
 </style>

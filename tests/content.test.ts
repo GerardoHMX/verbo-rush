@@ -24,6 +24,7 @@ describe('contenido', () => {
       expect(formsOf(v, f).some((w) => has(ex.en, w))).toBe(true)
       expect(ex.es).toBeTruthy()
     }
+    if (v.routes.includes('explorer')) expect(v.drawing).toBeTruthy()
     if (v.drawing) expect(existsSync(`public/emoji/${v.drawing}.svg`)).toBe(true)
   })
   it('conjuga be con sus formas propias', () => {

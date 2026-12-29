@@ -34,6 +34,18 @@ export function tap(sound: boolean, kind: 'open' | 'close' = 'open') {
   } catch { /* sin audio */ }
 }
 
+/** Nota suave al pasar a la siguiente sección; cada una sube un poco y la última es doble. */
+export function chime(sound: boolean, section: number, last: boolean) {
+  if (!sound) return
+  try {
+    ctx ??= new AudioContext()
+    void ctx.resume()
+    const f = 523 * 2 ** ((section * 2) / 12)
+    tone(f, 0, 0.16, 'sine', BUTTON)
+    if (last) tone(f * 1.5, 0.1, 0.24, 'sine', BUTTON)
+  } catch { /* sin audio */ }
+}
+
 /**
  * Toque para cualquier botón o enlace de la app. Se registra en `document`, después
  * de los demás manejadores: si el botón ya ha sonado por su cuenta, no se repite.

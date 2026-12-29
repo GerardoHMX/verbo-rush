@@ -10,6 +10,9 @@ export interface TenseTable { key: TenseKey; family: Family; persons: Person[] }
 const SHE = ['he', 'she', 'it']
 const WE = ['you', 'we', 'they']
 
+/** Rato para leer un tiempo con calma: un segundo por fila y algo más para el título. */
+export const readingMs = (table: TenseTable) => 1500 + table.persons.length * 1000
+
 /** Conjugación por personas de los tiempos que se enseñan en cada ruta. */
 export function tables(v: Verb, route: Route): TenseTable[] {
   const be = v.id === 'be'

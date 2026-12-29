@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import path from '../content/path.json'
-import { conjugateQuestions, tables } from '../src/core/conjugation'
+import { conjugateQuestions, readingMs, tables } from '../src/core/conjugation'
+import { emptyProgress } from '../src/storage/storage'
+import { afterGame, guide } from '../src/core/guide'
 import { getLesson, isDone, lessonsFor, lessonSteps, nextLesson, repeatLater, STAGES } from '../src/core/lessons'
 import { seeded } from '../src/core/random'
 import type { Route } from '../src/core/types'
@@ -26,7 +28,43 @@ describe('camino', () => {
   })
 })
 
+describe('guía de Explorador', () => {
+  const verbs = (...ids: string[]) => ids.map((id) => getVerb(id)!)
+  it('aprende, escribe, dilo, juega y vuelta a aprender', () => {
+    const p = emptyProgress()
+    expect(guide(p, getLesson('be-have'), [], true)).toMatchObject({ step: 'learn', path: 'leccion/be-have' })
+    const known = verbs('be', 'have'), next = getLesson('go-eat')
+    p.guide = 'write'
+    const seen = []
+    for (const mode of ['write', 'voice', 'trio']) {
+      seen.push(guide(p, next, known, true).path)
+      p.guide = afterGame(p.guide, mode)
+    }
+    expect(seen).toEqual(['jugar/write/leccion', 'jugar/voice/leccion', 'jugar/trio/aprendidos'])
+    expect(guide(p, next, known, true).path).toBe('leccion/go-eat')
+  })
+  it('elegir otro juego no hace perder el turno', () => {
+    expect(afterGame('write', 'trio')).toBe('write')
+    expect(afterGame('voice', 'daily')).toBe('voice')
+    expect(afterGame('learn', 'quiz')).toBe('learn')
+  })
+  it('sin voz ni micrófono salta Dilo, y al acabar el camino toca jugar', () => {
+    const p = emptyProgress()
+    p.guide = 'voice'
+    expect(guide(p, undefined, verbs('be', 'have'), false).step).toBe('play')
+    p.guide = 'learn'
+    expect(guide(p, undefined, verbsFor('explorer'), true).path).toBe('jugar/quiz/aprendidos')
+  })
+})
+
 describe('conjugación', () => {
+  it('leer la tabla entera lleva entre 8 y 16 segundos', () => {
+    for (const r of ['explorer', 'pro'] as const) for (const v of verbsFor(r)) {
+      const total = tables(v, r).reduce((sum, x) => sum + readingMs(x), 0)
+      expect(total).toBeGreaterThanOrEqual(8000)
+      expect(total).toBeLessThanOrEqual(16000)
+    }
+  })
   it('be cambia con cada persona', () => {
     const [present, past] = tables(getVerb('be')!, 'explorer')
     expect(present.persons.map((p) => p.text)).toEqual(['am', 'is', 'are'])
@@ -73,6 +111,6 @@ it('jugar con lo aprendido solo pregunta esos verbos', () => {
     const round = MODES[mode].start({ route: r, level: 'A1', pool: verbsFor(r), from, progress: {}, day: '2026-12-29', rng: seeded(mode + n), mic: false, clock: true })
     let count = 0
     for (let q = round.next(); q && count < 40; q = round.next()) { count++; expect(from).toContain(q.verb); round.report(q, true) }
-    expect(count).toBeGreaterThanOrEqual(mode === 'write' ? Math.min(n, 10) : 4)
+    expect(count).toBeGreaterThanOrEqual(mode === 'write' ? 6 : 4)
   }
 })

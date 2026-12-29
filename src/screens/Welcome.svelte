@@ -11,8 +11,8 @@
     if (level) app.progress.profile.level = level
     app.progress.profile.onboarded = true
     persist()
-    // Quien empieza va primero a las lecciones.
-    go(route === 'explorer' || level === 'A1' ? 'aprende' : '')
+    // Quien empieza en Pro va a las lecciones; en Explorador, Inicio ya empieza por aprender.
+    go(level === 'A1' ? 'aprende' : '')
   }
 </script>
 <main>
@@ -34,5 +34,5 @@
   main { min-height: 100dvh; display: flex; flex-direction: column; }
   .name { background: var(--night); color: var(--lime); font-size: clamp(76px, 25vw, 170px); line-height: .84; padding: calc(40px + env(safe-area-inset-top)) max(24px, calc(50vw - 420px)) 36px; max-width: 100%; }
   .body { width: 100%; max-width: 888px; margin: 0 auto; padding: 32px 24px; display: grid; gap: 16px; }
-  h1 { font-size: 40px; }
+  h1 { font-size: clamp(42px, 11.5vw, 60px); }
 </style>

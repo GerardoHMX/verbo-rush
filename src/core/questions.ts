@@ -42,6 +42,8 @@ export interface WriteQuestion {
   kind: 'write'
   verb: Verb
   form: 'meaning'
+  /** Repaso del mismo verbo: sin la primera letra. */
+  bare?: boolean
 }
 export type Question = ChoiceQuestion | SayQuestion | ListenQuestion | ClozeQuestion | WriteQuestion
 

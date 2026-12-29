@@ -11,6 +11,7 @@
     "pattern": "unique",
     "level": "A1",
     "routes": ["explorer", "pro"],
+    "drawing": "person-raising-hand",
     "stative": true,
     "ipa": {
       "base": "biː",
@@ -51,6 +52,7 @@
     "pattern": "abb",
     "level": "A1",
     "routes": ["explorer", "pro"],
+    "drawing": "backpack",
     "stative": true,
     "ipa": {
       "base": "hæv",

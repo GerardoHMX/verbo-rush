@@ -62,7 +62,7 @@
 <style>
   .page { gap: 36px; }
   section { display: grid; gap: 12px; align-content: start; }
-  #nick { min-height: 52px; padding: 0 14px; font-size: 18px; background: var(--panel); border: 2px solid var(--line); border-radius: 0; width: 100%; }
+  #nick { min-height: 52px; padding: 0 14px; font-size: var(--t3); background: var(--panel); border: 2px solid var(--line); border-radius: 0; width: 100%; }
   .avatars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .avatars button { background: var(--card); min-height: 72px; display: grid; place-items: center; }
   .avatars [aria-pressed='true'] { background: var(--lime); }

@@ -84,10 +84,12 @@ En Explorador, Contrarreloj se juega con tiempo amplio o sin reloj.
 Guía para principiantes. **Aprende** ordena los verbos en lecciones de dos (`content/path.json`): 12 en Explorador y 71 en Pro, por niveles. Cada lección tiene tres pasos:
 
 1. **Conoce:** significado, dibujo, audio y un ejemplo.
-2. **Conjuga:** tabla por personas y preguntas de presente, pasado y futuro; en Pro, también presente perfecto.
+2. **Conjuga:** tabla por personas y preguntas de presente, pasado y futuro; en Pro, también presente perfecto. Los tiempos se iluminan por turno para guiar la lectura y «Lo tengo» se activa al terminar.
 3. **Practica:** elegir el significado, completar una oración y escribir el verbo.
 
-Al terminar, los demás modos se pueden jugar solo con los verbos aprendidos. Las lecciones no se bloquean: se recomienda la siguiente, pero se puede abrir cualquiera. Quien elige Explorador o A1 entra primero aquí.
+Al terminar, los demás modos se pueden jugar solo con los verbos aprendidos. En Explorador, el botón grande de Inicio va cambiando con cada lección: Aprende, Escribe, Dilo y Juega; después, la lección siguiente. Es una guía: todas las opciones están siempre debajo y no se bloquea ninguna. Si el dispositivo no tiene voz en inglés ni micrófono, se salta Dilo.
+
+Las lecciones no se bloquean: se recomienda la siguiente, pero se puede abrir cualquiera. Quien elige Pro A1 entra primero aquí.
 
 ### Página de presentación [Decidido]
 
@@ -372,7 +374,7 @@ Juan pidió más verbos de A2, B1 y B2. Hay 142: 109 irregulares y 33 regulares.
 - [x] Qué hacer si el dispositivo no tiene voz británica: usar otra voz inglesa y avisar de que el acento no es británico; si no hay ninguna, jugar sin audio
 - [x] Qué verbos de los 40 entran en Explorador: 24 (lista en el apartado 14)
 - [x] Color de cada tiempo verbal: cinco colores por familia (apartado 11)
-- [x] Origen de los dibujos: Fluent Emoji de Microsoft (licencia MIT), incluidos en la app; los verbos abstractos llevan una escena o solo texto
+- [x] Origen de los dibujos: Fluent Emoji de Microsoft (licencia MIT), incluidos en la app; los 24 verbos de Explorador llevan dibujo en todas las pantallas; en Pro, solo algunos
 - [ ] Disponibilidad del nombre: dominio, tiendas de apps y registro de marcas. Una búsqueda web rápida no encontró ninguna app con ese nombre, pero eso no confirma que esté libre
 
 ## 16. Referencia: verboseningles.com.mx

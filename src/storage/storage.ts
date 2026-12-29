@@ -1,4 +1,5 @@
 import { newStreak } from '../core/streak'
+import { GUIDE } from '../core/guide'
 import type { Progress } from '../core/types'
 
 export const KEY = 'verbo-rush:progress'
@@ -21,6 +22,7 @@ export const emptyProgress = (): Progress => ({
   verbs: {},
   records: {},
   learned: [],
+  guide: 'learn',
   daily: [],
   playtime: { date: '', seconds: 0, notices: 0 },
 })
@@ -57,6 +59,7 @@ export function load(store: Store): Progress {
       verbs: isObject(d.verbs) ? d.verbs as Progress['verbs'] : {},
       records: isObject(d.records) ? d.records as Progress['records'] : {},
       learned: Array.isArray(d.learned) ? d.learned : [],
+      guide: GUIDE.includes(d.guide!) ? d.guide! : 'learn',
       daily: Array.isArray(d.daily) ? d.daily : [],
     }
   } catch {

@@ -5,6 +5,7 @@
   import { checkWritten } from '../core/written'
   import { t } from '../i18n'
   import { speak, tts } from '../speech/tts.svelte'
+  import Drawing from './Drawing.svelte'
   import Icon from './Icon.svelte'
 
   let { q, number, route, picked, phase, onanswer, onnext }: {
@@ -21,7 +22,7 @@
   $effect(() => {
     void number
     text = message = ''
-    hint = route === 'explorer'
+    hint = route === 'explorer' && !q.bare
     slipped = false
     field.focus()
   })
@@ -49,7 +50,7 @@
     <label for="word">{t('write.title')}</label>
     <div class="row">
       <h1 class={{ long: label(q.verb, 'meaning').length > 12 }}>{label(q.verb, 'meaning')}</h1>
-      {#if route === 'explorer' && q.verb.drawing}<img src="emoji/{q.verb.drawing}.svg" alt="">{/if}
+      {#if route === 'explorer'}<Drawing verb={q.verb} size="clamp(56px, 10dvh, 110px)" />{/if}
     </div>
   </div>
   <div class="reply">
@@ -78,24 +79,24 @@
 
 <style>
   /* Todo va arriba, a la vista por encima del teclado. */
-  .panel { flex: 1; display: grid; gap: 12px; align-content: start; }
-  label { font-weight: 600; font-size: 17px; color: var(--muted); }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
-  .row img { width: 64px; }
+  .panel { flex: 1; display: grid; gap: 12px; align-content: start; text-align: center; }
+  label { font-weight: 600; font-size: var(--t3); color: var(--muted); }
+  .row { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 64px; }
+ 
   h1 { font-size: clamp(40px, 13vw, 88px); } .long { font-size: clamp(30px, 9vw, 60px); }
   .reply { display: grid; gap: 10px; position: relative; }
-  input { width: 100%; height: 64px; padding: 0 16px; background: var(--panel); border: 3px solid var(--ink); border-radius: 0; font: 800 36px/1 'Saira Condensed', 'Arial Narrow', sans-serif; }
+  input { text-align: center; width: 100%; height: 64px; padding: 0 16px; background: var(--panel); border: 3px solid var(--ink); border-radius: 0; font: 800 36px/1 'Saira Condensed', 'Arial Narrow', sans-serif; }
   input:focus-visible { outline: 3px solid var(--lime); outline-offset: 0; }
   /* Invisible pero con el foco: si se ocultara del todo, el móvil cerraría el teclado. */
   .done { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; }
   .feedback:empty { display: none; }
-  .feedback { font-size: 18px; display: grid; gap: 6px; }
+  .feedback { font-size: var(--t3); display: grid; gap: 6px; }
   .answer { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; min-height: 64px; color: var(--night); }
-  .answer p { flex: 1; }
+  .answer p { flex: 1; text-align: left; }
   .right { background: var(--perfect); } .wrong { background: var(--past); }
-  .answer .big { font-size: 34px; }
-  .ipa { font-family: system-ui, sans-serif; font-size: 16px; }
-  .hear { background: var(--night); color: #fff; min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; }
+  .answer .big { font-size: clamp(36px, 10vw, 50px); }
+  .ipa { font-family: system-ui, sans-serif; font-size: var(--t2); }
+  .hear { background: var(--night); color: #fff; min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: var(--t2); }
   .buttons { display: flex; gap: 10px; } .buttons .btn { flex: 1; } .buttons .soft { flex: 0 0 auto; }
   @media (max-height: 460px) { .panel, .reply { gap: 8px; } .row { min-height: 48px; } input { height: 56px; } }
   @media (max-width: 379px) { .ipa { display: block; } }

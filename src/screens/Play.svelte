@@ -11,6 +11,8 @@
   import { listen, type Question } from '../core/questions'
   import { pointsFor } from '../core/scoring'
   import { playToday } from '../core/streak'
+  import { afterGame } from '../core/guide'
+  import { currentGuide, learnedExplorer } from '../guide.svelte'
   import type { Form, Medal, Verb } from '../core/types'
   import { getVerb, playable, spoken, verbsFor } from '../core/verbs'
   import { today } from '../core/dates'
@@ -25,11 +27,13 @@
   let { modeId, verbId }: { modeId: ModeId; verbId?: string } = $props()
   const profile = app.progress.profile
   const route = profile.route
-  const learnedOnly = untrack(() => verbId === 'aprendidos')
+  // «leccion»: los dos últimos verbos aprendidos. «aprendidos»: todos.
+  const lastLesson = untrack(() => verbId === 'leccion')
+  const learnedOnly = untrack(() => lastLesson || verbId === 'aprendidos')
   const only = untrack(() => (verbId ? getVerb(verbId) : undefined))
-  const home = learnedOnly ? 'aprende' : ''
+  const home = learnedOnly && route === 'pro' ? 'aprende' : ''
   const known = playable(route, profile.level)
-  const from = learnedOnly ? verbsFor(route).filter((v) => app.progress.learned.includes(v.id)) : undefined
+  const from = lastLesson ? learnedExplorer().slice(-2) : learnedOnly ? verbsFor(route).filter((v) => app.progress.learned.includes(v.id)) : undefined
   const pool = learnedOnly ? verbsFor(route) : only && !known.includes(only) ? [...known, only] : known
 
   let phase = $state<'intro' | 'ask' | 'right' | 'wrong' | 'done'>('ask')
@@ -177,7 +181,16 @@
       p.playtime = { date: day, seconds, notices: Math.max(due, time.notices) }
       persist()
     }
+    let next: Summary['next']
+    if (route === 'explorer') {
+      const step = currentGuide()!.step
+      p.guide = afterGame(step, modeId)
+      persist()
+      const now = currentGuide()!
+      if (now.step !== step) next = { step: now.step, path: now.path }
+    }
     summary = {
+      next,
       points, correct, answered, bestCombo, record, restMinutes, quiz: modeId === 'quiz', words: [...written.values()],
       up: pool.filter((v) => medalOf(v.id) !== before.get(v.id)).map((v) => ({ verb: v, medal: medalOf(v.id) })),
       review: pool.filter((v) => missed.has(v.id)),
@@ -237,7 +250,7 @@
       <div style="width: {limit !== null ? (left / limit) * 100 : ((number - 1) / (total || 1)) * 100}%"></div>
     </div>
     {#if q.kind === 'say'}
-      {#key number}<SayPanel {q} bonus={modeId !== 'voice'} ok={phase === 'right'} ondone={said} ondenied={denied} />{/key}
+      {#key number}<SayPanel {q} {route} bonus={modeId !== 'voice'} ok={phase === 'right'} ondone={said} ondenied={denied} />{/key}
     {:else if q.kind === 'write'}
       <WritePanel {q} {number} {route} {picked} phase={phase as 'ask' | 'right' | 'wrong'} onanswer={wrote} onnext={advance} />
     {:else if q.kind === 'cloze'}
@@ -251,16 +264,16 @@
 <style>
   .game { min-height: 100dvh; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; padding: calc(16px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); gap: 14px; }
   header { display: grid; grid-template-columns: 64px 1fr 64px; align-items: start; }
-  .mid { display: grid; justify-items: center; font-size: 15px; }
+  .mid { display: grid; justify-items: center; font-size: var(--t1); }
   .mid .big { font-size: clamp(60px, 11dvh, 104px); line-height: .85; font-variant-numeric: tabular-nums; }
-  .combo { display: grid; justify-items: end; font-size: 14px; }
+  .combo { display: grid; justify-items: end; font-size: var(--t1); }
   .combo .big { font-size: 38px; }
   .bar { height: 8px; background: var(--card); flex: none; }
   .bar div { height: 8px; background: var(--ink); }
   /* Teclado abierto en el móvil: se compacta la cabecera. */
   @media (max-height: 460px) and (orientation: portrait), (max-height: 460px) and (max-width: 699px) {
     .game { gap: 8px; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 8px; }
-    .mid .big { font-size: 40px; } .combo .big { font-size: 30px; }
+    .mid .big { font-size: clamp(42px, 11.5vw, 60px); } .combo .big { font-size: clamp(32px, 9.4vw, 44px); }
   }
   .intro { max-width: 560px; }
 </style>

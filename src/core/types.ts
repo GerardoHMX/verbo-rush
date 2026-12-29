@@ -82,6 +82,10 @@ export interface Progress {
   records: Record<string, number>
   /** Verbos cuya lección se ha completado. */
   learned: string[]
+  /** Paso del camino guiado de Explorador. */
+  guide: GuideStep
   daily: { date: string; route: Route; points: number; correct: number; total: number }[]
   playtime: { date: string; seconds: number; notices: number }
 }
+
+export type GuideStep = 'learn' | 'write' | 'voice' | 'play'

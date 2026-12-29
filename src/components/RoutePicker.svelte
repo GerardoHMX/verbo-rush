@@ -16,5 +16,5 @@
   .routes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   button { background: var(--card); padding: 20px 24px; text-align: left; display: grid; gap: 8px; align-content: start; }
   .on { background: var(--lime); color: var(--night); }
-  .big { font-size: 40px; }
+  .big { font-size: clamp(42px, 11.5vw, 60px); }
 </style>

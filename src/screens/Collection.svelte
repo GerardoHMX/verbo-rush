@@ -5,6 +5,7 @@
 <script lang="ts">
   import levels from '../../content/levels.json'
   import { app } from '../state.svelte'
+  import Drawing from '../components/Drawing.svelte'
   import MedalTag from '../components/Medal.svelte'
   import { MEDALS, verbMedal, verbMisses } from '../core/mastery'
   import { label, verbsFor } from '../core/verbs'
@@ -55,6 +56,7 @@
       <ul>
         {#each g.items as { v, medal } (v.id)}
           <li><a href="#/verbo/{v.id}">
+            {#if route === 'explorer'}<Drawing verb={v} size={48} />{/if}
             <span class="forms" lang="en"><strong class="big">{v.base}</strong><span>{label(v, 'past')}, {label(v, 'participle')}</span></span>
             <span class="side"><span class="muted">{label(v, 'meaning')}</span>{#if medal === 'new'}<span class="muted">{v.level}</span>{:else}<MedalTag {medal} />{/if}</span>
           </a></li>
@@ -69,11 +71,11 @@
   .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
   input { grid-column: 1 / -1; }
   input, select { width: 100%; min-height: 48px; padding: 0 12px; background: var(--panel); border: 2px solid var(--line); border-radius: 0; }
-  label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
-  select { font-size: 16px; font-weight: 400; }
-  ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
-  a { background: var(--panel); min-height: 76px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-decoration: none; height: 100%; }
-  .forms { display: grid; gap: 4px; }
-  .forms .big { font-size: 30px; }
-  .side { display: grid; gap: 4px; justify-items: end; text-align: right; }
+  label { display: grid; gap: 4px; font-size: var(--t1); font-weight: 600; }
+  select { font-size: var(--t2); font-weight: 400; }
+  ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
+  a { background: var(--panel); min-height: 76px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; text-decoration: none; height: 100%; }
+  .forms { flex: 2 1 0; min-width: min-content; overflow-wrap: normal; display: grid; gap: 4px; }
+  .forms .big { font-size: clamp(30px, 9vw, 38px); }
+  .side { flex: 1 1 0; min-width: min-content; overflow-wrap: normal; display: grid; gap: 4px; justify-items: end; text-align: right; }
 </style>
