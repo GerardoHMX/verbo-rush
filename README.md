@@ -28,6 +28,7 @@ Es gratis y no pide cuenta. Funciona en el móvil, la tableta y el ordenador. Se
 | Escribe | Del significado en español al verbo en inglés, con el teclado |
 | Contrarreloj | Todas las respuestas posibles antes de que acabe el tiempo |
 | Dilo | Decir el verbo en voz alta o, sin micrófono, escuchar y elegir |
+| Duelo | Cuántos verbos dominas en cada tiempo, en modo fácil, normal (con reloj) o difícil (5 segundos por pregunta), con una imagen y un código para que tu pareja haga el mismo duelo. Solo en Pro |
 | Reto diario | Una partida distinta cada día |
 
 ## Privacidad

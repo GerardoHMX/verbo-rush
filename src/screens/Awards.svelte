@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte'
   import Icon from '../components/Icon.svelte'
+  import ShareImage from '../components/ShareImage.svelte'
   import ShareApp from '../components/ShareApp.svelte'
   import { achievements, nextGoal } from '../core/achievements'
   import { t } from '../i18n'
-  import { canShareImage, drawCard, H, W } from '../share'
+  import { drawCard } from '../share'
   import { app } from '../state.svelte'
 
   const profile = $derived(app.progress.profile)
@@ -12,39 +12,6 @@
   const goal = $derived(nextGoal(a.days))
   const missing = $derived(goal - a.days)
   let named = $state(false)
-  let file = $state.raw<File | null>(null)
-  let url = $state('')
-  const sharing = canShareImage()
-  let failed = $state(false)
-  let made = ''
-
-  // La imagen se prepara antes: al compartir, el navegador exige responder al toque sin esperas.
-  $effect(() => {
-    if (!a.days) return
-    let old = false
-    // Mientras se rehace no se puede compartir la anterior: podría llevar el apodo recién quitado.
-    file = null
-    failed = false
-    drawCard(a, profile.avatar, named ? profile.nickname : '').then((f) => {
-      if (old) return
-      file = f
-      if (made) URL.revokeObjectURL(made)
-      url = made = URL.createObjectURL(f)
-    }).catch(() => { if (!old) failed = true })
-    return () => { old = true }
-  })
-  onDestroy(() => { if (made) URL.revokeObjectURL(made) })
-
-  function download() {
-    const link = document.createElement('a')
-    link.href = url
-    link.download = file!.name
-    link.click()
-  }
-  async function share() {
-    try { await navigator.share({ files: [file!] }) }
-    catch (e) { if ((e as Error)?.name !== 'AbortError') download() }
-  }
 </script>
 
 {#snippet stat(n: number, text: string)}<div><dt>{text}</dt><dd class="big">{n}</dd></div>{/snippet}
@@ -75,16 +42,10 @@
   <section>
     {#if a.days}
       <h2>{t('awards.image')}</h2>
-      {#if failed}<p role="alert">{t('awards.imageFailed')}</p>
-      {:else}
-        <div class="preview">{#if url}<img src={url} alt={t('awards.imageAlt')} width={W} height={H}>{/if}</div>
-        {#if profile.nickname}
-          <label class="named"><input type="checkbox" bind:checked={named}><span>{t('awards.named')}</span></label>
-        {/if}
-        {#if sharing}<button class="btn cut" disabled={!file} onclick={share}><Icon name="share" size={28} />{t('awards.share')}</button>{/if}
-        <button class={['btn cut', { soft: sharing }]} disabled={!file} onclick={download}><Icon name="download" size={28} />{t('awards.save')}</button>
-        <p class="muted">{t('awards.privacy')}</p>
+      {#if profile.nickname}
+        <label class="named"><input type="checkbox" bind:checked={named}><span>{t('awards.named')}</span></label>
       {/if}
+      <ShareImage draw={() => drawCard(a, profile.avatar, named ? profile.nickname : '')} alt={t('awards.imageAlt')} note={t('awards.privacy')} />
     {/if}
     <ShareApp />
   </section>
@@ -102,7 +63,6 @@
   .medals { grid-template-columns: repeat(3, 1fr); } .medals div { background: var(--m); color: var(--night); padding: 12px 10px; }
   .medals dt { display: grid; gap: 4px; }
   .stats { grid-template-columns: 1fr 1fr; } .stats div:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .preview { aspect-ratio: 1080 / 1350; background: var(--card); outline: 2px solid var(--line); } img { width: 100%; height: auto; display: block; }
   .named { display: flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 600; cursor: pointer; }
   .named input { width: 26px; height: 26px; margin: 0; flex: none; accent-color: var(--ink); }
   @media (min-width: 700px) { .page { grid-template-columns: 1fr 1fr; gap: 32px; } .page > h1 { grid-column: 1 / -1; } .days .big { font-size: clamp(110px, 17vw, 190px); } dd { font-size: clamp(48px, 6vw, 72px); } }

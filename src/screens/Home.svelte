@@ -67,11 +67,15 @@
         {#each modes as m}<button aria-pressed={profile.mode === m} onclick={() => pick(m)}>{t(`mode.${m}`)}</button>{/each}
       </div>
     {/if}
-    <div class={['pair', { one: g }]}>
+    <div class={['pair', { one: g, three: !g }]}>
       {#if !g}
         <button class="lesson cut" onclick={() => open('aprende')}>
           <span class="big">{t('nav.learn')}</span>
           <span>{lesson ? lesson.verbs.map((v) => v.base).join(' + ') : t('learn.done')}</span>
+        </button>
+        <button class="duel cut" onclick={() => open('duelo')}>
+          <span class="big">{t('home.duel')}</span>
+          <span>{t('home.duel.text')}</span>
         </button>
       {/if}
       <button class="daily cut" disabled={!!daily} onclick={() => open('jugar/daily')}>
@@ -103,6 +107,7 @@
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-weight: 600; font-size: var(--t1); color: var(--muted); }
   .steps li { border-top: 6px solid var(--card); padding-top: 4px; } .steps .done { border-color: var(--perfect); } .steps [aria-current] { border-color: var(--ink); color: var(--ink); }
   .one { grid-template-columns: 1fr !important; } .one button { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding-right: 32px; }
+  .duel { background: var(--conditional); color: var(--night); font-weight: 600; }
   .hint { font-weight: 600; padding-right: 36px; }
   .modes { display: flex; flex-wrap: wrap; gap: 6px; }
   .modes button { flex: 1 1 26%; min-width: max-content; min-height: 44px; background: var(--card); font-weight: 600; padding: 0 6px; }
@@ -110,6 +115,7 @@
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .pair button { min-height: 68px; padding: 10px 14px; display: grid; gap: 4px; align-content: center; text-align: left; font-size: var(--t1); overflow-wrap: anywhere; }
   .pair .big { font-size: clamp(28px, 8vw, 38px); }
+  .three { grid-template-columns: 1.1fr .9fr 1.1fr; } .three button { padding: 8px 6px 8px 10px; font-size: min(var(--t1), 3.9vw); line-height: 1.2; } .three .big { font-size: clamp(22px, 6.5vw, 38px); }
   .lesson { background: var(--present); color: var(--night); font-weight: 600; }
   .daily { background: var(--card); }
   .daily:disabled { cursor: default; color: var(--muted); }

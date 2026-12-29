@@ -10,6 +10,7 @@
   import Collection from './screens/Collection.svelte'
   import Learn from './screens/Learn.svelte'
   import Lesson from './screens/Lesson.svelte'
+  import Duel from './screens/Duel.svelte'
   import Home from './screens/Home.svelte'
   import Play from './screens/Play.svelte'
   import Profile from './screens/Profile.svelte'
@@ -19,6 +20,8 @@
   const path = $derived(app.hash.replace(/^#\/?/, '').split('/'))
   const playing = $derived(path[0] === 'jugar' && isMode(path[1] ?? ''))
   const studying = $derived(path[0] === 'leccion')
+  /** Duelo: solo en Pro. */
+  const dueling = $derived(path[0] === 'duelo' && app.progress.profile.route === 'pro')
   const tabs = [
     { id: '', icon: 'home', key: 'nav.home' },
     { id: 'aprende', icon: 'learn', key: 'nav.learn' },
@@ -38,7 +41,7 @@
   })
   const update = registerSW({ onNeedRefresh: () => { updateReady = true } })
   // Nunca se recarga a mitad de una partida.
-  $effect(() => { if (updateReady && (untouched || (!playing && !studying))) void update(true) })
+  $effect(() => { if (updateReady && (untouched || (!playing && !studying && !dueling))) void update(true) })
   $effect(() => { void app.progress.profile.theme; applyTheme() })
   $effect(() => tapEverywhere(() => app.progress.profile.sound))
   $effect(() => { void app.hash; scrollTo(0, 0) })
@@ -48,6 +51,8 @@
   <Welcome />
 {:else if playing && isMode(path[1])}
   {#key app.hash}<Play modeId={path[1]} verbId={path[2]} />{/key}
+{:else if dueling}
+  {#key app.hash}<Duel code={path[1]} />{/key}
 {:else if studying}
   {#key path[1]}<Lesson id={path[1] ?? ''} />{/key}
 {:else}

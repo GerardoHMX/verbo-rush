@@ -378,6 +378,7 @@ Una profesora recomendó al menos 206 irregulares y 205 regulares. Hay 428: 213 
 - [x] Origen de los dibujos: Fluent Emoji de Microsoft (licencia MIT), incluidos en la app; los 24 verbos de Explorador llevan dibujo en todas las pantallas; en Pro, solo algunos
 - [x] Logros: días practicando, racha, verbos aprendidos y medallas, con una imagen que se crea en el dispositivo. El apodo solo sale si se marca. De los días se guarda la cantidad, no cuáles
 - [x] Compartir e instalar desde Perfil. Una web no puede desinstalarse sola: se enseñan los pasos de cada dispositivo
+- [x] Duelo, solo en Pro: cada persona juega sola, en su dispositivo. Rondas de infinitivo, presente, pasado, futuro, gerundio y participio, con 10, 20, 50 o todos los verbos del nivel. Tres modos: fácil sin tiempo, normal con reloj de toda la prueba y difícil con 5 segundos por pregunta y avance automático. Al final, aciertos por tiempo e imagen para compararse. Un código de seis caracteres repite las mismas preguntas en otro dispositivo, sin servidor; deja de valer si cambia el contenido de los verbos
 - [ ] Disponibilidad del nombre: dominio, tiendas de apps y registro de marcas. Una búsqueda web rápida no encontró ninguna app con ese nombre, pero eso no confirma que esté libre
 
 ## 16. Referencia: verboseningles.com.mx
